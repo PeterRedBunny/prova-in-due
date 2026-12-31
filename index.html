@@ -127,9 +127,9 @@ small{font-size:13px;opacity:.85}
 .mini .tocca{touch-action:none;cursor:pointer}.mini .row b{font-size:18px}.mini{display:grid;gap:10px}.mini canvas{width:100%;max-height:calc(var(--ah) - 110px);object-fit:contain;display:block}.mini .row{align-items:center;justify-content:center}.mini output{font-weight:700;font-size:18px;color:var(--lime);font-variant-numeric:tabular-nums}
 /* gioca con gli amici */
 .sala{display:grid;grid-template-columns:204px 1fr;gap:9px 12px}.sala h2,.sala>.row{grid-column:1/-1}.sala canvas{display:block}
-.sg{background:var(--plum);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;gap:5px}.sg>div{display:flex;align-items:baseline;justify-content:space-between}.sg strong{font:400 23px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.08em;color:var(--hot)}.sg ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:2px;align-content:start}.sg li{display:flex;align-items:center;gap:8px;min-width:0}.sg li canvas{width:29px;height:29px;border-radius:50%;background:#1c0f24;flex:none}.sg li span{display:grid;line-height:1.1;min-width:0}.sg li b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li small{font-size:12px;opacity:.75}.sg li .si{color:var(--lime);opacity:1;font-weight:700}.sg .k{min-height:44px;text-align:center}
+.sg{background:var(--plum);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;gap:5px}.sg>div{display:flex;align-items:baseline;justify-content:space-between}.sg strong{font:400 23px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.08em;color:var(--hot)}.sg ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:2px;align-content:start}.sg li{display:flex;align-items:center;gap:8px;min-width:0}.sg li canvas{width:29px;height:29px;border-radius:50%;background:#1c0f24;flex:none}.sg li i{width:10px;height:10px;border-radius:50%;flex:none}.sg li span{display:grid;line-height:1.1;min-width:0}.sg li b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li small{font-size:12px;opacity:.75}.sg li .si{color:var(--lime);opacity:1;font-weight:700}.sg .k{min-height:44px;text-align:center}
 .sd{display:grid;gap:8px;align-content:start;min-width:0}.sm,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sd button{min-width:0;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:5px;text-align:center;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sd button:disabled{opacity:1;cursor:default}.sd .su{border-color:var(--lime)}.sd b{font-size:15px}.sm canvas{width:130px;max-width:100%;height:auto}.sm span{display:flex;align-items:center;gap:6px;white-space:nowrap}.sm small{background:#ffc63d;color:var(--ink);font-weight:700;font-size:12px;padding:1px 7px;border-radius:7px}
-.sp button{flex-direction:row;gap:8px;min-height:52px}.sp canvas{width:80px;border-radius:6px}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
+.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{flex-direction:row;gap:8px;min-height:52px}.sp canvas{width:80px;border-radius:6px}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
 .st p{margin:0 0 4px;font-size:14px;line-height:1.1}.st>div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.st button{padding:3px 0}.st canvas{width:40px;height:40px}.st small{font-size:12px}
 .sala>.row .k:disabled{opacity:.55}
 #info.mappa{padding:0;overflow:hidden;background:#5746b4}#info.mappa .pan{max-width:none;height:100%;margin:0}
@@ -7436,7 +7436,7 @@ function swap(){
   if(P.crew.length<2)return;
   drop();P.crew.push(P.crew.shift());setWho(P.crew[0]);
 }
-const swapTo=w=>{if(w===P.who||!P.crew.includes(w))return;let i=0;while(P.crew[0]!==w&&i++<8)P.crew.push(P.crew.shift());drop();setWho(w)};
+const swapTo=w=>{if(w===P.who||!P.crew.includes(w))return;let i=0;while(P.crew[0]!==w&&i++<6)P.crew.push(P.crew.shift());drop();setWho(w)};
 function setWho(w){const h=P.h;P.who=w;if(!P.on){P.camb=1;P.aff=1}P.h=hgt(w);const b=pbox();for(const s of L.s)if(!s.one&&solid(s)&&hitBox(b,s)&&s.y+s.h<P.y-20){P.h=h;break}burst(P.x,P.y-30,6,['#fff',LOOK[w].top]);sfx.coin();ui()}
 // lo skate in mano si rimette a terra e ci si risale; da sopra si scende e si riprende in mano
 function monta(){if(L.skate||L.ride||P.hid||P.ape>0)return;P.ride=P.ride?0:1;P.sl=0;P.hit=P.ride?0:.12;sfx.lever();if(P.ride){P.vx+=P.d*90;puff(P.x-P.d*14,P.y-3,6,'#fff')}say(P.ride?'In sella!':'Skate in mano',P.x,P.y-74,'#c8f04a',14,.7);ui()}
@@ -8080,7 +8080,7 @@ function inCarica(){return IN.lib??=new Promise((ok,no)=>{if(window.mqtt)return 
 const inRicorda=fuori=>store.set('stanza',JSON.stringify({cod:IN.cod,id:IN.id,t:Date.now(),...fuori?{fuori:1}:{}}));
 function inStanzaMia(){try{const q=JSON.parse(store.get('stanza')||'null');return q&&inCod(q.cod)===q.cod&&/^[A-Z0-9]{8}$/.test(q.id)&&Date.now()-q.t<432e5?q:null}catch{return null}}
 async function inEntra(cod,capo){
-  const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,via:0,nato:performance.now(),mondo:null,trovato:capo,msg:'',sc:null,pt:'',tipoG:0});inRicorda();inStanzaUI(1);
+  const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,via:0,nato:performance.now(),mondo:null,trovato:capo,msg:'',sc:null,pt:''});inRicorda();inStanzaUI(1);
   try{await inCarica()}catch{if(IN.cod!==cod)return;inEsci();return inMenu('Non riesco a scaricare il pezzo per collegarsi. Controlla internet e riprova.')}
   if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/4/'+cod;IN.T=T;
   IN.fili=IN_POSTI.map((u,i)=>{const f={u,i,pronto:0,c:mqtt.connect(u,{clientId:'pnt'+inCaso(14),clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000,queueQoSZero:false})};
@@ -8183,7 +8183,7 @@ function inSparo(a){if(!Array.isArray(a)||shots.length>40)return;const k=a[0],am
   if(a[9]&&L.boss)q.mk=L.boss.y0??L.boss.y;if(k==='nube'){q.r=inN(a[10],8,44,12);q.f=/^#[0-9a-f]{6}$/i.test(a[8])?a[8]:'#e85a9a'}if(k==='corpo')q.o=typeof a[7]==='string'&&Object.hasOwn(LOOK,a[7])?LOOK[a[7]]:CIV[0];if(k==='bul')sfx.shot();shots.push(q)}
 // ---- quello che è successo nel livello ----
 function inMondo(){ // appena caricato: si danno i numeri a nemici, muri e checkpoint, uguali su tutti i telefoni
-  salaVesti();IN.mondo=L;IN.nemici=new Map(L.e.filter(e=>!e.st).map((e,i)=>{e.nn=i;e.hp0=e.hp;return[i,e]}));IN.brk=[...L.brk];IN.nati=[];IN.bd=0;IN.danni=new Map();IN.B={di:0,s:0,vis:inOra(),a:0};IN.zo=[];IN.zoA=new Map();IN.mioLadro=0;IN.lad=null;IN.vap=undefined;IN.gua=0;IN.av=[];IN.avA=new Set();IN.ev=[];IN.pr=0;IN.vivoDa=0;IN.asc=null;if(L.arc){inPosto(L.arc);IN.rg=null;IN.nuovi=[];inSquadra()}IN.muri=[...L.s];IN.casse=L.s.filter(s=>s.t==='crate').map(s=>({s,v:0,x:s.x}));IN.spari=[];IN.vol=null;IN.ko=0;IN.arr=0;IN.pronto=0;IN.capoVia=IN.asp=IN.detto=0;
+  IN.mondo=L;IN.nemici=new Map(L.e.filter(e=>!e.st).map((e,i)=>{e.nn=i;e.hp0=e.hp;return[i,e]}));IN.brk=[...L.brk];IN.nati=[];IN.bd=0;IN.danni=new Map();IN.B={di:0,s:0,vis:inOra(),a:0};IN.zo=[];IN.zoA=new Map();IN.mioLadro=0;IN.lad=null;IN.vap=undefined;IN.gua=0;IN.av=[];IN.avA=new Set();IN.ev=[];IN.pr=0;IN.vivoDa=0;IN.asc=null;if(L.arc){inPosto(L.arc);IN.rg=null;IN.nuovi=[];inSquadra()}IN.muri=[...L.s];IN.casse=L.s.filter(s=>s.t==='crate').map(s=>({s,v:0,x:s.x}));IN.spari=[];IN.vol=null;IN.ko=0;IN.arr=0;IN.pronto=0;IN.capoVia=IN.asp=IN.detto=0;
   for(const g of IN.G.values()){g.e.clear();g.P={};g.coda=[];g.qui=false;g.arc=g.arcV=null;g.fu=0}
   P.x+=[IN.id,...IN.G.keys()].sort().indexOf(IN.id)*(L.start?16:26)}
 function inFatti(){const vivi=new Set(L.e);return{
@@ -8450,9 +8450,9 @@ function inPosto(A){A.y=clamp(A.y+([IN.id,...IN.G.keys()].sort().indexOf(IN.id)-
 // Ogni telefono fa lo stesso conto (codice della stanza e numero della partita). Se uno esce, i suoi passeggeri passano agli altri
 const inIds=()=>[IN.id,...IN.G.keys()].sort();
 const inPosti1=()=>L.arc.gente??=[...new Set([...LEVELS[lvl].crew,...L.arc.w.filter(q=>q.k==='amico').map(q=>q.ex)])];
-function inMani(){const I=inIds(),k=I.join()+IN.giro+salaTipi();if(L.arc.maniK===k)return L.arc.mani;let s=IN.giro*7919+7;for(const c of IN.cod)s=(s*31+c.charCodeAt(0))>>>0;const caso=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,F=[...inPosti1()];
+function inMani(){const I=inIds(),k=I.join()+IN.giro;if(L.arc.maniK===k)return L.arc.mani;let s=IN.giro*7919+7;for(const c of IN.cod)s=(s*31+c.charCodeAt(0))>>>0;const caso=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,F=[...inPosti1()];
   for(let i=F.length-1;i>0;i--){const j=caso()*(i+1)|0;[F[i],F[j]]=[F[j],F[i]]}
-  const gira=caso()*I.length|0,M=salaMani(I,F,gira,LEVELS[lvl].crew);L.arc.maniK=k;return L.arc.mani=M}
+  const M={},n=I.length,gira=caso()*n|0,C=LEVELS[lvl].crew;I.forEach((id,i)=>{const m=F.filter((_,j)=>(j+gira)%n===i);M[id]=m.filter(w=>C.includes(w)).concat(m.filter(w=>!C.includes(w)))});L.arc.maniK=k;return L.arc.mani=M}
 const inMano=()=>inMani()[IN.id];
 // chi c'è dal via: quelli della storia, e almeno uno per macchina. Gli altri si raccolgono per strada
 const inABordo=w=>LEVELS[lvl].crew.includes(w)||Object.values(inMani()).some(m=>m[0]===w);
@@ -8611,16 +8611,9 @@ const salaSc=()=>IN.sc??=[0,-1],salaChi=()=>salaSc().join('.');
 const salaOk=()=>{const[m,p]=salaSc(),M=SALA[m];return!!M.ok&&(!M.mappe||(p<0?M.mappe.some(k=>SALA_MAPPE[k].ok):!!SALA_MAPPE[M.mappe[p]]?.ok))};
 const salaQui=()=>state==='info'&&schermo==='insieme';
 const salaPronto=g=>g.pt===salaChi();
-// ---- ognuno col suo personaggio, tra quelli che ha sbloccato nella storia. Resta scelto anche la volta dopo ----
+// ---- PvP e Party: ognuno col suo personaggio, tra quelli che ha sbloccato, coi suoi vestiti. Resta scelto anche la volta dopo.
+// Nella storia no: lì si usano quelli del livello ----
 const salaIo=()=>{const S=sbloccati(),w=store.get('tipo');return S.includes(w)?w:S[0]||'valerio'};
-// si parte con lui: se nel livello non c'era si aggiunge alla squadra. Se in quel livello va liberato, si parte con gli altri
-function salaVesti(){if(IN.tipoG===IN.giro)return;IN.tipoG=IN.giro;const w=salaIo();
-  if(L.arc){P.who=w;P.crew=[w];return}
-  if(L.npc.some(n=>n.who===w))return;if(!P.crew.includes(w))P.crew=[w,...P.crew];while(P.crew[0]!==w)P.crew.push(P.crew.shift());P.who=w;P.h=hgt(w);keep.crew=[...P.crew];L.lvc=P.crew.length;ui()}
-// nelle macchine e sugli aerei: a chi l'ha scelto per primo in fila tocca il suo, gli altri si dividono. Conto uguale su tutti i telefoni
-function salaMani(I,F,gira,C){const M={},presi=new Set();for(const id of I){const w=id===IN.id?salaIo():IN.G.get(id)?.io;M[id]=[];if(w&&!presi.has(w)){presi.add(w);M[id].push(w)}}
-  F.filter(w=>!presi.has(w)).sort((a,b)=>C.includes(b)-C.includes(a)).forEach(w=>{let k=null;I.forEach((_,i)=>{const id=I[(i+gira)%I.length];if(!k||M[id].length<M[k].length)k=id});M[k].push(w)});return M}
-const salaTipi=()=>inIds().map(id=>id===IN.id?salaIo():IN.G.get(id)?.io).join();
 // quello che si racconta agli altri a ogni saluto, e quello che si sente da loro
 function salaDici(m){m.sc=salaSc();m.pt=IN.pt||'';m.sa=salaQui()?1:0;m.io=salaIo()}
 function salaSenti(g,m){
@@ -8638,14 +8631,14 @@ Object.assign(IN_ACT,{
 // ---- come si presenta ----
 function salaHtml(){
   const[m,p]=salaSc(),M=SALA[m],io=IN.capo,ok=salaOk(),B=(a,su,h)=>`<button class="${su?'su':''}" ${io?'data-in="'+a+'"':'disabled'} aria-pressed="${su}">${h}</button>`;
-  const riga=(id,n,w,ab,st,si)=>`<li><canvas width="64" height="64" data-chi="${id}" data-w="${w}" data-ab="${ab}"></canvas><span><b>${n}</b><small${si?' class="si"':''}>${st}</small></span></li>`,mia=IN.pt===salaChi(),mio=salaIo();
+  const riga=(id,n,w,ab,st,si)=>`<li>${M.mappe?`<canvas width="64" height="64" data-chi="${id}" data-w="${w}" data-ab="${ab}"></canvas>`:`<i style="background:${id?inColore(id):'#c8f04a'}"></i>`}<span><b>${n}</b><small${si?' class="si"':''}>${st}</small></span></li>`,mia=IN.pt===salaChi(),mio=salaIo();
   const gente=riga('',inMio(),mio,'',io?'Comanda':mia?'Pronto':'Tu',!io&&mia)+[...IN.G.values()].map(g=>riga(g.id,g.nome,g.io||'valerio',(g.abk||'').length,g.capo?'Comanda':salaPronto(g)?'Pronto':g.sala?'Aspetta':['play','morto','pausa'].includes(g.f)?'Sta giocando':g.f==='arrivo'?'Ha finito':'Nel menu',!g.capo&&salaPronto(g))).join('');
   const modi=SALA.map((q,i)=>B('scm'+i,i===m,`<canvas width="260" height="104" data-sm="${i}"></canvas><span><b>${q.n}</b>${q.ok?'':'<small>In arrivo</small>'}</span>`)).join('');
   const mappe=M.mappe?'<div class="sp">'+[...M.mappe.map((q,i)=>B('scp'+i,i===p,`<canvas width="260" height="104" data-smp="${q}"></canvas><b>${SALA_MAPPE[q].n}</b>`)),B('scp-1',p<0,'<strong>?</strong><b>A caso</b>')].join('')+'</div>':'';
-  const tipi=sbloccati().map(w=>`<button data-in="scw${CREW.indexOf(w)}" class="${w===mio?'su':''}" aria-pressed="${w===mio}"><canvas width="88" height="88" data-chi="" data-w="${w}"></canvas><small>${LOOK[w].n}</small></button>`).join('');
+  const tipi=!M.mappe?'':'<div class="st"><p>Il tuo personaggio</p><div>'+sbloccati().map(w=>`<button data-in="scw${CREW.indexOf(w)}" class="${w===mio?'su':''}" aria-pressed="${w===mio}"><canvas width="88" height="88" data-chi="" data-w="${w}"></canvas><small>${LOOK[w].n}</small></button>`).join('')+'</div></div>';
   const alt=inAltri();
   const via=alt?inB('rientra','Rientra nel livello','hot'):!ok?'<button class="k" disabled>In arrivo</button>':io?inB('mappa','Alla mappa','hot'):mia?inB('pronto','Sei pronto','lime'):inB('pronto','Pronto','hot');
-  return`<div class="sala"><h2>Gioca con gli amici</h2><div class="sg"><div><small>Codice</small><strong>${IN.cod}</strong></div><ul>${gente}</ul>${inB('invito','Manda l’invito',IN.G.size?'':'lime')}</div><div class="sd"><div class="sm">${modi}</div>${mappe}<div class="st"><p>Il tuo personaggio</p><div>${tipi}</div></div></div><div class="row">${via}${io&&!alt?'':inB('mappa','Mappa')}${inB('nome','Nome')}${inB('menu','Menu')}${inB('esci','Esci dalla partita')}</div></div>`}
+  return`<div class="sala"><h2>Gioca con gli amici</h2><div class="sg"><div><small>Codice</small><strong>${IN.cod}</strong></div><ul>${gente}</ul>${inB('invito','Manda l’invito',IN.G.size?'':'lime')}</div><div class="sd"><div class="sm">${modi}</div>${mappe}${tipi}</div><div class="row">${via}${M.mappe||io&&!alt?'':inB('mappa','Mappa')}${inB('nome','Nome')}${inB('menu','Menu')}${inB('esci','Esci dalla partita')}</div></div>`}
 function salaDisegna(){const I=$('info'),su=(m,f)=>{const o=c;c=m.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,260,104);try{f()}finally{c=o}},omo=(w,x,s,d,p)=>{c.save();c.translate(x,102);c.scale(s*d,s);person(LOOK[w],{t:1,...p});c.restore()};
   for(const m of I.querySelectorAll('[data-sm]'))su(m,()=>[()=>{omo('sid',58,1.12,1,{happy:1});omo('valerio',106,1.12,1,{happy:1});omo('peter',154,1.12,1,{happy:1});omo('luca',202,1.12,1,{happy:1})},()=>{omo('valerio',88,1.12,1,{mad:1,hit:1});star(130,44,17,'#ffc63d');omo('sid',172,1.12,-1,{mad:1,hit:1})},()=>{for(let i=0;i<16;i++)box(20+i*47%222,6+i*29%50,7,7,['#c8f04a','#ff4d3d','#7ac0ff','#ffc63d'][i%4],2);omo('pergia',74,1.12,1,{happy:1,lift:1});omo('arianna',130,1.12,1,{happy:1,lift:1});omo('furly',186,1.12,-1,{happy:1,lift:1})}][+m.dataset.sm]());
   // le facce coi vestiti di ognuno
