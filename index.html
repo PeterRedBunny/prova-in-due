@@ -100,8 +100,12 @@ small{font-size:13px;opacity:.85}
 #scod{overflow-wrap:anywhere}#arrivo{position:absolute;inset:0;margin:0;display:grid;place-items:center;background:#1c0f24;font-size:20px;font-weight:700;z-index:9}
 #snome{width:min(100%,320px);min-height:52px;padding:6px 14px;border:2px solid #fff6e660;border-radius:10px;background:#1c0f24;color:var(--paper);font:700 22px/1.2 Barlow,system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto}#snome:focus{outline:3px solid var(--lime);outline-offset:1px}
 @media (max-width:600px){.gd{grid-template-columns:130px 1fr}.gl canvas{width:126px;height:150px}}
-#mapp{position:absolute;right:calc(max(14px,env(safe-area-inset-right)) + 92px);bottom:max(10px,env(safe-area-inset-bottom));min-height:0;padding:9px 14px;font-size:15px}
-#beta{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font:400 15px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.06em;color:#1c0f24;background:var(--lime);border:3px solid #1c0f24;border-radius:9px;padding:6px 10px;pointer-events:none}
+#mapp{position:absolute;right:calc(max(14px,env(safe-area-inset-right)) + 138px);bottom:max(10px,env(safe-area-inset-bottom));min-height:0;padding:9px 14px;font-size:15px}
+#beta{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;gap:8px;font:400 15px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.06em;color:#1c0f24;background:var(--lime);border:3px solid #1c0f24;border-radius:11px;padding:6px 11px}#beta svg{width:22px;height:22px;flex:none}#beta:active{transform:translateY(2px)}
+/* il parere di chi prova */
+.pat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 9px}.pat button{min-height:46px;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;font-weight:700;font-size:18px;padding:5px 8px}.pat [aria-checked=true]{border-color:var(--lime);color:var(--lime)}
+#patx,#pano{box-sizing:border-box;border:2px solid #fff6e660;border-radius:10px;background:#1c0f24;color:var(--paper);font:500 18px/1.3 Barlow,system-ui,sans-serif;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto}#patx{display:block;width:100%;padding:9px 12px;resize:none}#pano{width:230px;flex:none;min-height:46px;padding:4px 12px}#patx::placeholder,#pano::placeholder{color:#fff6e6a0}:is(#patx,#pano):focus{outline:3px solid var(--lime);outline-offset:1px}
+.pan2{display:flex;align-items:center;gap:12px;margin:9px 0 0}.pan2 small{font-size:14px;line-height:1.2;opacity:.85}
 #top{position:absolute;right:12px;top:10px;display:flex;gap:8px}
 #top button{width:44px;height:44px;border-radius:50%;background:#1c0f24b0;display:grid;place-items:center}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
@@ -182,7 +186,7 @@ small{font-size:13px;opacity:.85}
 <div id="mod" class="dif" role="radiogroup" aria-label="Difficoltà" hidden><button id="mno" role="radio"><span>Normale</span><small id="mnc"></small></button><button id="mdi" role="radio"><span>Maresciallo</span><small id="mdc"></small></button></div></div>
 <small>Personaggi e fatti inventati, linguaggio da adulti.</small>
 </div>
-<b id="beta">BETA</b>
+<button id="beta" aria-label="Beta: segnala un bug o manda un’idea">BETA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12h-9l-5 5v-5H3z" fill="currentColor"/><path d="M7.500 8.500h9M7.500 12h6" stroke="#b6f03c" stroke-width="2" stroke-linecap="round"/></svg></button>
 <button id="mapp" class="k" hidden>Installa l’app</button>
 </section>
 <section id="info" class="scr dim" hidden><div class="pan"></div></section>
@@ -557,6 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2Lj
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
+const VERSIONE='406562716';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -2887,6 +2892,25 @@ const EN={
 "Ponte Vecchio":"Old Bridge",
 "Aeroporto":"Airport",
 "Pedemontana":"Pedemontana",
+"Aiutaci a migliorarlo":"Help us make it better",
+"Ho trovato un bug":"I found a bug",
+"Ho un’idea":"I have an idea",
+"Cosa vuoi dirci?":"What do you want to tell us?",
+"Cosa è successo? E cosa stavi facendo?":"What happened? And what were you doing?",
+"Cosa cambieresti o aggiungeresti?":"What would you change or add?",
+"Il tuo messaggio":"Your message",
+"Il tuo nome, se vuoi":"Your name, if you like",
+"Mandiamo anche a che punto sei, il modello di telefono e gli errori del gioco.":"We also send how far you got, your phone model and any game errors.",
+"Manda":"Send",
+"Mandalo in chat":"Send it in a chat",
+"Grazie!":"Thank you!",
+"Il messaggio è partito: lo leggiamo noi che facciamo il gioco.":"Your message is on its way: it goes to us, the people making the game.",
+"Il messaggio è salvato su questo telefono. Parte da solo appena si può: basta riaprire il gioco.":"Your message is saved on this phone. It sends itself as soon as it can: just reopen the game.",
+"Scrivine un altro":"Write another",
+"Scrivi due parole, se no non capiamo.":"Write a few words, or we won’t get it.",
+"Copiato: incollalo in chat a chi ti ha passato il gioco.":"Copied: paste it in a chat to whoever gave you the game.",
+"Non riesce a copiarlo: fai uno screenshot.":"Can’t copy it: take a screenshot.",
+"Beta: segnala un bug o manda un’idea":"Beta: report a bug or send an idea",
 "Forte, ma l’urlo si fa aspettare. Urlo da Tarzan: spinge via chi è vicino":"Strong, but the yell takes a while. Tarzan yell: shoves away anyone close",
 "Veloce e leggera. Tacco dodici: parte in avanti e buca chi trova":"Fast and light. Five-inch heel: lunges forward and skewers whoever’s there",
 "Bravo in aria, ma vola via facile. Elicottero: gira, sale e falcia attorno":"Great in the air, but easy to send flying. Helicopter: spins, rises and mows",
@@ -11635,6 +11659,35 @@ if(IN_SITO){$('mapp').hidden=appAperta();
   // il gesto "indietro" del telefono mette in pausa, non chiude il gioco
   let guardia=0;const metti=()=>{if(!guardia){guardia=1;history.pushState({gioco:1},'',location.href)}};
   addEventListener('pointerup',metti);addEventListener('popstate',()=>{guardia=0;if(['play','talk','rule','mini','dead','pause'].includes(state)){metti();if(state==='play')pause()}else if(state==='info'){metti();menu()}})}
+// ---------- Il tasto BETA: chi prova il gioco segnala un bug o manda un'idea ----------
+// I messaggi finiscono in un Modulo Google, e da lì in un foglio che leggiamo solo noi. PARERE.modulo è l'indirizzo per rispondere (…/formResponse),
+// PARERE.campi sono le tre domande nell'ordine: tipo, messaggio, dettagli. Finché manca, o senza internet, i messaggi restano sul telefono e partono da soli alla prima occasione.
+const PARERE=window.PARERE_PROVA||{modulo:'',campi:['','','']},PARERE_T=[['bug','Ho trovato un bug','Cosa è successo? E cosa stavi facendo?'],['idea','Ho un’idea','Cosa cambieresti o aggiungeresti?']];
+let paT='bug',paTesto='',paInvio=0,paDove=leggi('dove',null);
+// dove si stava giocando e gli ultimi errori: resta scritto anche se il gioco si chiude da solo
+const paErr=leggi('errori',[]),paErrore=t=>{t=String(t||'').slice(0,160);if(!t||paErr[paErr.length-1]===t)return;paErr.push(t);if(paErr.length>3)paErr.shift();store.set('errori',JSON.stringify(paErr))};
+addEventListener('error',e=>{if(e.message)paErrore(e.message+(e.lineno?' riga '+e.lineno+':'+e.colno:''))});addEventListener('unhandledrejection',e=>paErrore(e.reason?.message||e.reason));
+setInterval(()=>{if(!['play','talk','rule','dead','pause','mini'].includes(state)&&!(typeof PV!=='undefined'&&PV))return;
+  const t=PV?'PvP, '+(SALA_MAPPE[PV.map]?.n||PV.map)+', con '+LOOK[salaIo()].n:`Livello ${lvl+1}, ${LEVELS[lvl]?.name}${hard?', Maresciallo':''}${IN.on?', insieme':''}, con ${LOOK[P?.who]?.n||'?'}, a ${Math.round((P?.x||0)/T)} blocchi`;if(t!==paDove){paDove=t;store.set('dove',JSON.stringify(t))}},3000);
+const paDettagli=()=>['Nome: '+(sfida.n||'non lo dice'),'Ultima cosa giocata: '+(paDove||'niente'),'Progressi: livello '+(best+1),'Versione: '+VERSIONE+(appAperta()?', app':''),'Schermo: '+innerWidth+'x'+innerHeight+' x'+(devicePixelRatio||1)+(leggera?', grafica leggera':'')+(lingua==='en'?', inglese':''),'Telefono: '+navigator.userAgent.slice(0,180),'Quando: '+new Date().toLocaleString('it-IT'),...(paErr.length?['Errori: '+paErr.join(' | ')]:[])].join('\n');
+// ---------- La coda ----------
+const paCoda=()=>{const q=leggi('pareri',[]);return Array.isArray(q)?q:[]};
+async function paManda(){if(paInvio||!PARERE.modulo||!IN_SITO)return;paInvio=1;try{for(let q;(q=paCoda()[0]);){const f=new URLSearchParams();PARERE.campi.forEach((c,i)=>f.set(c,q[i]));
+  await fetch(PARERE.modulo,{method:'POST',mode:'no-cors',body:f,credentials:'omit',signal:AbortSignal.timeout?.(12000)});store.set('pareri',JSON.stringify(paCoda().filter(x=>x[3]!==q[3])))}}catch{}paInvio=0}
+addEventListener('online',paManda);setTimeout(paManda,4000);
+// ---------- La schermata ----------
+function parere(fatto){if(!L.menu)attract();state='info';schermo='parere';$('info').classList.remove('pieno');
+  if(fatto){pan(`<h2>Grazie!</h2><p>${fatto==='si'?'Il messaggio è partito: lo leggiamo noi che facciamo il gioco.':'Il messaggio è salvato su questo telefono. Parte da solo appena si può: basta riaprire il gioco.'}</p><div class="row"><button class="k hot" data-a="back">Menu</button><button class="k" data-a="paAltro">Scrivine un altro</button></div>`);return show()}
+  const q=PARERE_T.find(x=>x[0]===paT);
+  pan(`<h2>Aiutaci a migliorarlo</h2><div class="pat" role="radiogroup" aria-label="Cosa vuoi dirci?">${PARERE_T.map(([k,n])=>`<button role="radio" aria-checked="${k===paT}" data-a="paTipo" data-x="${k}">${n}</button>`).join('')}</div><textarea id="patx" rows="3" maxlength="800" aria-label="Il tuo messaggio" placeholder="${q[2]}"></textarea><div class="pan2"><input id="pano" maxlength="14" autocomplete="off" aria-label="Il tuo nome" placeholder="Il tuo nome, se vuoi"><small>Mandiamo anche a che punto sei, il modello di telefono e gli errori del gioco.</small></div><p id="smsg" class="sfm" role="status"></p><div class="row"><button class="k" data-a="back">Indietro</button><button class="k hot" data-a="paVia">${IN_SITO?'Manda':'Mandalo in chat'}</button></div>`);
+  $('patx').value=paTesto;$('pano').value=sfida.n;$('patx').addEventListener('input',e=>paTesto=e.target.value);
+  for(const e of[$('patx'),$('pano')])for(const t of['keydown','keyup','contextmenu'])e.addEventListener(t,q=>q.stopPropagation());show()}
+Object.assign(ACT,{paTipo(b){paT=b.dataset.x;paNome();parere()},paAltro(){parere()},
+  async paVia(){const t=paTesto.trim();if(t.length<4)return salMsg('Scrivi due parole, se no non capiamo.');paNome();const riga=[PARERE_T.find(x=>x[0]===paT)[0]==='bug'?'Bug':'Idea',t,paDettagli(),Date.now().toString(36)+Math.random().toString(36).slice(2,6)];
+    if(!IN_SITO){const m=riga.slice(0,3).join('\n');let ok=0;if(navigator.share)try{await navigator.share({text:m});ok=1}catch(e){if(e.name==='AbortError')return}if(!ok)try{await navigator.clipboard.writeText(m);ok=1;salMsg('Copiato: incollalo in chat a chi ti ha passato il gioco.')}catch{salMsg('Non riesce a copiarlo: fai uno screenshot.')}return}
+    store.set('pareri',JSON.stringify([...paCoda(),riga].slice(-20)));paTesto='';sfx.lever();salMsg('Un attimo…');await paManda();if(schermo==='parere'&&state==='info')parere(paCoda().some(x=>x[3]===riga[3])?'poi':'si')}});
+function paNome(){const n=pulisciNome($('pano')?.value||'');if(n&&n!==sfida.n){sfida.n=n;salvaSfida()}}
+$('beta').addEventListener('click',()=>{wake();parere()});
 // ---------- Copie automatiche dei progressi: nessuno deve ricordarsi niente ----------
 // 1. Sul telefono: una seconda copia in un altro cassetto del browser. Se i progressi spariscono, all'apertura tornano da soli.
 //    Sull'iPhone quel cassetto di solito lo vede anche l'app installata, che altrimenti parte da zero.
