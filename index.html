@@ -2822,6 +2822,14 @@ const EN={
 "Il codice ha 5 caratteri: ricontrollalo.":"The code has 5 characters: check it again.",
 "Rientro nella stanza…":"Going back to the room…",
 "Se chiudi o ricarichi, rientri da solo senza codice.":"If you close or reload, you come back in without the code.",
+"Partite insieme":"Games together",
+"Arrivo":"Finish",
+"{} stesi":"{} knocked out",
+"1 steso":"1 knocked out",
+"{}, {} in {}":"{}, {} in {}",
+"1 volta primo":"first once",
+"{} volte primo":"first {} times",
+"1 livello":"1 level",
 };
 // ---------- Secondo capitolo: le frasi in inglese (italiano esatto a sinistra, inglese a destra) ----------
 Object.assign(EN,{
@@ -6366,7 +6374,7 @@ const IN={on:0,arr:0,G:new Map(),fili:[]};
 const IN_LIV=3,IN_MAX=4,IN_COL=['#3f9a5a','#2f7fd6','#e0963a','#8a5ac8'],IN_LET='ABCDEFGHJKMNPQRTUVWXYZ2346789';
 const IN_POSTI=window.INPROVA||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const inCaso=n=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>IN_LET[x%IN_LET.length]).join('');
-const inNome=t=>String(t||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,10),inN=(v,a,b,z=0)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):z,inL=(v,n=60)=>Array.isArray(v)?v.slice(0,n):[];
+const inNome=t=>String(t||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,14).trim(),inN=(v,a,b,z=0)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):z,inL=(v,n=60)=>Array.isArray(v)?v.slice(0,n):[];
 const inUrl=u=>u.replace(/^wss?:\/\//,'').split(/[:/]/)[0];
 // ---- il filo ----
 function inCarica(){return IN.lib??=new Promise((ok,no)=>{if(window.mqtt)return ok();const s=document.createElement('script');s.src='mqtt.min.js?3';s.onload=ok;s.onerror=()=>{IN.lib=null;no()};document.head.append(s)})}
@@ -6395,19 +6403,21 @@ function inBatti(){
   if(IN.torno&&!IN.trovato&&!IN.G.size&&IN.fili.some(f=>f.pronto)&&ora-IN.nato>6000){IN.capo=IN.trovato=1;inStanzaUI()} // si rientra per primi: la stanza la si riapre
   if(!IN.capo&&IN.trovato&&IN.G.size!==undefined&&![...IN.G.values()].some(g=>g.capo)){IN.senza??=ora;if(ora-IN.senza>4000&&[...IN.G.keys()].every(k=>k>IN.id)){IN.capo=1;inAvviso('Adesso comandi tu')}}else IN.senza=null;
   const gioco=inVivo()&&IN.pronto;if(!saluto&&!gioco)return;
-  const m={nome:inMio(),capo:IN.capo?1:0,giro:IN.giro,liv:IN.liv,f:inFase(),ng:document.hidden?1:0,et:inEta(),br:IN.fili.filter(f=>f.pronto).map(f=>f.i)};
+  const m={nome:inMio(),capo:IN.capo?1:0,giro:IN.giro,liv:IN.liv,f:inFase(),ng:document.hidden?1:0,si:sfida.id,ko:IN.ko|0,ti:IN.arr?IN.ti:0,et:inEta(),br:IN.fili.filter(f=>f.pronto).map(f=>f.i)};
+  if(saluto&&inTic%75===1&&mieiValori().some(Boolean))m.sf=mieiValori();
   if(gioco){m.p=inCorpo();if(state==='play'&&!IN.arr){m.e=inNemici();if(IN.spari?.length)m.s=IN.spari.splice(0,6);if(L.chase&&inUltimo())m.h=[L.chase.on?1:0,Math.round(L.chase.x),Math.round(L.chase.y??11*T),+(L.chase.r||0).toFixed(2)]}
     if(IN.capo&&state==='play')m.ck=+clock.toFixed(3);if(inTic%5===0||saluto)m.w=inFatti()}
   inManda(m,saluto);if(saluto){if(state==='info'&&schermo==='insieme'||state==='rule'||state==='win')inStanzaUI()}}
 const inEta=()=>Math.round(performance.now()-IN.nato);
-const inMio=()=>inNome(store.get('nomeio'))||'Amico';
+// il nome è lo stesso delle Sfide: uno solo per tutto il gioco
+const inMio=()=>inNome(sfida.n)||'Amico';
 function inPosta(m){
   if(!IN.on||!m||typeof m!=='object'||typeof m.d!=='string'||m.d.length!==8||m.d===IN.id||typeof m.n!=='number')return;let g=IN.G.get(m.d);
   if(m.via){if(g){IN.G.delete(m.d);inAvviso(g.nome+' è uscito');inStanzaUI()}return}
   if(!g){if(typeof m.nome!=='string')return;
     if(IN.G.size>=IN_MAX-1){if(!IN.capo&&performance.now()-IN.nato<5000&&!IN.giro&&[...IN.G.values()].every(g=>g.et>inEta())&&inN(m.et,0,1e9)>inEta()){inScorda();inMenu('In questa partita siete già in '+IN_MAX+'.')}return}
     IN.G.set(m.d,g={id:m.d,n:-1,x:0,y:0,br:[],e:new Map(),P:{}});if(IN.giro||IN.capo)inAvviso(inNome(m.nome)+' è entrato')}
-  if(m.n<=g.n)return;g.n=m.n;g.sentito=performance.now();g.nome=inNome(m.nome)||'Amico';g.capo=m.capo?1:0;g.nascosto=m.ng?1:0;g.et=inN(m.et,0,1e9);g.f=String(m.f).slice(0,8);g.giro=inN(m.giro,0,1e6)|0;g.liv=inN(m.liv,0,IN_LIV-1)|0;g.br=inL(m.br,8).filter(Number.isInteger);IN.trovato=1;
+  if(m.n<=g.n)return;g.n=m.n;g.sentito=performance.now();g.nome=inNome(m.nome)||'Amico';g.capo=m.capo?1:0;g.nascosto=m.ng?1:0;g.et=inN(m.et,0,1e9);g.si=/^[a-z0-9]{6}$/.test(m.si)?m.si:'';g.ko=inN(m.ko,0,999)|0;g.ti=inN(m.ti,0,1e6)|0;if(Array.isArray(m.sf))inTempi(g,m.sf);g.f=String(m.f).slice(0,8);g.giro=inN(m.giro,0,1e6)|0;g.liv=inN(m.liv,0,IN_LIV-1)|0;g.br=inL(m.br,8).filter(Number.isInteger);IN.trovato=1;
   if(g.capo&&IN.capo&&(g.giro>IN.giro||g.giro===IN.giro&&g.id<IN.id))IN.capo=0; // due capi: ne resta uno
   if(g.capo&&!IN.capo&&g.giro>IN.giro)return inParti(g.giro,g.liv);
   if(state==='rule'&&IN.pronto)inAttesa();
@@ -6453,7 +6463,7 @@ function inSparo(a){if(!Array.isArray(a)||shots.length>40)return;const k=a[0],am
   if(k==='nube'){q.r=12;q.f=/^#[0-9a-f]{6}$/i.test(a[8])?a[8]:'#e85a9a'}if(k==='corpo')q.o=typeof a[7]==='string'&&Object.hasOwn(LOOK,a[7])?LOOK[a[7]]:CIV[0];if(k==='bul')sfx.shot();shots.push(q)}
 // ---- quello che è successo nel livello ----
 function inMondo(){ // appena caricato: si danno i numeri a nemici, muri e checkpoint, uguali su tutti i telefoni
-  IN.mondo=L;IN.nemici=L.e.filter(e=>!e.st);IN.nemici.forEach((e,i)=>{e.nn=i;e.hp0=e.hp});IN.muri=[...L.s];IN.casse=L.s.filter(s=>s.t==='crate').map(s=>({s,v:0,x:s.x}));IN.spari=[];IN.vol=null;IN.arr=0;IN.pronto=0;
+  IN.mondo=L;IN.nemici=L.e.filter(e=>!e.st);IN.nemici.forEach((e,i)=>{e.nn=i;e.hp0=e.hp});IN.muri=[...L.s];IN.casse=L.s.filter(s=>s.t==='crate').map(s=>({s,v:0,x:s.x}));IN.spari=[];IN.vol=null;IN.ko=0;IN.arr=0;IN.pronto=0;
   for(const g of IN.G.values()){g.e.clear();g.P={};g.qui=false}
   P.x+=[IN.id,...IN.G.keys()].sort().indexOf(IN.id)*26}
 function inFatti(){const vivi=new Set(L.e);return{
@@ -6470,7 +6480,7 @@ function inPrendiFatti(w,g){
   if(lvl)for(const k of inL(w.a,8))if(CREW.includes(k)&&!P.crew.includes(k)&&L.npc.some(n=>n.who===k)){P.crew.push(k);L.npc=L.npc.filter(n=>n.who!==k);sblocca(k);sfx.item();say(LOOK[k].n+' è con voi!',P.x,P.y-110,'#c8f04a',18,1.8);ui()}}
 // ---- ogni istante ----
 function inPasso(dt){
-  if(!inVivo())return;const ora=performance.now();
+  if(!inVivo())return;const ora=performance.now();IN.ko=run.ko|0; // le scene hanno un conto loro: vale quello preso mentre si gioca
   for(const g of inAmici()){const q=g.P,a=Math.min(.18,(ora-g.t)/1000)*(inAttivo(g)?1:0),u=Math.min(1,dt*16),x=g.tx+q.vx*a,y=g.ty+(q.on?0:q.vy*a);q.x+=(x-q.x)*u;q.y+=(y-q.y)*u;if(inAttivo(g))q.ph+=Math.abs(q.vx)*dt*.075}
   for(const q of IN.casse)if(Math.abs(q.s.x-q.x)>.5){q.x=q.s.x;q.v+=1+(IN.id.charCodeAt(0)%2)}
   inNuoviTiri();if(L.chase?.on&&IN.vol&&!inUltimo()){const h=L.chase;h.x+=(IN.vol[0]-h.x)*Math.min(1,dt*10);h.y=IN.vol[1];h.r=IN.vol[2]}
@@ -6479,8 +6489,8 @@ function inPasso(dt){
 function inUltimo(){if(!IN.on)return true;if(state!=='play'||IN.arr)return![...IN.G.values()].some(g=>g.qui&&inAttivo(g));for(const g of IN.G.values())if(g.qui&&inAttivo(g)&&g.P.who&&(g.P.x<P.x||g.P.x===P.x&&g.id<IN.id))return false;return true}
 // ---- fine livello: si aspettano tutti ----
 const inTutti=()=>[...IN.G.values()].every(g=>g.giro===IN.giro&&g.f==='arrivo'||g.giro!==IN.giro);
-function inArrivo(){if(!IN.arr){IN.arr=1;P.vx=0;P.inv=9;sfx.win();if(!inTutti())say('Arrivato! Ora aspetta gli altri',P.x,P.y-110,'#c8f04a',18,2.5)}return inTutti()}
-function inAspetta(dt){run.t+=dt;world(dt);for(const e of L.e){e.t+=dt;if(e.ko){e.ko+=dt;continue}const g=[...IN.G.values()].map(g=>g.e.get(e.nn)).find(q=>q&&performance.now()-q.t<450);if(g){e.x+=(g.x-e.x)*Math.min(1,dt*13);e.y=g.y;e.dir=g.dir;e.al=g.al;e.stun=g.stun;e.ph=g.ph}}L.e=L.e.filter(e=>!(e.ko>2.6));shots=shots.filter(q=>{q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});P.ph=0;banner='Aspetti '+[...IN.G.values()].filter(g=>g.giro===IN.giro&&g.f!=='arrivo').map(g=>g.nome).join(' e ')}
+function inArrivo(){if(!IN.arr){IN.arr=1;IN.ti=Math.max(1,Math.floor(run.t*10));P.vx=0;P.inv=9;sfx.win();if(!inTutti())say('Arrivato! Ora aspetta gli altri',P.x,P.y-110,'#c8f04a',18,2.5)}return inTutti()}
+function inAspetta(dt){world(dt);for(const e of L.e){e.t+=dt;if(e.ko){e.ko+=dt;continue}const g=[...IN.G.values()].map(g=>g.e.get(e.nn)).find(q=>q&&performance.now()-q.t<450);if(g){e.x+=(g.x-e.x)*Math.min(1,dt*13);e.y=g.y;e.dir=g.dir;e.al=g.al;e.stun=g.stun;e.ph=g.ph}}L.e=L.e.filter(e=>!(e.ko>2.6));shots=shots.filter(q=>{q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});P.ph=0;banner='Aspetti '+[...IN.G.values()].filter(g=>g.giro===IN.giro&&g.f!=='arrivo').map(g=>g.nome).join(' e ')}
 // ---- si torna in gioco accanto a un amico, o dal checkpoint se sono giù tutti ----
 function inRinasci(){
   const A=inAmici().filter(g=>inAttivo(g)&&g.safe&&g.safe.x>keep.x-200).sort((a,b)=>b.safe.x-a.safe.x)[0],q=A?A.safe:keep;
@@ -6509,7 +6519,7 @@ function inParti(giro,liv){
 // ---- schermate ----
 const inB=(a,t,k='')=>`<button class="k ${k}" data-in="${a}">${t}</button>`;
 function inApri(){if(state!=='info')attract();state='info';schermo='insieme';$('info').classList.remove('pieno')}
-function inMenu(msg=''){inApri();const n=inNome(store.get('nomeio'));
+function inMenu(msg=''){inApri();const n=inNome(sfida.n);
   pan(`<h2>Gioca insieme</h2>${msg?`<p><b>${msg}</b></p>`:''}<p>Fino a ${IN_MAX} telefoni, ognuno col suo, anche su reti diverse. Per ora i primi ${IN_LIV} livelli del capitolo 1.</p><p>Il tuo nome: <b>${n||'non l’hai ancora scelto'}</b></p><div class="row">${IN.inv?inB('inv','Entra nella partita '+IN.inv,'hot'):inB('crea','Crea la partita','hot')}${inB('cod','Ho un codice','lime')}${inB('nome','Cambia nome')}${inB('via','Indietro')}</div>`);show()}
 function inElenco(){return'<p>'+[[inMio()+' (tu)',IN.capo],...[...IN.G.values()].map(g=>[g.nome,g.capo])].map(([n,k])=>`<b>${n}</b>${k?', comanda':''}`).join('<br>')+'</p>'}
 let inHtml='';
@@ -6519,22 +6529,35 @@ function inStanzaUI(){
   if(state==='win')return inFine();if(state==='rule'){if(IN.pronto)inAttesa();return}if(state!=='info'&&state!=='menu')return;inApri();
   const rete=!n?performance.now()-IN.nato>15000?'<p><b>Questo telefono non riesce a collegarsi.</b> Prova coi dati al posto del Wi-Fi, o al contrario.</p>':'<p>Mi collego…</p>':`<p><small>Centralini raggiunti: ${n} su ${IN_POSTI.length}</small></p>`;
   if(!IN.capo&&!IN.trovato)inPan(`<h2>Cerco la partita ${IN.cod}</h2><p>${performance.now()-IN.nato>9000?'Ancora nessuno. Controlla il codice, e che chi l’ha creata abbia il gioco aperto davanti.':IN.torno?'Rientro nella stanza…':'Un attimo…'}</p>${rete}<div class="row">${inB('via','Lascia stare')}</div>`);
-  else inPan(`<h2>Codice <span style="color:#ff4d3d;letter-spacing:.14em">${IN.cod}</span></h2>${inElenco()}${rete}<p>${IN.capo?IN.G.size?'Ci siete? Scegli da dove partire.':'Manda l’invito, poi torna qui e aspetta gli altri.':'Fa partire '+capo+'.'} Se chiudi o ricarichi, rientri da solo senza codice.</p><div class="row">${IN.capo?Array.from({length:IN_LIV},(_,i)=>inB('liv'+i,'Livello '+(i+1),i===Math.min(IN.pross||0,IN_LIV-1)&&IN.G.size?'hot':'')).join(''):''}</div><div class="row" style="margin-top:8px">${inB('invito','Manda l’invito',IN.capo&&!IN.G.size?'hot':'lime')}${inB('esci','Esci')}</div>`);show()}
+  else inPan(`<h2>Codice <span style="color:#ff4d3d;letter-spacing:.14em">${IN.cod}</span></h2>${inElenco()}${rete}<p>${IN.capo?IN.G.size?'Ci siete? Scegli da dove partire.':'Manda l’invito, poi torna qui e aspetta gli altri.':'Fa partire '+capo+'.'} Se chiudi o ricarichi, rientri da solo senza codice.</p><div class="row">${IN.capo?Array.from({length:IN_LIV},(_,i)=>inB('liv'+i,'Livello '+(i+1),i===Math.min(IN.pross||0,IN_LIV-1)&&IN.G.size?'hot':'')).join(''):''}</div><div class="row" style="margin-top:8px">${inB('invito','Manda l’invito',IN.capo&&!IN.G.size?'hot':'lime')}${inB('nome','Nome: '+inMio())}${inB('esci','Esci')}</div>`);show()}
 const inPronti=()=>[...IN.G.values()].every(g=>g.giro<IN.giro&&performance.now()-IN.parT>25000||g.giro===IN.giro&&g.f!=='intro');
 function inPronto(){IN.pronto=1;IN.parT=performance.now();if([...IN.G.values()].some(g=>g.giro===IN.giro&&['play','morto','arrivo'].includes(g.f))||inPronti())return go('play');inAttesa()}
 function inAttesa(){if(inPronti()||[...IN.G.values()].some(g=>g.giro===IN.giro&&g.f==='play'))return go('play');
   inPan(`<h2>Aspettiamo gli altri</h2><p>Manca ${[...IN.G.values()].filter(g=>!(g.giro===IN.giro&&g.f!=='intro')).map(g=>`<b>${g.nome}</b>`).join(' e ')}. Si parte tutti insieme.</p><div class="row">${inB('ora','Parti lo stesso')}</div>`)}
-function inFine(){const r=$('info').querySelector('.row');if(!r)return;const ult=IN.liv>=IN_LIV-1,capo=[...IN.G.values()].find(g=>g.capo)?.nome||'chi comanda',h=IN.capo?(ult?'':inB('liv'+(IN.liv+1),'Livello '+(IN.liv+2),'hot'))+inB('liv'+IN.liv,'Rigioca')+inB('sala','Alla stanza',ult?'hot':'')+inB('esci','Esci'):`<p>Il prossimo livello lo fa partire ${capo}.</p>`+inB('esci','Esci');if(r.dataset.h!==h){r.dataset.h=h;r.innerHTML=h}}
-function inPausa(){pan('<h2>Pausa</h2><p>Gli altri vanno avanti. Mentre sei fermo non ti tocca nessuno.</p>'+volRiga()+`<div class="row">${'<button class="k hot" data-a="resume">Riprendi</button>'}${inB('vai','Raggiungi gli amici','lime')}${inB('esci','Esci dalla partita')}</div>`);volUI()}
+// ---- gara: chi arriva prima e chi ne stende di più. Il tempo si ferma quando arrivi tu, non quando arrivano gli altri ----
+const inPosti=(R,k,su)=>[...R].sort((a,b)=>su?b[k]-a[k]:a[k]-b[k]);
+const inListe=(R,a,b)=>'<div class="sfl">'+[['ti',a,0,oraDec],['ko',b,1,v=>v===1?'1 steso':v+' stesi']].map(([k,t,su,f])=>{const O=inPosti(R.filter(g=>su||g.ti),k,su);return O.length?`<div><h3>${t}</h3><ol>${O.map(g=>riga(g,O.findIndex(x=>x[k]===g[k]),f(g[k]))).join('')}</ol></div>`:''}).join('')+'</div>';
+const inCorridori=()=>[{id:sfida.id,n:inMio(),io:1,ko:IN.ko|0,ti:IN.arr?IN.ti:0},...[...IN.G.values()].filter(g=>g.giro===IN.giro).map(g=>({id:g.si,n:g.nome,ko:g.ko,ti:g.ti}))];
+// il conto delle partite insieme: resta sul telefono e si vede in Collezione, Sfida
+const inConto=()=>{const q=leggi('coop',{});q.g??={};return q};
+function inSegna(){if(IN.segnato===IN.giro)return;IN.segnato=IN.giro;const R=IN.cls=inCorridori().filter(g=>g.ti);if(R.length<2)return;const q=inConto(),t=Math.min(...R.map(g=>g.ti)),k=Math.max(...R.map(g=>g.ko));
+  for(const g of R){if(!g.id)continue;if(!q.g[g.id]&&Object.keys(q.g).length>=20)continue;const x=q.g[g.id]??={v:0,s:0,k:0,p:0};x.n=g.n;x.p++;x.k+=g.ko;if(g.ti===t)x.v++;if(k&&g.ko===k)x.s++}store.set('coop',JSON.stringify(q))}
+function inTabellone(){const L0=Object.entries(inConto().g);if(!L0.length)return'';const v=(n,a,b)=>n===1?'1 '+a:n+' '+b;
+  return`<h2>Partite insieme</h2><ol class="sfg">${L0.sort((a,b)=>b[1].v+b[1].s-a[1].v-a[1].s||b[1].k-a[1].k).map(([id,x],k)=>riga({n:id===sfida.id?inMio():inNome(x.n),io:id===sfida.id},k,`${v(x.v|0,'volta primo','volte primo')}, ${v(x.k|0,'steso','stesi')} in ${v(x.p|0,'livello','livelli')}`)).join('')}</ol>`}
+// chi è nella stanza entra da solo nella classifica dei tempi, senza mandarsi i codici
+function inTempi(g,t){if(!g.si||g.si===sfida.id||!t.every(v=>Number.isInteger(v)&&v>=0&&v<1e8))return;const k=t.join();if(g.tk===k)return;g.tk=k;aggiungiSfide([{id:g.si,n:g.nome,t:LEVELS.map((_,i)=>t[i]||0)}])}
+function inFine(){inSegna();if(IN.cls?.length>1&&!$('info').querySelector('[data-gara]')){const d=document.createElement('div');d.dataset.gara=1;d.style.cssText='display:contents';d.innerHTML=inListe(IN.cls,'Arrivo','Stesi');const h=$('info').querySelector('h2');h?.after(d);const r=$('info').querySelector('.row');if(r)d.after(r)}
+  const r=$('info').querySelector('.row');if(!r)return;const ult=IN.liv>=IN_LIV-1,capo=[...IN.G.values()].find(g=>g.capo)?.nome||'chi comanda',h=IN.capo?(ult?'':inB('liv'+(IN.liv+1),'Livello '+(IN.liv+2),'hot'))+inB('liv'+IN.liv,'Rigioca')+inB('sala','Alla stanza',ult?'hot':'')+inB('esci','Esci'):`<p>Il prossimo livello lo fa partire ${capo}.</p>`+inB('esci','Esci');if(r.dataset.h!==h){r.dataset.h=h;r.innerHTML=h}}
+function inPausa(){pan('<h2>Pausa</h2><p>Gli altri vanno avanti. Mentre sei fermo non ti tocca nessuno.</p>'+volRiga()+`<div class="row">${'<button class="k hot" data-a="resume">Riprendi</button>'}${inB('vai','Raggiungi gli amici','lime')}${inB('esci','Esci dalla partita')}</div>`+(IN.G.size?inListe(inCorridori(),'Arrivo','Stesi'):''));volUI()}
 async function inInvita(){const u=location.href.split('#')[0]+'#'+IN.cod,t='Ridateci la panetta, entra nella mia partita: '+u+' (codice '+IN.cod+')';
   if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);inAvviso('Invito copiato: incollalo in chat')}catch{inAvviso('Digli il codice a voce: '+IN.cod)}}
-function inChiediNome(sempre){if(!sempre&&inNome(store.get('nomeio')))return true;const n=inNome(prompt('Come ti chiami? (massimo 10 lettere)',inNome(store.get('nomeio'))));if(n)store.set('nomeio',n);return!!n}
+function inChiediNome(sempre){if(!sempre&&inNome(sfida.n))return true;const n=inNome(prompt('Come ti chiami? È il nome che vedono gli amici, anche nelle Sfide.',inNome(sfida.n)));if(n){sfida.n=n;salvaSfida()}return!!n}
 const inCod=t=>{const k=(String(t||'').toUpperCase().match(/[A-Z0-9]/g)||[]).join('');return k.length===5?k:''};
 const inLivello=i=>{if(!IN.capo)return;IN.pross=i+1;inParti(Math.max(IN.giro,...[...IN.G.values()].map(g=>g.giro))+1,i);inBattiSubito()};
 const inBattiSubito=()=>{inTic=0;inBatti()};
 const inScorda=()=>{inEsci();store.set('stanza','null')};
 const IN_ACT={crea(){if(inChiediNome())inEntra(inCaso(5),1)},cod(){if(!inChiediNome())return;const t=prompt('Il codice della partita (5 caratteri)','');if(t===null)return;const k=inCod(t);k?inEntra(k,0):inMenu('Il codice ha 5 caratteri: ricontrollalo.')},
-  inv(){const k=IN.inv;if(!inChiediNome())return;IN.inv='';history.replaceState(null,'',location.pathname);inEntra(k,0)},nome(){inChiediNome(1);inMenu()},via(){inScorda();IN.inv='';attract();go('menu')},esci(){inScorda();attract();go('menu')},
+  inv(){const k=IN.inv;if(!inChiediNome())return;IN.inv='';history.replaceState(null,'',location.pathname);inEntra(k,0)},nome(){inChiediNome(1);IN.on?(inBattiSubito(),inStanzaUI()):inMenu()},via(){inScorda();IN.inv='';attract();go('menu')},esci(){inScorda();attract();go('menu')},
   invito:inInvita,sala(){attract();state='info';inStanzaUI()},ora(){go('play')},vai(){if(inAmici().some(inAttivo)){const h=P.hp;inRinasci();P.hp=h}else{go('play');inAvviso('Non c’è nessuno da raggiungere')}}};
 $('info').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(!b)return;e.stopImmediatePropagation();wake();const a=b.dataset.in;a.startsWith('liv')?inLivello(clamp(+a.slice(3)||0,0,IN_LIV-1)):IN_ACT[a]?.()},true);
 $('min').addEventListener('click',()=>{wake();IN.on?inStanzaUI():inMenu()});
@@ -6543,7 +6566,7 @@ let inNas=0;document.addEventListener('visibilitychange',()=>{if(!IN.on)return;i
   for(const f of IN.fili)try{if(!f.c.connected)f.c.reconnect();else if(tanto){f.pronto=0;f.c.end(true,{},()=>{if(IN.fili.includes(f))f.c.reconnect()})}}catch{}});
 addEventListener('pagehide',e=>{if(!e.persisted)inEsci()});
 const IN_SITO=!!window.INPROVA||/\.github\.io$/.test(location.hostname);
-function inAvvio(){if(!IN_SITO)return;$('min').hidden=false;document.querySelector('.bt').classList.add('insieme');IN.inv=inCod(location.hash.slice(1));const q=inStanzaMia();if(IN.inv&&IN.inv!==q?.cod)return inMenu('Ti hanno invitato.');if(q&&inNome(store.get('nomeio'))){IN.inv='';history.replaceState(null,'',location.pathname);inEntra(q.cod,0)}}
+function inAvvio(){if(!IN_SITO)return;if(!inNome(sfida.n)&&inNome(store.get('nomeio'))){sfida.n=inNome(store.get('nomeio'));salvaSfida()}$('min').hidden=false;document.querySelector('.bt').classList.add('insieme');IN.inv=inCod(location.hash.slice(1));const q=inStanzaMia();if(IN.inv&&IN.inv!==q?.cod)return inMenu('Ti hanno invitato.');if(q&&inNome(sfida.n)){IN.inv='';history.replaceState(null,'',location.pathname);inEntra(q.cod,0)}}
 // ---------- Impatti sul telefono e salvataggio automatico ----------
 const vib=p=>{try{navigator.vibrate?.(p)}catch{}};
 let corsaK='',corsaT=0;
@@ -8149,7 +8172,7 @@ function drawMenu(){const G=P.crew,N=G.length;const q=S*DPR;c.setTransform(q,0,0
 function loop(now){requestAnimationFrame(loop);sentiScatti(now-last);const dt=Math.min(.034,(now-last)/1000||0);last=now;tick(dt);
   if(state==='info'&&schermo==='map');else if(state==='carica')drawAttesa();else if(state==='menu'||state==='info'){sfila(dt);draw();if(state==='menu'||schermo==='cre')drawMenu()}else if(state==='talk'&&NM)drawNuovo();else{draw();if(state==='talk'&&CS)drawScena()}if(state==='info'||fineLiv)gpDraw();if(state==='mini'&&mg)disegnaMini();
   if(state==='talk'&&CS&&!NM&&(inRadio(CS.w)||!dove(CS.w))){const m=$('talk').querySelector('canvas');face(m,m.dataset.w,recita(m.dataset.w),'#ffb14a')}}
-resize();addEventListener('resize',resize);attract();show();$('arrivo')?.remove();inAvvio();
+resize();addEventListener('resize',resize);attract();show();$('arrivo')?.remove();queueMicrotask(inAvvio);
 document.fonts?.load('20px "Dela Gothic One"').then(resize).catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>state==='menu'?{}:{lvl,keep});hot?.ready?.(d=>{if(d?.keep){load(d.lvl,d.keep);state='play';pause()}});
 /*TEST*/
@@ -8607,7 +8630,7 @@ const podio=i=>giocatori().filter(g=>g.t[i]>0).sort((a,b)=>aPunti(i)?b.t[i]-a.t[
 // in ogni livello: 3 punti al primo, 2 al secondo, 1 al terzo. Contano solo i livelli giocati da almeno due
 function generale(){const G=giocatori().map(g=>({...g,p:0,v:0,f:g.t.filter(Boolean).length}));LEVELS.forEach((_,i)=>{const R=podio(i);if(R.length<2)return;R.slice(0,3).forEach((g,k)=>{const q=G.find(x=>x.id===g.id),pari=R.findIndex(x=>x.t[i]===g.t[i]);q.p+=3-pari;if(!pari)q.v++})});return G.sort((a,b)=>b.p-a.p||b.v-a.v||b.f-a.f)}
 // fine livello: segna il tempo e dice chi hai davanti
-function segnaTempo(){const i=lvl,ora=aPunti(i)?rec[i]?.[0]||0:Math.max(1,Math.floor(run.t*10)),pr=sfida.t[i];let nuovo=0;if(!aPunti(i)&&(!pr||ora<pr)){sfida.t[i]=ora;salvaSfida();nuovo=!!pr}
+function segnaTempo(){if(IN.on)return'';const i=lvl,ora=aPunti(i)?rec[i]?.[0]||0:Math.max(1,Math.floor(run.t*10)),pr=sfida.t[i];let nuovo=0;if(!aPunti(i)&&(!pr||ora<pr)){sfida.t[i]=ora;salvaSfida();nuovo=!!pr}
   const R=podio(i),k=R.findIndex(g=>g.io),io=R[k],diff=(a,b)=>aPunti(i)?Math.abs(a-b).toLocaleString('it-IT')+' punti':(Math.abs(a-b)/10).toFixed(1).replace('.',',')+' secondi';let t='';
   if(R.length>1&&io){const g=R[k?k-1:1],d=Math.abs(g.t[i]-io.t[i]);t=!d?`Pari con <b>${g.n}</b>. Che schifo, un pareggio.`:k?`<b>${g.n}</b> ti sta davanti di ${diff(g.t[i],io.t[i])}.`:`Sei primo: <b>${g.n}</b> è dietro di ${diff(g.t[i],io.t[i])}.`}
   if(!t&&(aPunti(i)||!nuovo&&!pr))return''; // prima volta e nessun amico: il tempo è già nello scontrino
@@ -8632,7 +8655,7 @@ function schedaSfida(tab){const am=Object.keys(sfida.a).length,m=`<p class="sfm"
   const G=generale(),u=G.length-1,fatti=LEVELS.map((D,i)=>[D,i,podio(i)]).filter(q=>q[2].length);
   pan(`<h2>Collezione</h2>${tab}<div class="row sfb"><button class="k lime" data-c="s:manda">Manda i tuoi tempi</button><button class="k" data-c="s:metti">Aggiungi un amico</button><button class="k" data-c="s:nome">${sfida.n?'Nome: '+sfida.n:'Scegli il nome'}</button></div>${m}`+
     (am?`<ol class="sfg">${G.map((g,k)=>riga(g,k,`${g.p} punti, ${g.v} ${g.v===1?'livello vinto':'livelli vinti'}${k===u&&G[0].p>g.p?'. Paga lo spritz':''}`,g.io?'':`<button data-c="s:via-${g.id}" aria-label="Togli ${g.n}">Togli</button>`)).join('')}</ol><p class="sfn">In ogni livello: 3 punti al primo, 2 al secondo, 1 al terzo.</p>`:`<div class="oro"><h2>Chi è il più veloce?</h2><p>1. Finisci un livello: il tempo si segna da solo.<br>2. Tocca «Manda i tuoi tempi» e mandali nel gruppo.<br>3. Gli amici incollano il messaggio nel loro gioco e ti rispondono con il loro.</p></div>`)+
-    (fatti.length?`<div class="sfl">${fatti.map(([D,i,R])=>`<div><h3>${i+1}. ${D.name}</h3><ol>${R.slice(0,5).map(g=>riga(g,R.findIndex(x=>x.t[i]===g.t[i]),valore(i,g.t[i]))).join('')}</ol></div>`).join('')}</div>`:am?'':'<p class="sfn">Non hai ancora tempi segnati: valgono i livelli finiti da adesso in poi.</p>'))}
+    inTabellone()+(fatti.length?`<div class="sfl">${fatti.map(([D,i,R])=>`<div><h3>${i+1}. ${D.name}</h3><ol>${R.slice(0,5).map(g=>riga(g,R.findIndex(x=>x.t[i]===g.t[i]),valore(i,g.t[i]))).join('')}</ol></div>`).join('')}</div>`:am?'':'<p class="sfn">Non hai ancora tempi segnati: valgono i livelli finiti da adesso in poi.</p>'))}
 async function copiaSfida(){const e=$('scod'),t=e.value;let ok=false;try{e.focus({preventScroll:true});e.setSelectionRange(0,t.length);ok=document.execCommand('copy')}catch{}if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch{}if(ok)e.blur();salMsg(ok?'Copiato. Adesso incollalo nella chat.':'Non lo copia da solo: tieni premuto sul testo, Seleziona tutto e Copia.')}
 function sfidaClick(v){const k=v.slice(2);
   if(k==='copia')return void copiaSfida();
