@@ -561,7 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2Lj
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='313227594';
+const VERSIONE='4255080115';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -11666,8 +11666,8 @@ if(IN_SITO){appTasto();document.addEventListener('visibilitychange',()=>{if(!doc
   addEventListener('pointerup',metti);addEventListener('popstate',()=>{guardia=0;if(['play','talk','rule','mini','dead','pause'].includes(state)){metti();if(state==='play')pause()}else if(state==='info'){metti();menu()}})}
 // ---------- Il tasto BETA: chi prova il gioco segnala un bug o manda un'idea ----------
 // I messaggi finiscono in un Modulo Google, e da lì in un foglio che leggiamo solo noi. PARERE.modulo è l'indirizzo per rispondere (…/formResponse),
-// PARERE.campi sono le tre domande nell'ordine: tipo, messaggio, dettagli. Finché manca, o senza internet, i messaggi restano sul telefono e partono da soli alla prima occasione.
-const PARERE=window.PARERE_PROVA||{modulo:'',campi:['','','']},PARERE_T=[['bug','Ho trovato un bug','Cosa è successo? E cosa stavi facendo?'],['idea','Ho un’idea','Cosa cambieresti o aggiungeresti?']];
+// PARERE.campo è la sua unica domanda (entry.…): dentro ci va tutto, tipo, messaggio e dettagli. Finché manca, o senza internet, i messaggi restano sul telefono e partono da soli alla prima occasione.
+const PARERE=window.PARERE_PROVA||{modulo:'https://docs.google.com/forms/d/e/1FAIpQLSc7SljaYFoaNxlFuHHkgzny5vsL8KpyFTLXX7fUlUc8XzHe4g/formResponse',campo:'entry.357512198'},PARERE_T=[['bug','Ho trovato un bug','Cosa è successo? E cosa stavi facendo?'],['idea','Ho un’idea','Cosa cambieresti o aggiungeresti?']];
 let paT='bug',paTesto='',paInvio=0,paDove=leggi('dove',null);
 // dove si stava giocando e gli ultimi errori: resta scritto anche se il gioco si chiude da solo
 const paErr=leggi('errori',[]),paErrore=t=>{t=String(t||'').slice(0,160);if(!t||paErr[paErr.length-1]===t)return;paErr.push(t);if(paErr.length>3)paErr.shift();store.set('errori',JSON.stringify(paErr))};
@@ -11677,7 +11677,7 @@ setInterval(()=>{if(!['play','talk','rule','dead','pause','mini'].includes(state
 const paDettagli=()=>['Nome: '+(sfida.n||'non lo dice'),'Ultima cosa giocata: '+(paDove||'niente'),'Progressi: livello '+(best+1),'Versione: '+VERSIONE+(appAperta()?', app':''),'Schermo: '+innerWidth+'x'+innerHeight+' x'+(devicePixelRatio||1)+(leggera?', grafica leggera':'')+(lingua==='en'?', inglese':''),'Telefono: '+navigator.userAgent.slice(0,180),'Quando: '+new Date().toLocaleString('it-IT'),...(paErr.length?['Errori: '+paErr.join(' | ')]:[])].join('\n');
 // ---------- La coda ----------
 const paCoda=()=>{const q=leggi('pareri',[]);return Array.isArray(q)?q:[]};
-async function paManda(){if(paInvio||!PARERE.modulo||!IN_SITO)return;paInvio=1;try{for(let q;(q=paCoda()[0]);){const f=new URLSearchParams();PARERE.campi.forEach((c,i)=>f.set(c,q[i]));
+async function paManda(){if(paInvio||!PARERE.modulo||!PARERE.campo||!IN_SITO)return;paInvio=1;try{for(let q;(q=paCoda()[0]);){const f=new URLSearchParams({[PARERE.campo]:q[0].toUpperCase()+': '+q[1]+'\n\n'+q[2]});
   await fetch(PARERE.modulo,{method:'POST',mode:'no-cors',body:f,credentials:'omit',signal:AbortSignal.timeout?.(12000)});store.set('pareri',JSON.stringify(paCoda().filter(x=>x[3]!==q[3])))}}catch{}paInvio=0}
 addEventListener('online',paManda);setTimeout(paManda,4000);
 // ---------- La schermata ----------
