@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Prova in due</title>
+<style>
+:root{--ink:#1c0f24;--plum:#3a1d47;--paper:#fff6e6;--lime:#c8f04a;--red:#ff4d3d;--gold:#ffc63d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.45 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:27px;line-height:1.15;margin:6px 0 8px;color:var(--lime)}h2{font-size:20px;margin:22px 0 6px}p{margin:0 0 12px}
+button{font:700 18px system-ui,sans-serif;min-height:52px;border:0;border-radius:12px;padding:10px 18px;color:var(--ink);background:var(--paper);width:100%;margin:0 0 10px;touch-action:manipulation}
+button.a{background:var(--lime)}button:disabled{opacity:.5}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea{width:100%;height:92px;font:16px/1.3 ui-monospace,monospace;border-radius:12px;border:2px solid #fff6e650;background:var(--plum);color:var(--paper);padding:10px;margin:0 0 10px;word-break:break-all}
+#st{background:var(--plum);border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:600}#st.ok{background:var(--lime);color:var(--ink)}#st.no{background:var(--red);color:var(--ink)}
+canvas{display:block;width:100%;border-radius:12px;background:#4a2560;touch-action:none}
+.t{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin:12px 0}.t button{margin:0;min-height:76px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:var(--plum);border-radius:12px;padding:12px}summary{min-height:44px;padding:10px 0;cursor:pointer}
+</style></head><body><main>
+<h1>Prova: due telefoni insieme</h1>
+<div id="s0"><p>Serve solo a vedere se i vostri due telefoni si collegano. Tutti e due aprite questa pagina, poi uno crea e l’altro entra.</p>
+<button class="a" id="crea">Creo io la partita</button><button id="entra">Ho ricevuto un codice</button></div>
+<div id="s1" hidden><h2 id="t1"></h2><p id="d1"></p><textarea id="mio" readonly aria-label="Il tuo codice"></textarea><button class="a" id="copia">Copia il codice</button></div>
+<div id="s2" hidden><h2 id="t2"></h2><textarea id="suo" placeholder="Incolla qui il codice" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-labelledby="t2"></textarea><button class="a" id="vai">Collega</button></div>
+<div id="st" role="status" hidden></div>
+<div id="g" hidden><canvas id="c" width="1080" height="620" aria-label="Campo di prova con i due personaggi"></canvas>
+<div class="t"><button data-k="l" aria-label="Sinistra">Sinistra</button><button data-k="r" aria-label="Destra">Destra</button><button class="a" data-k="j">Salta</button></div></div>
+<button id="capo" hidden>Ricomincia</button>
+<details><summary>Dettagli, se non funziona</summary><pre id="log"></pre></details>
+</main><script>
+const $=i=>document.getElementById(i),log=t=>{$('log').textContent+=new Date().toTimeString().slice(0,8)+' '+t+'\n'};
+const stato=(t,k='')=>{$('st').hidden=false;$('st').className=k;$('st').textContent=t};
+let pc,ch,capo=0,su=false,orologio;
+const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const da64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+const passa=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+async function codice(d){const u=new TextEncoder().encode(d.sdp),q=d.type==='offer'?'A':'B';try{return'DUE'+q+'z.'+b64(await passa(u,CompressionStream))+'.'}catch{return'DUE'+q+'n.'+b64(u)+'.'}}
+async function leggi(t,q){const m=/DUE([AB])([zn])\.([\w-]+)\./.exec(t.replace(/\s+/g,''));if(!m)throw Error('Il codice non è completo. Copialo tutto e riprova.');
+  if(m[1]!==q)throw Error(q==='A'?'Questo è il codice di risposta: va incollato sul telefono di chi ha creato la partita.':'Questo è il codice di invito: qui serve quello di risposta, che ti manda il tuo amico.');
+  try{let u=da64(m[3]);if(m[2]==='z')u=await passa(u,DecompressionStream);return{type:q==='A'?'offer':'answer',sdp:new TextDecoder().decode(u)}}catch{throw Error('Il codice è rovinato. Copialo di nuovo, tutto.')}}
+function apri(){
+  if(!window.RTCPeerConnection)throw Error('Qui il collegamento diretto è bloccato.');
+  pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  pc.oniceconnectionstatechange=()=>{log('collegamento: '+pc.iceConnectionState);if(pc.iceConnectionState==='failed'&&!su)stato('I due telefoni non si trovano. Provate sulla stessa Wi-Fi e ricominciate.','no')};
+  pc.onicecandidateerror=e=>log('ricerca: '+e.errorCode+' '+(e.errorText||''));
+  ch=pc.createDataChannel('gioco',{negotiated:true,id:1,ordered:false,maxRetransmits:0});
+  ch.onopen=()=>{su=true;log('aperto');for(const i of['s0','s1','s2'])$(i).hidden=true;$('g').hidden=false;stato('Collegati! Muovetevi: vi vedete tutti e due.','ok');gioca()};
+  ch.onclose=()=>{log('chiuso');stato('Il collegamento si è chiuso.','no');su=false};ch.onmessage=e=>arriva(e.data)}
+// si aspetta che il telefono trovi le sue strade, così nel codice ci sono già tutte
+const pronte=()=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const f=setTimeout(r,5000);pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(f);r()}}});
+async function mostra(d){await pc.setLocalDescription(d);await pronte();const s=pc.localDescription.sdp,n=(s.match(/a=candidate/g)||[]).length,tipi=[...new Set((s.match(/typ \w+/g)||[]))].join(', ');log('strade trovate: '+n+' '+tipi);
+  if(!n)throw Error('Questa pagina non lascia collegare i telefoni: nessuna strada trovata.');$('mio').value=await codice(pc.localDescription);log('codice di '+$('mio').value.length+' lettere')}
+const errore=e=>{log('errore: '+(e.name||'')+' '+e.message);stato(e.message,'no');$('capo').hidden=false};
+$('crea').onclick=async()=>{capo=1;$('s0').hidden=true;$('capo').hidden=false;stato('Preparo il codice…');try{apri();await mostra(await pc.createOffer());
+  $('t1').textContent='1. Manda questo codice';$('d1').textContent='Mandalo in chat al tuo amico e poi torna qui. Non chiudere questa pagina.';$('t2').textContent='2. Incolla la sua risposta';$('s1').hidden=$('s2').hidden=false;stato('Aspetto la risposta del tuo amico.')}catch(e){errore(e)}};
+$('entra').onclick=()=>{$('s0').hidden=true;$('capo').hidden=false;$('t2').textContent='1. Incolla il codice che hai ricevuto';$('s2').hidden=false};
+$('vai').onclick=async()=>{$('vai').disabled=true;try{
+  if(capo){await pc.setRemoteDescription(await leggi($('suo').value,'B'));$('s1').hidden=$('s2').hidden=true;stato('Mi collego…')}
+  else{const d=await leggi($('suo').value,'A');stato('Preparo la risposta…');if(pc)pc.close();apri();await pc.setRemoteDescription(d);await mostra(await pc.createAnswer());$('s2').hidden=true;$('s1').hidden=false;$('t1').textContent='2. Manda questa risposta';$('d1').textContent='Mandala in chat e torna subito qui: devi avere questa pagina aperta quando il tuo amico la incolla.';stato('Aspetto che il tuo amico incolli la risposta.')}
+  }catch(e){errore(e)}$('vai').disabled=false};
+$('copia').onclick=async()=>{const e=$('mio');let ok=false;try{await navigator.clipboard.writeText(e.value);ok=true}catch{e.focus();e.setSelectionRange(0,e.value.length);try{ok=document.execCommand('copy')}catch{}}
+  $('copia').textContent=ok?'Copiato':'Tieni premuto sul codice e scegli Copia';setTimeout(()=>$('copia').textContent='Copia il codice',2500)};
+$('capo').onclick=()=>{try{pc?.close()}catch{}pc=ch=null;capo=0;su=false;cancelAnimationFrame(orologio);$('suo').value=$('mio').value='';for(const i of['s1','s2','g','st','capo'])$(i).hidden=true;$('s0').hidden=false;$('vai').disabled=false};
+document.addEventListener('visibilitychange',()=>log(document.hidden?'pagina in secondo piano':'pagina di nuovo davanti'));
+// ---------- campo di prova: ognuno muove il suo, l'altro arriva dal telefono dell'amico ----------
+const K={},io={x:0,y:0,vx:0,vy:0,d:1,p:0},lui={x:540,y:0,d:1,p:0,tx:540,ty:0},SU=520;let ping=0,ult=0,pr=0,rx=0,visto=0;
+for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);K[k]=1};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>K[k]=0;b.oncontextmenu=e=>e.preventDefault()}
+const TA={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'j',' ':'j'};onkeydown=e=>{if(su&&TA[e.key]){K[TA[e.key]]=1;e.preventDefault()}};onkeyup=e=>{if(TA[e.key])K[TA[e.key]]=0};
+const manda=o=>{if(ch?.readyState==='open')ch.send(JSON.stringify(o))};
+function arriva(t){let m;try{m=JSON.parse(t)}catch{return}visto=performance.now();rx++;const n=v=>Number.isFinite(v)?v:0;
+  if(m.k==='s'){lui.tx=Math.min(1040,Math.max(40,n(m.x)));lui.ty=Math.min(0,Math.max(-600,n(m.y)));lui.d=m.d<0?-1:1}else if(m.k==='p')manda({k:'q',t:m.t});else if(m.k==='q')ping=ping?ping*.8+(performance.now()-n(m.t))*.2:performance.now()-n(m.t)}
+function omino(c,o,col,nome){c.save();c.translate(o.x,SU+o.y);c.textAlign='center';c.font='700 30px system-ui';c.fillStyle=col;c.fillText(nome,0,-168);c.scale(o.d,1);const g=o.y<0?.6:Math.sin(o.p)*.55;c.strokeStyle='#2b2f4a';c.lineWidth=17;c.lineCap='round';for(const s of[-1,1]){c.beginPath();c.moveTo(s*8,-48);c.lineTo(s*8+Math.sin(g*s)*30,-6);c.stroke()}
+  c.fillStyle='#a8323a';c.beginPath();c.roundRect(-26,-98,52,56,16);c.fill();c.fillStyle='#d99a70';c.beginPath();c.arc(4,-116,25,0,7);c.fill();c.fillStyle='#120c16';for(const[x,y,r]of[[-20,-128,15],[-8,-142,16],[10,-143,16],[24,-132,12],[-24,-112,11]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.fillStyle='#fff';c.beginPath();c.arc(15,-117,7,0,7);c.fill();c.fillStyle='#120c16';c.beginPath();c.arc(17,-117,3.5,0,7);c.fill();c.strokeStyle=col;c.lineWidth=5;c.beginPath();c.moveTo(-26,-46);c.lineTo(26,-46);c.stroke();c.restore()}
+function gioca(){io.x=lui.x=lui.tx=540;io.x=capo?340:740;let t0=performance.now();visto=t0;cancelAnimationFrame(orologio);const c=$('c').getContext('2d');
+  const giro=t=>{const dt=Math.min(.04,Math.max(0,t-t0)/1000);t0=t;const v=(K.r?1:0)-(K.l?1:0);io.x=Math.min(1040,Math.max(40,io.x+v*430*dt));if(v){io.d=v;io.p+=dt*13}else io.p=0;if(K.j&&io.y===0)io.vy=-980;io.vy+=2500*dt;io.y=Math.min(0,io.y+io.vy*dt);if(io.y===0)io.vy=0;
+    const a=1-Math.exp(-dt*18),x=lui.x;lui.x+=(lui.tx-lui.x)*a;lui.y+=(lui.ty-lui.y)*a;if(lui.ty===0&&lui.y>-2)lui.y=0;Math.abs(lui.x-x)>1?lui.p+=dt*13:lui.p=0;
+    if(t-ult>33){ult=t;manda({k:'s',x:Math.round(io.x),y:Math.round(io.y),d:io.d})}if(t-pr>500){pr=t;manda({k:'p',t:performance.now()})}
+    c.fillStyle='#4a2560';c.fillRect(0,0,1080,620);c.fillStyle='#8a6a7a';c.fillRect(0,SU,1080,100);c.fillStyle='#c8f04a';c.fillRect(0,SU,1080,8);omino(c,lui,'#ffc63d','Amico');omino(c,io,'#c8f04a','Tu');
+    const muto=t-visto>2500;c.textAlign='left';c.fillStyle='#fff6e6';c.font='700 32px system-ui';c.fillText(muto?'Il tuo amico non risponde':'Ritardo: '+Math.round(ping)+' millesimi',28,52);orologio=requestAnimationFrame(giro)};orologio=requestAnimationFrame(giro)}
+log(navigator.userAgent.replace(/^Mozilla\/5.0 /,''));log('collegamento diretto disponibile: '+(window.RTCPeerConnection?'sì':'no'));
+</script></body></html>
