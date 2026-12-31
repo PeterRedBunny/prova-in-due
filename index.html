@@ -132,7 +132,7 @@ small{font-size:13px;opacity:.85}
 .sg{background:var(--plum);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;gap:5px}.sg>div{display:flex;align-items:baseline;justify-content:space-between}.sg strong{font:400 23px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.08em;color:var(--hot)}.sg ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:2px;align-content:start}.sg li{display:flex;align-items:center;gap:8px;min-width:0}.sg li canvas{width:29px;height:29px;border-radius:50%;background:#1c0f24;flex:none}.sg li i{width:10px;height:10px;border-radius:50%;flex:none}.sg li span{display:grid;line-height:1.1;min-width:0}.sg li b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li small{font-size:12px;opacity:.75}.sg li .si{color:var(--lime);opacity:1;font-weight:700}.sg .k{min-height:44px;text-align:center}
 .sd{display:grid;gap:8px;align-content:start;min-width:0}.sm,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{grid-template-columns:repeat(5,1fr);gap:6px}.sd button{min-width:0;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:5px;text-align:center;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sd button:disabled{opacity:1;cursor:default}.sd .su{border-color:var(--lime)}.sd b{font-size:15px}.sm canvas{width:130px;max-width:100%;height:auto}.sm span{display:flex;align-items:center;gap:6px;white-space:nowrap}.sm small{background:#ffc63d;color:var(--ink);font-weight:700;font-size:12px;padding:1px 7px;border-radius:7px}
 .basso .sm:not(:only-child) canvas{width:92px}.basso .st canvas{width:36px;height:36px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
-.st p{margin:0 0 4px;font-size:14px;line-height:1.15}.st p b{color:var(--lime)}.st>div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.st button{padding:3px 0}.st canvas{width:40px;height:40px}.st small{font-size:12px}
+.st p{margin:0 0 4px;font-size:14px;line-height:1.15}.st p b{color:var(--lime)}.st>div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.st button{padding:3px 0}.st canvas{width:40px;height:40px}.st small{font-size:12px}.st .tn{grid-template-columns:repeat(var(--n),1fr);gap:3px}.st .tn button{min-width:0}.st .tn canvas{width:100%;max-width:40px;height:auto}.st .tn small{font-size:10px;letter-spacing:-.2px}
 .sala>.row .k:disabled{opacity:.55}
 #info.mappa{padding:0;overflow:hidden;background:#5746b4}#info.mappa .pan{max-width:none;height:100%;margin:0}
 .mp{position:relative;height:var(--ah);overflow:hidden}#kbox{position:absolute;inset:0;overflow:hidden}
@@ -2887,6 +2887,11 @@ const EN={
 "Ponte Vecchio":"Old Bridge",
 "Aeroporto":"Airport",
 "Pedemontana":"Pedemontana",
+"Forte, ma l’urlo si fa aspettare. Urlo da Tarzan: spinge via chi è vicino":"Strong, but the yell takes a while. Tarzan yell: shoves away anyone close",
+"Veloce e leggera. Tacco dodici: parte in avanti e buca chi trova":"Fast and light. Five-inch heel: lunges forward and skewers whoever’s there",
+"Bravo in aria, ma vola via facile. Elicottero: gira, sale e falcia attorno":"Great in the air, but easy to send flying. Helicopter: spins, rises and mows",
+"Furbo, ma picchia piano. Gel per terra: chi ci passa rallenta":"Sneaky, but hits softly. Gel on the ground: slows whoever steps in it",
+"Agile, ma picchia pianissimo. Riavvolgi: torna dov’era due secondi prima":"Agile, but hits very softly. Rewind: back to where she was two seconds ago",
 "Il più veloce, ma vola via facile. Scatto corto, anche in aria":"The fastest, but easy to send flying. Short dash, in the air too",
 "Forte e pesante, ma lento. Culata: spinge chi atterra vicino":"Strong and heavy, but slow. Butt slam: shoves anyone near the landing",
 "Tieni premuto salto e plana, ma picchia piano. Occhio clinico: rallenta chi è vicino":"Hold jump to glide, but hits softly. Clinical eye: slows whoever is close",
@@ -8249,7 +8254,7 @@ function inStanzaMia(){try{const q=JSON.parse(store.get('stanza')||'null');retur
 async function inEntra(cod,capo){
   const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,via:0,nato:performance.now(),mondo:null,trovato:capo,msg:'',sc:null,pt:''});inRicorda();inStanzaUI(1);
   try{await inCarica()}catch{if(IN.cod!==cod)return;inEsci();return inMenu('Non riesco a scaricare il pezzo per collegarsi. Controlla internet e riprova.')}
-  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/7/'+cod;IN.T=T;
+  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/8/'+cod;IN.T=T;
   IN.fili=IN_POSTI.map((u,i)=>{const f={u,i,pronto:0,c:mqtt.connect(u,{clientId:'pnt'+inCaso(14),clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000,queueQoSZero:false})};
     f.c.on('connect',()=>f.c.subscribe([T,T+'/s'],{qos:0},e=>{f.pronto=e?0:1;inStanzaUI()}));f.c.on('close',()=>{f.pronto=0});f.c.on('error',()=>{});
     f.c.on('message',(a,d)=>{if(d.length>(a===T?9000:3e4)||!IN.fili.includes(f))return;let m;try{m=JSON.parse(d.toString())}catch{return}a===T+'/s'?cpPosta(m):inPosta(m)});return f});
@@ -8419,7 +8424,7 @@ function inPrendiAbiti(g,a,mi){const k=JSON.stringify([a,mi]);if(g.abk===k||type
   for(const w of CREW){const o=a[w];if(!o||typeof o!=='object')continue;const r=g.ab[w]={};for(const s of Object.keys(o).slice(0,12)){const d=DRIP.find(d=>d.id===o[s]);if(d&&d.s===s)r[s]=d.id}}
   g.mi=IN_MIM.map((_,i)=>inN(mi?.[i],0,3)|0)}
 // mette addosso i suoi vestiti il tempo di disegnarlo; quello che torna li rimette a posto
-function inVesti(g,w){const L0=LOOK[w],s0=mim.s,ele=LEVELS[lvl].ele?1:0;let q=(g.lk??={})[w+ele];
+function inVesti(g,w){if(!CREW.includes(w))return()=>{};const L0=LOOK[w],s0=mim.s,ele=LEVELS[lvl].ele?1:0;let q=(g.lk??={})[w+ele];
   if(!q){const d0=drip.w[w];drip.w[w]=g.ab?.[w]||{};try{q=g.lk[w+ele]=dress(w,ele?{ele:'ele'}:undefined)}finally{if(d0)drip.w[w]=d0;else delete drip.w[w]}}
   LOOK[w]=q;if(g.mi)mim.s=Object.fromEntries(IN_MIM.map((k,i)=>[k,g.mi[i]]));return()=>{LOOK[w]=L0;mim.s=s0}}
 // l'orologio comune: serve al conto finale e all'ascensore, durante il gioco non si vede
@@ -8789,17 +8794,17 @@ const salaQui=()=>state==='info'&&schermo==='insieme';
 const salaPronto=g=>g.pt===salaChi(),salaMancano=()=>[...IN.G.values()].filter(g=>!g.nascosto&&!salaPronto(g));
 // ---- PvP e Party: ognuno col suo personaggio, tra quelli che ha sbloccato, coi suoi vestiti. Resta scelto anche la volta dopo.
 // Nella storia no: lì si usano quelli del livello ----
-const salaIo=()=>{const S=sbloccati(),w=store.get('tipo');return S.includes(w)?w:S[0]||'valerio'};
+const salaIo=()=>{const S=pvSbloccati(),w=store.get('tipo');return S.includes(w)?w:S[0]||'valerio'};
 // quello che si racconta agli altri a ogni saluto, e quello che si sente da loro
 function salaDici(m){m.sc=salaSc();m.pt=IN.pt||'';m.sa=salaQui()?1:0;m.io=salaIo()}
 function salaSenti(g,m){
-  if(m.sa===undefined)return;const pt=String(m.pt||'').slice(0,12),qui=m.sa?1:0,io=CREW.includes(m.io)?m.io:'';let nuovo=pt!==g.pt||qui!==g.sala||io!==g.io;
+  if(m.sa===undefined)return;const pt=String(m.pt||'').slice(0,12),qui=m.sa?1:0,io=PV_TUTTI.includes(m.io)?m.io:'';let nuovo=pt!==g.pt||qui!==g.sala||io!==g.io;
   if(qui&&!g.sala&&g.capo&&!salaQui()&&['win','menu','info','over'].includes(state))inAvviso(g.nome+' ti aspetta nella stanza');
   g.pt=pt;g.sala=qui;g.io=io;
   if(g.capo&&!IN.capo&&Array.isArray(m.sc)){const M=inN(m.sc[0],0,SALA.length-1)|0,q=[M,inN(m.sc[1],-1,(SALA[M].mappe?.length||0)-1)|0];if(q.join('.')!==IN.sc?.join('.')){IN.sc=q;IN.pt='';nuovo=1}}
   if(nuovo)inStanzaUI()}
 const salaFatto=()=>{tone(520,680,.06,'triangle',.08);inBattiSubito();inStanzaUI(1)};
-function salaScegli(k,v){if(k==='w'){const w=CREW[v];if(!sbloccati().includes(w))return;store.set('tipo',w);return salaFatto()}
+function salaScegli(k,v){if(k==='w'){const w=PV_TUTTI[v];if(!pvSbloccati().includes(w))return;store.set('tipo',w);return salaFatto()}
   if(!IN.capo)return;const s=salaSc();if(k==='m'){s[0]=clamp(v,0,SALA.length-1);s[1]=-1}if(k==='p')s[1]=v;salaFatto()}
 Object.assign(IN_ACT,{
   pronto(){if(!salaOk())return;IN.pt=IN.pt===salaChi()?'':salaChi();salaFatto()},
@@ -8811,7 +8816,7 @@ function salaHtml(){
   const gente=riga('',inMio(),mio,'',io?'Comanda':mia?'Pronto':'Tu',!io&&mia)+[...IN.G.values()].map(g=>riga(g.id,g.nome,g.io||'valerio',(g.abk||'').length,g.capo?'Comanda':salaPronto(g)?'Pronto':g.sala?'Aspetta':['play','morto','pausa','pvp'].includes(g.f)?'Sta giocando':g.f==='arrivo'?'Ha finito':'Nel menu',!g.capo&&salaPronto(g))).join('');
   const modi=SALA.map((q,i)=>B('scm'+i,i===m,`<canvas width="260" height="104" data-sm="${i}"></canvas><span><b>${q.n}</b>${q.ok?'':'<small>In arrivo</small>'}</span>`)).join('');
   const mappe=M.mappe?'<div class="sp">'+[...M.mappe.map((q,i)=>B('scp'+i,i===p,`<canvas width="260" height="104" data-smp="${q}"></canvas><b>${SALA_MAPPE[q].n}</b>`)),B('scp-1',p<0,'<strong>?</strong><b>A caso</b>')].join('')+'</div>':'';
-  const tipi=!M.mappe?'':'<div class="st"><p><b>'+LOOK[mio].n+'</b> · <span>'+pvT(mio).t+'</span></p><div>'+sbloccati().map(w=>`<button data-in="scw${CREW.indexOf(w)}" class="${w===mio?'su':''}" aria-pressed="${w===mio}"><canvas width="88" height="88" data-chi="" data-w="${w}"></canvas><small>${LOOK[w].n}</small></button>`).join('')+'</div></div>';
+  const tipi=!M.mappe?'':'<div class="st"><p><b>'+LOOK[mio].n+'</b> · <span>'+pvT(mio).t+'</span></p><div'+(pvSbloccati().length>8?' class="tn" style="--n:'+pvSbloccati().length+'"':'')+'>'+pvSbloccati().map(w=>`<button data-in="scw${PV_TUTTI.indexOf(w)}" class="${w===mio?'su':''}" aria-pressed="${w===mio}"><canvas width="88" height="88" data-chi="" data-w="${w}"></canvas><small>${LOOK[w].n}</small></button>`).join('')+'</div></div>';
   const alt=inAltri(),man=salaMancano();
   const via=alt?inB('rientra','Rientra nel livello','hot'):!ok?'<button class="k" disabled>In arrivo</button>':io&&!M.mappe?inB('mappa','Alla mappa','hot'):io&&!man.length&&IN.G.size?inB('comincia','Comincia','hot'):io?`<button class="k" disabled>${man.length?(man.length>1?'Mancano ':'Manca ')+man.map(g=>g.nome).join(' e '):'Aspetta un amico'}</button>`:mia?inB('pronto','Sei pronto','lime'):inB('pronto','Pronto','hot');
   return`<div class="sala"><h2>Gioca con gli amici</h2><div class="sg"><div><small>Codice</small><strong>${IN.cod}</strong></div><ul>${gente}</ul>${inB('invito','Manda l’invito',IN.G.size?'':'lime')}</div><div class="sd"><div class="sm">${modi}</div>${mappe}${tipi}</div><div class="row">${via}${M.mappe||io&&!alt?'':inB('mappa','Mappa')}${inB('nome','Nome')}${inB('menu','Menu')}${inB('esci','Esci dalla partita')}</div></div>`}
@@ -8848,7 +8853,7 @@ const ARENE={pove:{w:980,h:450,fondo:404,
   passo:pvPove,sfondo:pvPoveSfondo,sopra:pvPoveSopra}};
 const pvY=(l,x)=>l[1]+(l[3]-l[1])*(x-l[0])/(l[2]-l[0]),pvSu=(A,x,y)=>{let k=-1,Y=1e9;A.linee.forEach((l,i)=>{if(!l.no&&x>=l[0]&&x<=l[2]){const q=pvY(l,x);if(q>=y-1&&q<Y){Y=q;k=i}}});return k};
 // ---- entrare e uscire ----
-function pvEntra(s){attract();const A=ARENE[s.map];PV={A,map:s.map,s,b:null,colpi:[],nu:[],fx:[],tf:null,bg:null,onda:9,g0:performance.now()};IN.pt='';IN.pvS=s.mid;$('app').classList.add('pvp');P.crew=[salaIo()];P.who=salaIo();P.wep='pugno';ui();$('keys').textContent='Frecce o A/D · Spazio: salta, anche dai muri · Giù: accucciati, in corsa scivoli, sulle assi scendi · J: pugno (con giù: in alto da terra, in basso in aria) · K: specialità';pvNasci();state='play';show()}
+function pvEntra(s){attract();const A=ARENE[s.map];PV={A,map:s.map,s,b:null,colpi:[],nu:[],fx:[],tf:null,bg:null,onda:9,g0:performance.now()};IN.pt='';IN.pvS=s.mid;$('app').classList.add('pvp');P.crew=[salaIo()];if(!CREW.includes(P.crew[0]))P.crew=['valerio'];P.who=P.crew[0];P.wep='pugno';ui();$('keys').textContent='Frecce o A/D · Spazio: salta, anche dai muri · Giù: accucciati, in corsa scivoli, sulle assi scendi · J: pugno (con giù: in alto da terra, in basso in aria) · K: specialità';pvNasci();state='play';show()}
 function pvVia(){if(!PV)return;PV=null;$('app').classList.remove('pvp')}
 function pvNasci(){const s=PV.s,k=s.gi.indexOf(IN.id);PV.onda=9;PV.fin=0;PV.T=0;PV.st=[-99,-99,-99];PV.A.muovi?.(0);if(k<0){PV.b=null;return}const v=PV.A.via[(k+s.rd-1)%PV.A.via.length],i=pvSu(PV.A,v[0],v[2]||0);PV.b={x:v[0],y:pvY(PV.A.linee[i],v[0]),vx:0,vy:0,d:-v[1],on:i,ph:0,co:0,buf:0,pu:0,cd:0,st:0,inv:0,n:0,duck:0,out:0,mu:0,acd:0};PV.fx=[]}
 const pvPresenti=()=>[IN.id,...[...IN.G.values()].filter(g=>!g.nascosto&&g.f==='pvp').map(g=>g.id)].sort();
@@ -8859,7 +8864,7 @@ function pvInizia(rivincita){const[m,p]=salaSc(),M=SALA[m].mappe.filter(k=>SALA_
   pvEntra({mid:Math.max(IN.pvS|0,...[...IN.G.values()].map(g=>g.pvS|0))+1,map,rd:1,ph:'via',tm:0,gi,pt:{},vin:''});inBattiSubito()}
 // ---- il filo ----
 function pvDici(m){const s=PV.s,b=PV.b,r=v=>Math.round(v*10)/10;if(IN.capo)m.pv=[s.mid,s.map,s.rd,s.ph,+s.tm.toFixed(2),s.gi.map(id=>[id,s.pt[id]|0]),s.vin];
-  m.pp=[s.mid,s.rd,b?[r(b.x),r(b.y),r(b.vx),r(b.vy),b.d,(b.on>=0?1:0)|(b.duck?2:0)|(b.out?4:0)|(b.st>0?8:0)|(b.sl>0?16:0)|(b.gli?32:0)|(b.ape>0?64:0)|(b.url>0?128:0)|(b.fr>0?256:0)|(b.len>0?512:0)|(b.cul?1024:0)|(b.sca>0?2048:0)|(b.cal>0?4096:0)|(b.mod|0)<<13|(b.mic>0?32768:0),r(b.ph),+Math.max(0,b.pu).toFixed(2)]:0];
+  m.pp=[s.mid,s.rd,b?[r(b.x),r(b.y),r(b.vx),r(b.vy),b.d,(b.on>=0?1:0)|(b.duck?2:0)|(b.out?4:0)|(b.st>0?8:0)|(b.sl>0?16:0)|(b.gli?32:0)|(b.ape>0?64:0)|(b.url>0?128:0)|(b.fr>0?256:0)|(b.len>0?512:0)|(b.cul?1024:0)|(b.sca>0?2048:0)|(b.cal>0?4096:0)|(b.mod|0)<<13|(b.mic>0?32768:0)|(b.eli>0?65536:0),r(b.ph),+Math.max(0,b.pu).toFixed(2)]:0];
   const ora=performance.now();PV.colpi=PV.colpi.filter(q=>ora-q.t<900);if(PV.colpi.length)m.pc=PV.colpi.map(q=>[q.n,q.id,q.d,q.f]);if(PV.nu.length)m.pf=PV.nu.map(q=>[q.n,q.k,q.x,q.y,q.d]);if(PV.A.stato)m.pa=PV.st.map(q=>+q.toFixed(2))}
 const PV_ASSE=6,PV_FASI=['via','gioca','punto','fine'];
 function pvSenti(g,m){
@@ -8871,7 +8876,7 @@ function pvSenti(g,m){
   if(!PV||!Array.isArray(m.pp)){g.pvp=null;return}const s=PV.s,p=m.pp,b=p[2];if(p[0]!==s.mid||p[1]!==s.rd)return;
   // le assi: conta chi le ha toccate per primo
   if(PV.A.stato&&Array.isArray(m.pa)&&s.ph==='gioca')for(let i=0;i<3;i++){const v=inN(m.pa[i],-99,s.tm+.6),q=PV.st[i];if(v>=0&&(v>q+PV_ASSE-.5||v<q&&v>q-PV_ASSE+.5))PV.st[i]=v}
-  if(!Array.isArray(b))g.pvp=null;else{const ora=performance.now(),q={l:ora,x:inN(b[0],-900,1900),y:inN(b[1],-3e3,900),vx:inN(b[2],-2e3,2e3),vy:inN(b[3],-2e3,2e3),d:b[4]<0?-1:1,on:b[5]&1,duck:b[5]&2,out:b[5]&4,st:b[5]&8,sl:b[5]&16,gli:b[5]&32,ape:b[5]&64,url:b[5]&128,fr:b[5]&256,len:b[5]&512,cul:b[5]&1024,sca:b[5]&2048,cal:b[5]&4096,mod:b[5]>>13&3,mic:b[5]&32768,ph:inN(b[6],0,1e6),pu:inN(b[7],0,1)};
+  if(!Array.isArray(b))g.pvp=null;else{const ora=performance.now(),q={l:ora,x:inN(b[0],-900,1900),y:inN(b[1],-3e3,900),vx:inN(b[2],-2e3,2e3),vy:inN(b[3],-2e3,2e3),d:b[4]<0?-1:1,on:b[5]&1,duck:b[5]&2,out:b[5]&4,st:b[5]&8,sl:b[5]&16,gli:b[5]&32,ape:b[5]&64,url:b[5]&128,fr:b[5]&256,len:b[5]&512,cul:b[5]&1024,sca:b[5]&2048,cal:b[5]&4096,mod:b[5]>>13&3,mic:b[5]&32768,eli:b[5]&65536,ph:inN(b[6],0,1e6),pu:inN(b[7],0,1)};
     if(!g.pvp||g.pvp.rd!==s.rd||g.pvp.mid!==s.mid)g.pvp={rd:s.rd,mid:s.mid,x:q.x,y:q.y,Q:[]};const o=g.pvp;if(q.out&&!o.q?.out&&o.q)pvTonfo(q.x);if(q.pu>0&&!(o.q?.pu>0))sfx.vuoto?.();o.q=q;o.Q.push(q);if(o.Q.length>8)o.Q.shift()}
   for(const a of inL(m.pc,12))if(Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>(g.pvN|0)){g.pvN=a[0];if(a[1]===IN.id)pvPreso(a[2]<0?-1:1,inN(a[3],0,PV_BOTTE.length-1)|0,g.io);else{const o=IN.G.get(a[1])?.pvp;if(o)burst(o.x,o.y-30,6,['#ffc63d','#fff'])}}
   for(const a of inL(m.pf,8))if(Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>(g.pvF|0)){g.pvF=a[0];pvScenaAmico(g,a)}}
@@ -8894,7 +8899,7 @@ IN_ACT.comincia=()=>{if(IN.capo&&salaOk()&&SALA[salaSc()[0]].mappe&&!salaMancano
 function pvTasto(k){const b=PV.b;if(!b||b.out||PV.s.ph==='via'||PV.s.ph==='fine')return;if(k==='a')return pvAbilita(b);if(k==='j'){inp.j=1;b.buf=.13}if(k==='b'&&b.cd<=0&&b.st<=0&&!(b.fr>0)&&!b.cul&&!(b.ape>0)&&!(b.sca>0)&&!(b.url>0)){b.pu=PUGNO;b.mod=inp.d?b.on>=0?b.sl>0?0:1:2:0;b.cd=.36;b.presi=new Set();b.alt=!b.alt;if(b.on<0)b.vx+=b.d*70;b.sl=0;sfx.vuoto?.()}}
 // ---- il corpo ----
 function pvMuovi(b,dt){const A=PV.A,T=pvT(salaIo()),fermo=PV.s.ph==='via'||b.st>0||b.fr>0,dir=fermo?0:(inp.r?1:0)-(inp.l?1:0);
-  for(const k of['buf','pu','cd','st','inv','co','mu','sl','slc','gb','acd','fr','len','imm','sca','cal','ape','url','mic'])b[k]=Math.max(0,(b[k]||0)-dt);if(b.out){b.ot=(b.ot||0)+dt;return}if(b.on>=0){const l=A.linee[b.on];if(l.no){b.on=-1;b.co=.05;b.vy=0}else if(l.dx)b.x+=l.dx}
+  for(const k of['buf','pu','cd','st','inv','co','mu','sl','slc','gb','acd','fr','len','imm','sca','cal','ape','url','mic','eli'])b[k]=Math.max(0,(b[k]||0)-dt);if(b.out){b.ot=(b.ot||0)+dt;return}if(b.on>=0){const l=A.linee[b.on];if(l.no){b.on=-1;b.co=.05;b.vy=0}else if(l.dx)b.x+=l.dx}
   // giù mentre si corre: scivolata, come nella storia. Colpisce basso e sposta appena
   if(inp.d&&!b.gp)b.gb=.14;b.gp=inp.d;if(b.on<0||b.st>0)b.sl=0;if(b.gb>0&&b.on>=0&&!fermo&&!b.slc&&!b.pu&&!b.sca&&!b.ape&&!b.url&&Math.abs(b.vx)>110){b.sl=.44;b.slc=.85;b.gb=0;b.d=b.vx<0?-1:1;b.vx=b.d*390;b.presS=new Set();sfx.scivola();for(let i=0;i<5;i++)puff(b.x-b.d*i*3,b.y-2,rnd(4,8),'#efe2ccd0',.5,-b.d*rnd(20,80),-20)}
   const su=b.on>=0;b.duck=su&&inp.d&&!fermo&&!b.sl&&!b.sca&&!b.ape&&!b.url?1:0;if(dir&&!b.pu&&!b.sl&&!b.sca&&!b.ape&&!b.mic)b.d=dir;const mossa=b.st>0||b.fr>0?0:pvMossa(b,dt,dir);const v=b.sl?b.d*150:b.duck?0:dir*225*T.v*(b.len>0?.5:1),a=(b.sl?620:b.st>0?su?900:120:b.mu>0?350:su?2300:dir?1500:500)*dt;if(!mossa)b.vx+=clamp(v-b.vx,-a,a);
@@ -9110,7 +9115,15 @@ const PV_TIPI={
   furly:{v:.98,s:1,f:1.06,p:1,cd:6,t:'Buono in tutto. Un attimo in Punto: travolge, ma va dritto'},
   zanin:{v:.97,s:1,f:.97,p:.95,cd:3.4,t:'Solido, ma poco agile. Lancia la chiave inglese da lontano'},
   arianna:{v:1.05,s:1.02,f:.88,p:1,cd:7.5,t:'Agile, ma picchia piano. Urlo: blocca un attimo chi è vicino'},
-  luca:{v:.98,s:1,f:1,p:1.02,cd:3.4,t:'Equilibrato, ma da vicino rende meno. Il microfono tira a sé chi becca'}};
+  luca:{v:.98,s:1,f:1,p:1.02,cd:3.4,t:'Equilibrato, ma da vicino rende meno. Il microfono tira a sé chi becca'},
+  franzo:{v:.99,s:1.01,f:1.08,p:1,cd:5.5,t:'Forte, ma l’urlo si fa aspettare. Urlo da Tarzan: spinge via chi è vicino'},
+  anna:{v:1.09,s:1.02,f:.92,p:1.1,cd:2.8,t:'Veloce e leggera. Tacco dodici: parte in avanti e buca chi trova'},
+  ale:{v:.98,s:1.01,f:.97,p:1.08,cd:3.4,t:'Bravo in aria, ma vola via facile. Elicottero: gira, sale e falcia attorno'},
+  flori:{v:1.03,s:1,f:.92,p:1,cd:5,t:'Furbo, ma picchia piano. Gel per terra: chi ci passa rallenta'},
+  gaia:{v:1.05,s:1.03,f:.85,p:1.04,cd:7,t:'Agile, ma picchia pianissimo. Riavvolgi: torna dov’era due secondi prima'}};
+// gli amici che si incontrano andando avanti nella storia: si possono scegliere solo qui, da quando si gioca il primo livello con loro
+const PV_AMICI=['franzo','anna','ale','flori','gaia'],PV_TUTTI=[...CREW,...PV_AMICI];
+const pvSbloccati=()=>[...sbloccati(),...PV_AMICI.filter(w=>{const i=LEVELS.findIndex(l=>l.crew.includes(w));return i>=0&&i<=Math.max(best,prog)})];
 const pvT=w=>PV_TIPI[w]||PV_TIPI.valerio;
 // che cosa fa ogni colpo a chi lo prende: x e y della spinta, stordimento, quanto conta per volare di più dopo. Il numero viaggia tra i telefoni
 const PV_BOTTE=[
@@ -9126,47 +9139,58 @@ const PV_BOTTE=[
   {x:215,y:150,t:.24,n:.6},  // 9 chiave di Zanin
   {x:290,y:190,t:.24,n:.6},  // 10 microfono di Luca: tira verso di lui
   {fermo:.7},                // 11 urlo di Arianna
-  {lento:1.7}];              // 12 occhio clinico di Peter
+  {lento:1.7},               // 12 occhio clinico di Peter, gel di Flori
+  {x:270,y:240,t:.26,n:.7},  // 13 urlo di Franzo
+  {x:260,y:270,t:.26,n:.8}]; // 14 elicottero di Ale
 // ---- colpire: lo decide chi tira ----
 function pvColpo(id,d,f){PV.nc=Math.max(PV.nc||0,Date.now()%1e9)+1;PV.colpi.push({n:PV.nc,id,d,f,t:performance.now()});inBattiSubito()}
 // tutti quelli che stanno dentro (dx davanti a me, dy) e che questo colpo non ha già preso
-function pvCerca(S,dentro,f,dir){if(PV.s.ph!=='gioca')return 0;const b=PV.b;let n=0;for(const g of IN.G.values()){const o=g.pvp;if(!o||o.q?.out||!PV.s.gi.includes(g.id)||S.has(g.id))continue;const dx=(o.x-b.x)*b.d,dy=o.y-b.y;if(!dentro(dx,dy,o))continue;S.add(g.id);n++;pvColpo(g.id,dir?dir(o):b.d,f);if(f<11){sfx.ko();burst(o.x-b.d*8,o.y-(f===2?10:32),9,['#ffc63d','#fff']);if(!calm)shake=Math.max(shake,5)}}return n}
+function pvCerca(S,dentro,f,dir){if(PV.s.ph!=='gioca')return 0;const b=PV.b;let n=0;for(const g of IN.G.values()){const o=g.pvp;if(!o||o.q?.out||!PV.s.gi.includes(g.id)||S.has(g.id))continue;const dx=(o.x-b.x)*b.d,dy=o.y-b.y;if(!dentro(dx,dy,o))continue;S.add(g.id);n++;pvColpo(g.id,dir?dir(o):b.d,f);if(PV_BOTTE[f].x){sfx.ko();burst(o.x-b.d*8,o.y-(f===2?10:32),9,['#ffc63d','#fff']);if(!calm)shake=Math.max(shake,5)}}return n}
 // ---- prenderle: lo sente chi le riceve ----
 function pvPreso(d,f,w){const b=PV?.b,B=PV_BOTTE[f]||PV_BOTTE[0];if(!b||b.out||PV.s.ph!=='gioca')return;
   if(B.fermo){if(b.imm>0)return;b.fr=B.fermo;b.imm=B.fermo+3;b.vx*=.2;pvStop(b);sfx.see();vib(25);inBattiSubito();return}
   if(B.lento){b.len=B.lento;sfx.see();inBattiSubito();return}
   if(b.inv>0)return;const k=pvT(w).f*pvT(salaIo()).p*(b.duck&&f<3?.55:1)*(1+.2*Math.min(b.n,8));b.n+=B.n;pvStop(b);b.fr=0;b.vx=d*B.x*k;
   b.vy=B.y<0?(b.on>=0?-260:-B.y*Math.min(1.5,Math.sqrt(k))):-B.y*Math.sqrt(k);b.on=-1;b.co=0;b.st=B.t+.02*b.n;b.inv=.3;b.duck=0;sfx.hurt();vib(30);burst(b.x,b.y-32,9,['#ff4d3d','#ffc63d']);if(!calm)shake=Math.max(shake,8);inBattiSubito()}
-const pvStop=b=>{b.pu=b.sl=b.sal=b.sca=b.cal=b.ape=b.url=b.mic=b.cul=0};
+const pvStop=b=>{b.pu=b.sl=b.sal=b.sca=b.cal=b.ape=b.url=b.mic=b.cul=b.eli=0};
 // ---- la specialità ----
-function pvAbilita(b){const w=salaIo(),T=pvT(w);if(b.acd>0||b.st>0||b.fr>0||b.cul||b.ape>0||b.pu>0)return;if(w==='valerio'&&b.on<0&&b.sca1)return;
+function pvAbilita(b){const w=salaIo(),T=pvT(w);if(b.acd>0||b.st>0||b.fr>0||b.cul||b.ape>0||b.pu>0)return;if(w==='flori'&&b.on<0||w==='gaia'&&!pvPrima(b))return;if((w==='valerio'||w==='anna')&&b.on<0&&b.sca1)return;
   b.acd=T.cd;b.presA=new Set();b.sl=0;sfx.potere(w);
-  if(w==='valerio'){b.sca=.2;b.sca1=1;b.vy=0;puff(b.x-b.d*14,b.y-8,8)}
+  if(w==='valerio'||w==='anna'){b.sca=.2;b.sca1=1;b.vy=0;puff(b.x-b.d*14,b.y-8,8)}
   if(w==='pergia'){b.cul=1;b.vy=b.on>=0||b.co>0?-430:-230;b.on=-1;b.co=0;b.sal=0}
   if(w==='peter'){pvScena('occhio',b.x,b.y-30,b.d);pvCerca(b.presA,(dx,dy)=>Math.hypot(dx,dy)<165,12)}
   if(w==='sid')b.cal=.3;
   if(w==='furly'){b.ape=.75;puff(b.x-b.d*30,b.y-6,10,'#8d93a3')}
   if(w==='zanin')pvScena('chiave',b.x+b.d*18,b.y-34,b.d);
-  if(w==='arianna')b.url=.5;
+  if(w==='arianna'||w==='franzo')b.url=.5;
+  if(w==='ale'){b.eli=.55;b.vy=-440;b.on=-1;b.co=0;b.sal=0;soffio(.5,700,1800,.2)}
+  if(w==='flori')pvScena('gel',b.x+b.d*34,b.y,b.d);
+  if(w==='gaia'){const q=pvPrima(b);pvScena('riavvolgi',b.x,b.y,b.d);b.x=q.x;b.y=q.y-2;b.vx=b.vy=0;b.on=-1;b.co=0;b.inv=Math.max(b.inv,.35);b.sto=[];pvScena('riavvolgi',b.x,b.y,b.d);[900,700,520,380].forEach((f,i)=>tone(f,f*.8,.09,'square',.08,i*.05))}
   if(w==='luca'){b.mic=.5;pvScena('mic',b.x,b.y-34,b.d)}
   inBattiSubito()}
 // quello che si vede volare: lo racconta chi lo lancia, gli altri lo ridisegnano uguale
 function pvScena(k,x,y,d){PV.ns=(PV.ns||Date.now()%1e9)+1;PV.nu.push({n:PV.ns,k,x:Math.round(x),y:Math.round(y),d,t:performance.now()});PV.fx.push({k,x,y,d,t:0,id:IN.id,io:1})}
-const PV_FX={occhio:.5,urlo:.55,culata:.45,chiave:.72,mic:.5};
-function pvScenaAmico(g,a){if(!Array.isArray(a)||!Object.hasOwn(PV_FX,a[1]))return;const x=inN(a[2],-900,1900),y=inN(a[3],-3e3,900),d=a[4]<0?-1:1,k=a[1];PV.fx.push({k,x,y,d,t:0,id:g.id});if(PV.fx.length>24)PV.fx.shift();if(k==='urlo'||k==='occhio')sfx.potere(k==='urlo'?'arianna':'peter');if(k==='culata'){sfx.stomp();if(!calm)shake=Math.max(shake,5)}}
+const PV_FX={occhio:.5,urlo:.55,culata:.45,chiave:.72,mic:.5,tarzan:.55,gel:4,riavvolgi:.5};
+// dov'era Gaia due secondi prima, coi piedi per terra (se quel posto c'è ancora)
+const pvPrima=b=>(b.sto||[]).find(q=>pvPoggia(q.x,q.y));
+const pvPoggia=(x,y)=>PV.A.linee.some(l=>!l.no&&x>=l[0]&&x<=l[2]&&Math.abs(pvY(l,x)-y)<14);
+function pvScenaAmico(g,a){if(!Array.isArray(a)||!Object.hasOwn(PV_FX,a[1]))return;const x=inN(a[2],-900,1900),y=inN(a[3],-3e3,900),d=a[4]<0?-1:1,k=a[1];PV.fx.push({k,x,y,d,t:0,id:g.id});if(PV.fx.length>24)PV.fx.shift();if(k==='urlo'||k==='occhio')sfx.potere(k==='urlo'?'arianna':'peter');if(k==='tarzan')sfx.potere('franzo');if(k==='culata'){sfx.stomp();if(!calm)shake=Math.max(shake,5)}}
 const pvDove=id=>id===IN.id?PV.b:IN.G.get(id)?.pvp;
 // dentro al passo del corpo: true se la specialità comanda lei la velocità
 function pvMossa(b,dt,dir){const w=salaIo();if(b.on>=0)b.sca1=b.pla=0;
   if(b.sca>0){b.vx=b.d*600;if(b.on<0)b.vy=0;pvCerca(b.presA,(dx,dy)=>dx>-14&&dx<44&&Math.abs(dy)<42,5);if(!calm&&Math.random()<dt*50)puff(b.x-b.d*16,b.y-rnd(8,40),rnd(3,6));if(b.sca<=dt*1.5){b.sca=0;b.vx=b.d*170}return 1}
   if(b.ape>0){if(b.on<0){b.ape=0;b.vy=-240;b.co=0;return 0}b.vx+=clamp(b.d*350-b.vx,-1500*dt,1500*dt);pvCerca(b.presA,(dx,dy)=>dx>-30&&dx<62&&Math.abs(dy)<44,8);if(!calm&&Math.random()<dt*24)puff(b.x-b.d*50,b.y-6,6,'#8d93a3a0');return 1}
   if(b.cul){if(b.vy>-60&&b.cul===1){b.cul=2;b.vy=Math.max(b.vy,520)}if(b.cul===2)b.vy=Math.max(b.vy,560);b.vx+=clamp(dir*150-b.vx,-900*dt,900*dt);return 1}
+  if(b.eli>0){pvCerca(b.presA,(dx,dy)=>Math.abs(dx)<58&&dy>-62&&dy<52,14,o=>o.x<b.x?-1:1);return 0}
   if(b.cal>0&&b.cal<.24&&b.cal>.07)pvCerca(b.presA,(dx,dy)=>dx>-8&&dx<86&&Math.abs(dy)<44,6);
-  if(b.url>0){if(b.url<=.3&&!b.urlF){b.urlF=1;pvScena('urlo',b.x,b.y-36,b.d);pvCerca(b.presA,(dx,dy)=>Math.hypot(dx,dy)<118,11);if(!calm)shake=Math.max(shake,4)}b.vx*=1-Math.min(1,dt*9);return 1}b.urlF=0;
+  if(b.url>0){if(b.url<=.3&&!b.urlF){b.urlF=1;const fr=w==='franzo';pvScena(fr?'tarzan':'urlo',b.x,b.y-36,b.d);pvCerca(b.presA,(dx,dy)=>Math.hypot(dx,dy)<118,fr?13:11,fr?o=>o.x<b.x?-1:1:0);if(!calm)shake=Math.max(shake,4)}b.vx*=1-Math.min(1,dt*9);return 1}b.urlF=0;
   if(w==='peter'&&b.on<0&&inp.j&&b.vy>70&&b.st<=0&&(b.pla||0)<1.2){b.pla=(b.pla||0)+dt;b.vy=70;b.gli=1}else b.gli=0;return 0}
 // la culata tocca terra
 function pvCulata(b){b.cul=0;b.vx=0;b.st=.12;b.cd=.2;sfx.stomp();pvScena('culata',b.x,b.y,b.d);for(const s of[-1,1])for(let i=1;i<4;i++)puff(b.x+s*i*18,b.y-3,9-i,'#efe2cc',.5,s*90);if(!calm)shake=Math.max(shake,9);pvCerca(b.presA,(dx,dy)=>Math.abs(dx)<92&&Math.abs(dy)<44,7,o=>o.x<b.x?-1:1)}
 function pvPassoFx(dt){const ora=performance.now();PV.nu=PV.nu.filter(q=>ora-q.t<900);const b=PV.b;
+  if(b&&!b.out&&salaIo()==='gaia'){const S=b.sto??=[];if(b.on>=0&&PV.T-(S.at(-1)?.t??-9)>.1)S.push({t:PV.T,x:b.x,y:b.y});while(S.length>1&&PV.T-S[1].t>=2)S.shift()}
   for(const q of PV.fx){q.t+=dt;if(q.k==='chiave'){q.x+=q.d*470*dt;q.y+=(q.t-.25)*90*dt;if(q.io&&!q.fin&&b&&pvCerca(q.S??=new Set(),(dx,dy,o)=>Math.abs(o.x-q.x)<24&&q.y>o.y-56&&q.y<o.y+2,9,()=>q.d))q.t=9}
+    if(q.k==='gel'&&q.io&&b){if((q.r=(q.r||0)+dt)>1.2){q.r=0;q.S=new Set()}if(!pvPoggia(q.x,q.y))q.t=9;else pvCerca(q.S??=new Set(),(dx,dy,o)=>Math.abs(o.x-q.x)<40&&Math.abs(o.y-q.y)<12,12)}
     if(q.k==='mic'){const p=pvDove(q.id);if(!p){q.t=9;continue}q.px=p.x;q.py=p.y-34;const l=165*Math.sin(Math.PI*clamp(q.t/.5,0,1));q.x=p.x+q.d*(18+l);q.y=q.py;if(q.io&&b&&(b.st>0||b.out)){q.t=9;continue}if(q.io&&b)pvCerca(q.S??=new Set(),(dx,dy,o)=>(o.x-b.x)*q.d>20&&(o.x-b.x)*q.d<l+34&&Math.abs(o.y-b.y)<40,10,()=>-q.d)}}
   PV.fx=PV.fx.filter(q=>q.t<PV_FX[q.k]);
   if(b){const u=Math.round(20*clamp((b.acd||0)/pvT(salaIo()).cd,0,1));if(u!==PV.cdv){PV.cdv=u;$('ba').style.setProperty('--cd',u*5+'%')}}}
@@ -9176,15 +9200,18 @@ function pvPosa(b,w){if(b.ape>0){c.translate(0,-20);c.rotate(calm?0:Math.sin(clo
   if(b.gli){path('M-26-58Q0-92 26-58Q13-66 0-58Q-13-66-26-58','#2f8f6a',INK,2.5);line(INK,1.6,-22,-60,-6,-42);line(INK,1.6,22,-60,8,-42)}
   if(b.cul){for(const x of[-16,0,16])line('#ffffff90',3,x,-70,x,-96)}
   if(b.sca>0)for(let i=1;i<4;i++)line('#ffffff90',3,-14-i*10,-14*i,-44-i*14,-14*i);
+  if(b.eli>0){c.strokeStyle='#ffffffb0';c.lineWidth=3;c.beginPath();c.ellipse(0,-22,52,11,0,0,TAU);c.stroke();if(!calm)c.scale(Math.cos(clock*26)<0?-1:1,1)}
   if(b.cal>0){for(let i=0;i<3;i++){c.strokeStyle='#ffffff'+['d0','90','50'][i];c.lineWidth=4-i;c.beginPath();c.arc(8,-30,50+i*13,-.4,.32);c.stroke()}c.rotate(-.14)}
   if(b.pu>0&&b.mod){const u=1-b.pu/PUGNO;c.strokeStyle='#ffffffc0';c.lineWidth=5*(1-u)+1;c.beginPath();b.mod===1?c.arc(6,-34,44,.5,.5-2.5*Math.min(1,u*2),true):c.arc(4,-22,44,-.9,-.9+2.5*Math.min(1,u*2));c.stroke()}
   return 0}
-const pvFaccia=(b,w)=>({kick:b.cal>0?1:0,lift:b.gli||b.url>0,talk:b.url>0,mad:b.url>0,mic:w==='luca'&&!PV.fx.some(q=>q.k==='mic')&&!(b.mic>0),gira:b.cul?1:0});
+const pvFaccia=(b,w)=>({kick:b.cal>0||b.eli>0||b.sca>0&&w==='anna'?1:0,lift:b.gli||b.url>0,talk:b.url>0,mad:b.url>0,mic:w==='luca'&&!PV.fx.some(q=>q.k==='mic')&&!(b.mic>0),gira:b.cul?1:0});
 // addosso a chi è bloccato o rallentato
 function pvSopraTesta(b,w){const y=b.y-hgt(w)*.55;if(b.fr>0){c.globalAlpha=.5;dot(b.x,y,27,'#9fe4ff',34);c.globalAlpha=1;c.strokeStyle='#e8fbff';c.lineWidth=2.5;c.beginPath();c.ellipse(b.x,y,27,34,0,0,TAU);c.stroke()}
   else if(b.len>0){c.strokeStyle='#7ac0ff';c.lineWidth=2.5;for(let i=0;i<2;i++){const a=clock*(i?-1.6:1.6);c.beginPath();c.ellipse(b.x,b.y-10-i*22,22,6,0,a,a+4.2);c.stroke()}}}
 function pvDisegnaFx(){for(const q of PV.fx){const u=clamp(q.t/PV_FX[q.k],0,1);c.save();
-  if(q.k==='urlo'||q.k==='occhio'){const R=q.k==='urlo'?118:165,k=q.k==='urlo'?'#ffc63d':'#7ac0ff';for(let i=0;i<3;i++){const r=R*clamp(u*1.5-i*.18,0,1);c.globalAlpha=(1-u)*(.9-i*.25);c.strokeStyle=k;c.lineWidth=5-i;c.beginPath();c.arc(q.x,q.y,r,0,TAU);c.stroke()}}
+  if(q.k==='urlo'||q.k==='occhio'||q.k==='tarzan'){const R=q.k==='occhio'?165:118,k={urlo:'#ffc63d',tarzan:'#c8f04a',occhio:'#7ac0ff'}[q.k];for(let i=0;i<3;i++){const r=R*clamp(u*1.5-i*.18,0,1);c.globalAlpha=(1-u)*(.9-i*.25);c.strokeStyle=k;c.lineWidth=5-i;c.beginPath();c.arc(q.x,q.y,r,0,TAU);c.stroke()}}
+  if(q.k==='gel'){const l=40*Math.min(1,q.t*6);c.globalAlpha=Math.min(1,(4-q.t)*2)*.85;c.translate(q.x,q.y);dot(0,0,l,'#2f9fd0',5);dot(0,-1,l*.86,'#7ae0ff',3.6);dot(-l*.4,-2,l*.2,'#fff',1.2);for(let i=0;i<3;i++)dot(-20+i*19,-3-(calm?0:Math.abs(Math.sin(clock*3+i))*3),2.4,'#d8f6ff')}
+  if(q.k==='riavvolgi'){c.globalAlpha=1-u;c.strokeStyle='#4affd8';c.lineWidth=4;c.translate(q.x,q.y-30);for(const r of[18,30]){c.beginPath();c.arc(0,0,r+8*u,-u*8,-u*8-4.6,true);c.stroke()}for(const x of[-9,5])poly('#4affd8',x+8,-8,x-6,0,x+8,8)}
   if(q.k==='culata'){c.globalAlpha=1-u;c.strokeStyle='#fff6e6';c.lineWidth=5*(1-u)+1;c.beginPath();c.ellipse(q.x,q.y-3,20+74*Math.min(1,u*1.6),7+5*u,0,0,TAU);c.stroke()}
   if(q.k==='chiave'){c.translate(q.x,q.y);c.rotate(q.t*19*q.d);line(INK,8,-11,0,11,0);line('#cfd6e4',4.5,-11,0,11,0);for(const s of[-1,1]){dot(s*13,0,7.5,INK);dot(s*13,0,5.5,'#cfd6e4');box(s*13-2.5+s*3,-3,6,6,INK)}}
   if(q.k==='mic'&&q.px!==undefined){const mx=(q.px+q.x)/2;c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(q.px+q.d*14,q.py);c.quadraticCurveTo(mx,q.py+14*Math.sin(u*Math.PI*3),q.x,q.y);c.stroke();c.translate(q.x,q.y);c.scale(q.d,1);line(INK,7,-12,0,2,0);line('#5a6070',4,-12,0,2,0);dot(6,0,8,INK);dot(6,0,6,'#d5dae6');line('#8d93a3',1.4,2,-3,10,3)}
