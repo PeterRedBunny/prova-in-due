@@ -8254,7 +8254,7 @@ function inStanzaMia(){try{const q=JSON.parse(store.get('stanza')||'null');retur
 async function inEntra(cod,capo){
   const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,via:0,nato:performance.now(),mondo:null,trovato:capo,msg:'',sc:null,pt:''});inRicorda();inStanzaUI(1);
   try{await inCarica()}catch{if(IN.cod!==cod)return;inEsci();return inMenu('Non riesco a scaricare il pezzo per collegarsi. Controlla internet e riprova.')}
-  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/10/'+cod;IN.T=T;
+  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/11/'+cod;IN.T=T;
   IN.fili=IN_POSTI.map((u,i)=>{const f={u,i,pronto:0,c:mqtt.connect(u,{clientId:'pnt'+inCaso(14),clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000,queueQoSZero:false})};
     f.c.on('connect',()=>f.c.subscribe([T,T+'/s'],{qos:0},e=>{f.pronto=e?0:1;inStanzaUI()}));f.c.on('close',()=>{f.pronto=0});f.c.on('error',()=>{});
     f.c.on('message',(a,d)=>{if(d.length>(a===T?9000:3e4)||!IN.fili.includes(f))return;let m;try{m=JSON.parse(d.toString())}catch{return}a===T+'/s'?cpPosta(m):inPosta(m)});return f});
@@ -8834,7 +8834,7 @@ const SALA_VISTA={pove(){
   const g=c.createLinearGradient(0,0,0,104);g.addColorStop(0,'#4f94d4');g.addColorStop(1,'#d8e9f4');box(0,0,260,104,g);dot(96,20,14,'#fff',9);dot(112,16,16,'#fff',11);dot(130,21,13,'#fff',8);path('M0 26L60 30Q110 50 160 56L260 40V104H0z','#4a6f95');path('M0 52Q60 44 120 60T260 56V104H0z','#5f8a5e');
   for(const[x,y,w,f]of[[210,30,24,'#efcf74'],[232,22,34,'#f8f6f0'],[-4,34,16,'#6e2c2c'],[84,58,30,'#e9d9a6'],[128,60,34,'#f3eee2']]){box(x,y,w,64,f);box(x-2,y-4,w+4,6,'#a24c38');for(let q=x+4;q<x+w-4;q+=8)for(let j=0;j<4;j++)box(q,y+7+j*12,3.5,6,'#5a3a38')}
   poly('#cfc8bb',12,96,12,26,26,14,40,26,40,96);poly('#a24c38',8,28,26,11,44,28,40,30,26,17,12,30);for(const y of[32,48]){box(18,y,4,8,'#34424e');box(30,y,4,8,'#34424e');box(12,y+9,28,3,'#a3423f')}
-  box(0,86,260,18,'#2f7580');for(const x of[62,104,156,198]){for(const d of[-1,1]){line('#7d2b2e',3,x,82,x+d*14,73);line('#7d2b2e',4,x+d,80,x+d*7,93)}box(x-9,92,18,3,'#d9d4c8')}box(36,68,188,6,'#7d2b2e');box(36,60,188,2,'#a3423f');for(let x=40;x<224;x+=13)box(x,46,2.4,24,'#7d2b2e');poly('#c9694a',34,48,40,39,220,39,226,48);line('#eda27a',2,40,39,220,39)},aero(){
+  box(0,86,260,18,'#2f7580');for(const x of[62,104,156,198]){for(const d of[-1,1]){line('#7d2b2e',3,x,82,x+d*14,73);line('#7d2b2e',4,x+d,80,x+d*7,93)}box(x-9,92,18,3,'#d9d4c8')}box(30,68,200,6,'#7d2b2e');box(30,60,200,2,'#a3423f');for(let x=33;x<230;x+=6)box(x,61,1.6,8,'#7d2b2e');for(let x=66;x<198;x+=12.6)box(x,46,2.4,24,'#7d2b2e');poly('#c9694a',58,48,64,39,196,39,202,48);line('#eda27a',2,64,39,196,39)},aero(){
   box(0,0,260,104,'#d6dde8');box(20,8,220,56,'#f4f6fa',4);box(24,12,212,48,'#8fd0f5',3);box(24,48,212,12,'#8a98a4');c.save();c.translate(130,42);c.scale(.62,.62);aereo({fermo:1});c.restore();for(const x of[76,128,180])box(x,12,4,48,'#f4f6fa');
   for(const x of[42,162])box(x,56,56,6,'#1f4fa8',2);box(0,82,260,22,'#3a3f4e');box(0,82,260,6,'#5b6478');for(let x=6;x<260;x+=22)poly('#ffc63d',x,83,x+8,85,x,87);for(const[x,w,h,k]of[[52,26,16,'#e0303a'],[112,22,24,'#2f7fd6'],[176,30,14,'#e8a02a']]){box(x,82-h,w,h,k,3);box(x+w/2-4,79-h,8,4,INK,2)}
   for(const x of[0,240]){box(x,54,20,32,'#15121c');box(x,50,20,5,x?'#ff4d3d':'#4fd07a')}},pede(){
@@ -8988,7 +8988,7 @@ function pvPoveSfondo(X,Y,Z){const g=(a,b,...k)=>{const l=c.createLinearGradient
 // ================= Ponte Vecchio: l'arena che crolla =================
 // il ponte è fatto di cinque tronchi appoggiati su quattro stilate. Le stilate cedono una alla volta (l'ordine cambia a ogni turno): il piede si spezza, il ponte si
 // piega lì e dondola. Poi si stacca un tronco alla volta, galleggia un po' e va sotto. Tutto dipende solo dal tempo del turno, così crolla uguale per tutti.
-const PO_PILA=[150,318,662,830],PO_NODI=[92,234,370,610,746,888],PO_AVV=1.3;
+const PO_PILA=[150,318,662,830],PO_NODI=[40,234,370,610,746,940],PO_TETTO=[190,790],PO_AVV=1.3;
 // quando cede ogni piede e quando si stacca ogni tronco
 function poPiano(){const s=PV.s,k=s.mid+'.'+s.rd;if(PV.po?.k===k)return PV.po;let h=(s.mid*6151+s.rd*92821)%2147483646+1;const R=()=>(h=h*48271%2147483647)/2147483647;for(let i=0;i<5;i++)R();
   const mischia=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},P=[],O=mischia([0,1,2,3]);let t=6;O.forEach(i=>{P[i]=t;t+=3+R()*.9});
@@ -9001,8 +9001,8 @@ function poGiu(x,t){const{P,G}=poPiano(),D=PO_PILA.map((_,i)=>{const e=t-P[i];re
 // [sinistra, destra] di ogni tronco: quanto è sceso ai due capi. Da staccato casca in acqua, dondola a galla 4 secondi e poi affonda
 function poTronco(i,t){const{S}=poPiano(),e=t-S[i],T=e>0?S[i]:t;let a=poGiu(PO_NODI[i],T),b=poGiu(PO_NODI[i+1],T);if(e>0){const q=(a+b)/2,v=i%2?1:-1,g=80,c0=Math.min(1,e/.55),k=c0*c0,o=e>.55?Math.exp(-1.1*(e-.55)):0,su=o*Math.sin((e-.55)*6)*8+Math.sin(e*2.1)*2.5*c0,af=e>4.6?(e-4.6)**2*26:0,m=q+(g-q)*k+su+af,p=(b-a)*(1-k)+v*(20*k+o*Math.sin((e-.55)*4.6)*12);a=m-p/2;b=m+p/2}return[a,b]}
 ARENE.ponte={w:980,h:450,fondo:412,hud:470,schizzi:['#cfe6ff','#8fb4e8','#fff'],
-  // prima il piano dei cinque tronchi, poi il tetto: da sotto ci si salta attraverso, giù + salto e si scende
-  pezzi:[...PO_NODI.slice(0,5).map((x,i)=>[i,x,300,PO_NODI[i+1],300]),...PO_NODI.slice(0,5).map((x,i)=>[i,i?x:104,194,i<4?PO_NODI[i+1]:876,194,'a'])],
+  // prima il piano dei cinque tronchi, poi il tetto, più corto: chi esce dal bordo del tetto atterra sul ponte. Da sotto ci si salta attraverso, giù + salto e si scende
+  pezzi:[...PO_NODI.slice(0,5).map((x,i)=>[i,x,300,PO_NODI[i+1],300]),...PO_NODI.slice(0,5).map((x,i)=>[i,i?x:PO_TETTO[0],194,i<4?PO_NODI[i+1]:PO_TETTO[1],194,'a'])],
   linee:[],muri:[],via:[[122,1,280],[858,-1,280],[340,1],[640,-1]],
   muovi(t){const Q=this.Q=PO_NODI.slice(0,5).map((_,i)=>poTronco(i,t)),{S}=poPiano(),y=(i,x,y0)=>{const u=(x-PO_NODI[i])/(PO_NODI[i+1]-PO_NODI[i]);return y0+Q[i][0]+(Q[i][1]-Q[i][0])*u};
     this.pezzi.forEach(([i,x1,y1,x2,y2,a],k)=>{const l=this.linee[k]??=[0,0,0,0,a];l[0]=x1;l[1]=y(i,x1,y1);l[2]=x2;l[3]=y(i,x2,y2);l.no=l[1]>430&&l[3]>430});
@@ -9068,21 +9068,22 @@ function poPila(i,t){const[N,L,H,K]=PO_R,x=PO_PILA[i],e=t-poPiano().P[i],trema=e
   poly('#8d8a82',x-50,434,x-38,412,x+38,412,x+50,434);poly('#d9d4c8',x-40,415,x-36,409,x+36,409,x+40,415);for(let k=0;k<5;k++)box(x-37+k*15,418,12,7,k%2?'#a09c92':'#79766f',2);c.restore()}
 // il ponte intero, dritto. Ogni tronco ne fa vedere la sua fetta
 function ponteIntero(){const[N,L,H,K]=PO_R;
+  const[t0,t1]=PO_TETTO,[b0,b1]=[PO_NODI[0],PO_NODI[5]],P=(t1-t0-12)/11;
   // dentro è in ombra ma ci si vede attraverso; travi, colonne sottili e saette
-  box(108,212,764,60,'#2c101830');box(104,212,772,7,N);
-  for(let i=0;i<=14;i++){const x=112+i*54;for(const s of[-1,1])if(x+s*14>104&&x+s*14<876)line(L,3.4,x,234,x+s*14,218);box(x-3.5,214,7,88,L);box(x-3.5,214,2.4,88,H)}
-  // il parapetto coi colonnini torniti
-  box(94,268,792,5,H,1.5);box(94,268,792,1.8,K);box(94,293,792,6,L);for(let x=98;x<884;x+=9){box(x,273,3,20,L);dot(x+1.5,283,2.6,H,5)}for(let i=0;i<=14;i++)box(108+i*54,264,8,36,L,1.5);
+  box(t0+4,212,t1-t0-8,60,'#2c101830');box(t0,212,t1-t0,7,N);
+  for(let i=0;i<=11;i++){const x=t0+6+i*P;for(const s of[-1,1])if(x+s*14>t0&&x+s*14<t1)line(L,3.4,x,234,x+s*14,218);box(x-3.5,214,7,88,L);box(x-3.5,214,2.4,88,H)}
+  // il parapetto coi colonnini torniti, anche sui due capi scoperti
+  box(b0+2,268,b1-b0-4,5,H,1.5);box(b0+2,268,b1-b0-4,1.8,K);box(b0+2,293,b1-b0-4,6,L);for(let x=b0+6;x<b1-4;x+=9){box(x,273,3,20,L);dot(x+1.5,283,2.6,H,5)}for(let x=b0+4;x<b1;x+=(b1-b0-16)/16)box(x,264,8,36,L,1.5);
   // il tetto di coppi
-  const G=c.createLinearGradient(0,192,0,217);G.addColorStop(0,'#dc8460');G.addColorStop(1,'#b0543c');poly(G,96,216,110,193,870,193,884,216);for(let x=101;x<882;x+=7){const q=490+(x-490)*.966;line('#8f3f2e',1.6,x+3,215,q+3,195);line('#eda27a',1.8,x,215,q,195)}for(const y of[201,208])line('#8f3f2e70',1.4,104,y,876,y);box(108,191,764,4.5,'#eda27a',2);for(let x=112;x<870;x+=14)box(x,191,1.6,4.5,'#a24c38');box(94,215,792,4,'#5c2118',1);
+  const G=c.createLinearGradient(0,192,0,217);G.addColorStop(0,'#dc8460');G.addColorStop(1,'#b0543c');poly(G,t0-10,216,t0+4,193,t1-4,193,t1+10,216);for(let x=t0-5;x<t1+8;x+=7){const q=490+(x-490)*.957;line('#8f3f2e',1.6,x+3,215,q+3,195);line('#eda27a',1.8,x,215,q,195)}for(const y of[201,208])line('#8f3f2e70',1.4,t0-2,y,t1+2,y);box(t0+2,191,t1-t0-4,4.5,'#eda27a',2);for(let x=t0+6;x<t1-4;x+=14)box(x,191,1.6,4.5,'#a24c38');box(t0-12,215,t1-t0+24,4,'#5c2118',1);
   // l'impalcato
-  box(92,300,796,6,K);box(92,306,796,13,L);box(92,316,796,6,N);for(let x=110;x<888;x+=18)line(N,1.5,x,301,x,307);for(let x=101;x<888;x+=36){box(x,309,6,6,H,1);dot(x+3,312,1.2,N)}
+  box(b0,300,b1-b0,6,K);box(b0,306,b1-b0,13,L);box(b0,316,b1-b0,6,N);for(let x=b0+18;x<b1;x+=18)line(N,1.5,x,301,x,307);for(let x=b0+9;x<b1;x+=36){box(x,309,6,6,H,1);dot(x+3,312,1.2,N)}
 }
 // ogni fetta è pronta su un foglio suo: durante il gioco si sposta e basta
 let poFogli=null;
 function ponteFogli(k){const X=k.toFixed(3);if(poFogli?.X===X)return poFogli;const o=c,F=[];try{for(let i=0;i<5;i++){const x0=PO_NODI[i],x1=PO_NODI[i+1],m=document.createElement('canvas'),b=i===0||i===4?16:1;m.width=Math.ceil((x1-x0+b*2)*k);m.height=Math.ceil(200*k);c=m.getContext('2d');c.setTransform(k,0,0,k,-(x0-b)*k,-140*k);c.beginPath();c.rect(x0-b,130,x1-x0+b*2,220);c.clip();ponteIntero();
     // le assi spezzate ai capi
-    if(i===0||i===4){const s=i?1:-1,q=i?888:92;for(const[y,l]of[[301,13],[308,7],[314,16]])poly(y<305?PO_R[3]:PO_R[1],q-s,y,q+s*l,y+2,q+s*(l-6),y+6,q-s,y+6)}F.push([m,x0-b,x1-x0+b*2])}}finally{c=o}return poFogli=Object.assign(F,{X})}
+    if(i===0||i===4){const s=i?1:-1,q=PO_NODI[i?5:0];for(const[y,l]of[[301,13],[308,7],[314,16]])poly(y<305?PO_R[3]:PO_R[1],q-s,y,q+s*l,y+2,q+s*(l-6),y+6,q-s,y+6)}F.push([m,x0-b,x1-x0+b*2])}}finally{c=o}return poFogli=Object.assign(F,{X})}
 function ponteSopra(){const t=PV.s.ph==='via'?0:PV.T,V=pvVista(),F=ponteFogli(S*DPR*V.k),{S:St}=poPiano(),Q=ARENE.ponte.Q||[];for(let i=0;i<4;i++)poPila(i,t);
   for(let i=0;i<5;i++){const[a,b]=Q[i]||[0,0];if(Math.min(a,b)>190)continue;const x0=PO_NODI[i],x1=PO_NODI[i+1],p=(b-a)/(x1-x0),[m,x,w]=F[i];c.save();c.transform(1,p,0,1,0,a-p*x0);c.drawImage(m,x,140,w,200);
     // staccato: si vedono le assi rotte ai bordi
