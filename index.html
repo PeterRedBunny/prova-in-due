@@ -2837,7 +2837,14 @@ const EN={
 "Gli altri vanno avanti. Mentre sei fermo non ti tocca nessuno.":"The others keep going. Nobody can touch you while you’re paused.",
 "Raggiungi gli amici":"Catch up with friends",
 "Esci dalla partita":"Leave the game",
-"Arrivato! Ora aspetta gli altri":"You made it! Now wait for the others",
+"Arrivato primo! Ora aspetta gli altri":"You came first! Now wait for the others",
+"{} è arrivato primo":"{} came first",
+"Arrivato secondo! Ora aspetta gli altri":"You came second! Now wait for the others",
+"{} è arrivato secondo":"{} came second",
+"Arrivato terzo! Ora aspetta gli altri":"You came third! Now wait for the others",
+"{} è arrivato terzo":"{} came third",
+"Arrivato quarto! Ora aspetta gli altri":"You came fourth! Now wait for the others",
+"{} è arrivato quarto":"{} came fourth",
 "Aspetti {}":"Waiting for {}",
 "Eccoti con {}!":"You’re back with {}!",
 "Si riparte!":"Off we go again!",
@@ -3882,6 +3889,7 @@ const pianoDi=y=>clamp(Math.floor((L.lift.y0-y)/(6*T)+.06),0,4),inCabina=()=>P.x
 const salvaPiano=()=>save(4.5*T,(30-pianoDi(P.y)*6)*T);
 // un passo della cabina: mentre va le porte sono chiuse e nessuno può scendere
 function passoLift(dt){
+  if(IN.on&&IN.mondo===L)return inAscensore(dt);
   const f=L.lift;f.porte=clamp((f.porte||0)+(f.go||f.parte>0?dt*5:-dt*4),0,1);
   if(f.parte>0)f.parte-=dt;
   const q=f.y0-(f.parte>0?f.da:f.fl)*6*T;f.y+=clamp(q-f.y,-250*dt,250*dt);const via=f.parte>0||Math.abs(q-f.y)>1;
@@ -3898,7 +3906,7 @@ function liftUI(){
   el.querySelector('.row').innerHTML=PIANI.map((p,i)=>`<button class="k${i===f.fl?' qui':''}${pianoAperto(i)?'':' no'}" data-n="${i}" aria-label="Piano ${p}"${i===f.fl?' aria-current="true"':''}>${p}${pianoAperto(i)?'':LUCCHETTO}</button>`).join('')}
 function liftGo(n){const f=L.lift;if(!f||state!=='play'||!inCabina()||f.go||n===f.fl||!PIANI[n])return;
   if(!pianoAperto(n)){f.no=.4;tone(180,120,.16,'square',.08);say(f.chiavi[n]==='sid'?'La chiave ce l’ha Sid':'Chiuso: serve la leva',P.x,P.y-80,'#ff4d3d',15,1.3);return}
-  f.da=f.fl;f.fl=n;f.parte=.28;f.go=true;sfx.lever()}
+  if(IN.on)return inPigia(n);f.da=f.fl;f.fl=n;f.parte=.28;f.go=true;sfx.lever()}
 // ---------- Disegni ----------
 const lucePiano=k=>L.luci?.[k]??1;
 function passoLuci(dt){if(!L.luci)L.luci=[1,0,0,0,1];const k=pianoDi(P.y);if(P.x>9.6*T&&P.x<36*T)L.luci[k]=Math.min(1,L.luci[k]+dt*3.500)}
@@ -3935,7 +3943,7 @@ function disegnaCabina(s){const{x,y,w,h}=s;
   line('#8f97ad',3,x+w/2,y-156,x+w/2,-200);box(x+3,y-150,w-6,150,'#e8c890');box(x+3,y-52,w-6,52,'#a8643c');box(x+3,y-56,w-6,5,'#f0d8a8');box(x+26,y-134,w-52,58,'#b8d8e8',3);poly('#ffffff70',x+34,y-132,x+52,y-132,x+38,y-78,x+30,y-78);
   box(x+w/2-22,y-150,44,5,'#fff8d8');box(x,y-160,w,12,'#5b6478',3);box(x,y,w,h,'#8f97ad',2);box(x,y,w,5,'#e6ebf5')}
 // davanti a chi è dentro: montanti, porte che si chiudono, numero del piano
-function disegnaPorteLift(){const f=L.lift,{x,y,w}=f,d=(f.porte||0)*(w/2-5);
+function disegnaPorteLift(){const f=L.lift,{x,y,w}=f,d=(f.porte||0)*(w/2-5);if(IN.on)inPorteChiuse();
   if(d>1){for(const[a,b]of[[x+4,d],[x+w-4-d,d]]){box(a,y-148,b,148,'#b8d8e850');box(a,y-148,b,5,'#8f97ad');box(a,y-6,b,6,'#8f97ad')}box(x+4+d-4,y-148,4,148,'#8f97ad');box(x+w-4-d,y-148,4,148,'#8f97ad')}
   box(x,y-150,5,150,'#8f97ad');box(x+w-5,y-150,5,150,'#8f97ad');
   const k=pianoDi(f.y),su=f.fl>pianoDi(f.y0-(f.da||0)*6*T);box(x+w/2-24,y-180,48,24,INK,4);text(PIANI[k],x+w/2+(f.go?-9:0),y-167,16,f.no>0?'#ff4d3d':'#c8f04a');
@@ -5848,7 +5856,7 @@ function step(dt){
     if(lvl===0){finish();return false}P.crew.push(n.who);sblocca(n.who);if(L.lift)salvaPiano();sfx.item();
     incontro(n.who,L.salvo||{pergia:[['pergia','Ce ne avete messo di tempo! Mi hanno dato una suite, tre pasti al giorno e l’accappatoio.',0,0,'gioia'],['valerio','Eri OSTAGGIO!',0,0,'rabbia'],['pergia','Mezza pensione. Volevo chiedere il late check-out.',0,0,'ironia']],peter:[['peter','Finalmente! Vi avevo calcolato con sette minuti di ritardo.',0,0,'ironia'],['valerio','Peter, porca troia, dietro la fontana?',0,0,'rabbia'],['peter','Metà di questi sono sbirri. Con il fulmine vi faccio vedere quali.']],sid:[['sid','Ragazzi! Avete citofonato a mezza Bassano.',0,0,'sorpresa'],['pergia','Abbiamo menato mezza Bassano.',0,0,'ironia'],['sid','Le chiavi del tetto le ho io: ascensore, ultimo piano, e si scappa di là.']],luca:[['luca','Uagliù! M’hanno levato ’o microfono, ’sti piezz ’e mmerda!',0,0,'rabbia'],['peter','Ridateglielo. È la nostra arma migliore.',0,0,'ironia'],['luca','Quando canto io, pure ’o maresciallo abballa.',0,0,'gioia']]}[n.who],()=>state='play',lvl>9);return false});
   if(state!=='play')return;
-  if(L.lift){liftUI();tieniInCabina();passoLuci(dt)
+  if(L.lift){liftUI();tieniInCabina();if(IN.on)inSoglia();passoLuci(dt)
     // arrivati sul tetto del palazzo si salva lì: se muori non torni giù da Sid
     if(!L.sw.tetto&&P.on&&P.x<36*T&&Math.abs(P.y-6*T)<4){L.sw.tetto=1;salvaPiano();P.hp=Math.max(P.hp,CUORI);sfx.checkpoint();frase('checkpoint');say('Checkpoint!',P.x,P.y-110,'#c8f04a',20,1.6)}}
   // chi insegue
@@ -6404,7 +6412,7 @@ function sfotto(){const w=['miss','','pak','miss',''][ospK++%5];return w?`<b>${L
 // Capi, inseguimenti, volo e il resto stanno in insieme_storia.js.
 // Il bottone c'è solo sul sito dove i collegamenti sono permessi. Da soli non cambia niente: tutto sta dietro a IN.on.
 const IN={on:0,arr:0,G:new Map(),fili:[]};
-const IN_LIV=LEVELS.length,IN_MAX=4,IN_COL=['#3f9a5a','#2f7fd6','#e0963a','#8a5ac8'],IN_LET='ABCDEFGHJKMNPQRTUVWXYZ2346789';
+const IN_LIV=LEVELS.length,IN_MAX=4,IN_COL=['#7fe0a0','#7ac0ff','#ffb85a','#c8a0ff'],IN_LET='ABCDEFGHJKMNPQRTUVWXYZ2346789';
 const IN_POSTI=window.INPROVA||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const inCaso=n=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>IN_LET[x%IN_LET.length]).join('');
 const inNome=t=>String(t||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,14).trim(),inN=(v,a,b,z=0)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):z,inL=(v,n=60)=>Array.isArray(v)?v.slice(0,n):[];
@@ -6415,9 +6423,9 @@ function inCarica(){return IN.lib??=new Promise((ok,no)=>{if(window.mqtt)return 
 const inRicorda=()=>store.set('stanza',JSON.stringify({cod:IN.cod,id:IN.id,t:Date.now()}));
 function inStanzaMia(){try{const q=JSON.parse(store.get('stanza')||'null');return q&&inCod(q.cod)===q.cod&&/^[A-Z0-9]{8}$/.test(q.id)&&Date.now()-q.t<432e5?q:null}catch{return null}}
 async function inEntra(cod,capo){
-  const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,nato:performance.now(),mondo:null,trovato:capo,msg:''});inRicorda();inStanzaUI(1);
+  const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,via:0,nato:performance.now(),mondo:null,trovato:capo,msg:''});inRicorda();inStanzaUI(1);
   try{await inCarica()}catch{if(IN.cod!==cod)return;inEsci();return inMenu('Non riesco a scaricare il pezzo per collegarsi. Controlla internet e riprova.')}
-  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/2/'+cod;IN.T=T;
+  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/3/'+cod;IN.T=T;
   IN.fili=IN_POSTI.map((u,i)=>{const f={u,i,pronto:0,c:mqtt.connect(u,{clientId:'pnt'+inCaso(14),clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000,queueQoSZero:false})};
     f.c.on('connect',()=>f.c.subscribe(T,{qos:0},e=>{f.pronto=e?0:1;inStanzaUI()}));f.c.on('close',()=>{f.pronto=0});f.c.on('error',()=>{});
     f.c.on('message',(_,d)=>{if(d.length>9000||!IN.fili.includes(f))return;let m;try{m=JSON.parse(d.toString())}catch{return}inPosta(m)});return f});
@@ -6436,9 +6444,10 @@ function inBatti(){
   if(IN.torno&&!IN.trovato&&!IN.G.size&&IN.fili.some(f=>f.pronto)&&ora-IN.nato>6000){IN.capo=IN.trovato=1;inStanzaUI()} // si rientra per primi: la stanza la si riapre
   if(!IN.capo&&IN.trovato&&IN.G.size!==undefined&&![...IN.G.values()].some(g=>g.capo)){IN.senza??=ora;if(ora-IN.senza>4000&&[...IN.G.keys()].every(k=>k>IN.id)){IN.capo=1;inAvviso('Adesso comandi tu')}}else IN.senza=null;
   const gioco=inVivo()&&IN.pronto;if(!saluto&&!gioco)return;
-  const m={nome:inMio(),capo:IN.capo?1:0,giro:IN.giro,liv:IN.liv,f:inFase(),mp:['menu','info','win','carica'].includes(state)||state==='talk'&&batt?.q==='outro'?1:0,av:Math.max(best,prog),pr:IN.pr&&inOra()-IN.prT<9000?IN.pr:0,ng:document.hidden?1:0,si:sfida.id,ko:IN.ko|0,ti:IN.arr?IN.ti:0,et:inEta(),br:IN.fili.filter(f=>f.pronto).map(f=>f.i)};
+  const m={t:Math.round(ora),gt:Math.round(inGara()),nome:inMio(),capo:IN.capo?1:0,giro:IN.giro,liv:IN.liv,f:inFase(),mp:['menu','info','win','carica'].includes(state)||state==='talk'&&batt?.q==='outro'?1:0,av:Math.max(best,prog),pr:IN.pr&&inOra()-IN.prT<9000?IN.pr:0,ng:document.hidden?1:0,si:sfida.id,ko:IN.ko|0,ti:IN.arr?IN.ti:0,et:inEta(),br:IN.fili.filter(f=>f.pronto).map(f=>f.i)};
+  if(saluto){m.ab=inMieiAbiti();m.mi=IN_MIM.map(k=>skin(k))}
   if(saluto&&inTic%75===1&&mieiValori().some(Boolean))m.sf=mieiValori();
-  if(gioco){m.p=inCorpo();if(L.fuga)m.fu=1;if(L.arc){m.ar=inArc();if(IN.av?.length)m.av=IN.av}const ev=inEventi();if(ev.length)m.ev=ev;if(state==='play'&&!IN.arr){m.e=inNemici();const o=inCapo();if(o)m.bo=o;if(L.thief&&inAvanti()){const h=L.thief;m.la=[Math.round(h.x),Math.round(h.y),inR(h.st||0),Math.round(h.fi),h.air?1:0,h.fine?1:0]}if(L.vap&&inBasso())m.va=Math.round(L.vap);if(L.tl!==undefined&&inGuida())m.tl=inR(L.tl);if(IN.spari?.length)m.s=IN.spari.splice(0,6);if(L.chase&&inUltimo())m.h=[L.chase.on?1:0,Math.round(L.chase.x),Math.round(L.chase.y??11*T),+(L.chase.r||0).toFixed(2)]}
+  if(gioco){m.p=inCorpo();if(L.fuga)m.fu=1;if(L.lift&&IN.asc)m.as=IN.asc;if(L.arc){m.ar=inArc();if(IN.av?.length)m.av=IN.av}const ev=inEventi();if(ev.length)m.ev=ev;if(state==='play'&&!IN.arr){m.e=inNemici();const o=inCapo();if(o)m.bo=o;if(L.thief&&inAvanti()){const h=L.thief;m.la=[Math.round(h.x),Math.round(h.y),inR(h.st||0),Math.round(h.fi),h.air?1:0,h.fine?1:0]}if(L.vap&&inBasso())m.va=Math.round(L.vap);if(L.tl!==undefined&&inGuida())m.tl=inR(L.tl);if(IN.spari?.length)m.s=IN.spari.splice(0,6);if(L.chase&&inUltimo())m.h=[L.chase.on?1:0,Math.round(L.chase.x),Math.round(L.chase.y??11*T),+(L.chase.r||0).toFixed(2)]}
     if(IN.capo&&state==='play')m.ck=+clock.toFixed(3);if(inTic%5===0||saluto)m.w=inFatti()}
   inManda(m,saluto);if(saluto){if(inTic%225===1)inRicorda();if(state==='info'&&schermo==='insieme'||state==='rule'||state==='win')inStanzaUI()}}
 const inEta=()=>Math.round(performance.now()-IN.nato);
@@ -6450,13 +6459,17 @@ function inPosta(m){
   if(!g){if(typeof m.nome!=='string')return;
     if(IN.G.size>=IN_MAX-1){if(!IN.capo&&performance.now()-IN.nato<5000&&!IN.giro&&[...IN.G.values()].every(g=>g.et>inEta())&&inN(m.et,0,1e9)>inEta()){inScorda();inMenu('In questa partita siete già in '+IN_MAX+'.')}return}
     IN.G.set(m.d,g={id:m.d,n:-1,x:0,y:0,br:[],e:new Map(),P:{}});if(IN.giro||IN.capo)inAvviso(inNome(m.nome)+' è entrato')}
-  if(m.n<=g.n)return;g.n=m.n;g.sentito=performance.now();g.nome=inNome(m.nome)||'Amico';g.capo=m.capo?1:0;g.nascosto=m.ng?1:0;g.et=inN(m.et,0,1e9);g.si=/^[a-z0-9]{6}$/.test(m.si)?m.si:'';g.ko=inN(m.ko,0,999)|0;g.ti=inN(m.ti,0,1e6)|0;if(Array.isArray(m.sf))inTempi(g,m.sf);g.f=String(m.f).slice(0,8);g.giro=inN(m.giro,0,1e6)|0;g.av=inN(m.av,0,IN_LIV)|0;g.fu=m.fu?1:0;g.liv=inN(m.liv,0,IN_LIV-1)|0;g.br=inL(m.br,8).filter(Number.isInteger);IN.trovato=1;
+  if(m.n<=g.n)return;g.n=m.n;g.sentito=performance.now();g.nome=inNome(m.nome)||'Amico';g.capo=m.capo?1:0;g.nascosto=m.ng?1:0;g.et=inN(m.et,0,1e9);g.si=/^[a-z0-9]{6}$/.test(m.si)?m.si:'';g.ko=inN(m.ko,0,999)|0;const ti0=g.ti,giro0=g.giro;g.ti=inN(m.ti,0,2e7)|0;if(Array.isArray(m.sf))inTempi(g,m.sf);g.f=String(m.f).slice(0,8);g.giro=inN(m.giro,0,1e6)|0;g.av=inN(m.av,0,IN_LIV)|0;g.fu=m.fu?1:0;g.liv=inN(m.liv,0,IN_LIV-1)|0;g.br=inL(m.br,8).filter(Number.isInteger);IN.trovato=1;
   if(g.capo&&IN.capo&&(g.giro>IN.giro||g.giro===IN.giro&&g.id<IN.id))IN.capo=0; // due capi: ne resta uno
   if(g.capo&&!IN.capo&&g.giro>IN.giro&&!m.mp)return inParti(g.giro,g.liv);
   const pr=inN(m.pr,0,IN_LIV)|0;if(pr!==g.pr){g.pr=pr;if(pr&&IN.capo)inAvviso(g.nome+' propone il livello '+pr)}
+  if(m.ab)inPrendiAbiti(g,m.ab,m.mi);
+  // l'orologio della gara è uno per tutti: vale chi è partito prima. Un messaggio in ritardo non può mai portarlo avanti
+  if(g.giro===IN.giro&&g.giro&&m.gt>0)IN.via=Math.min(IN.via||1e15,performance.now()-inN(m.gt,0,2e7));
+  if(g.ti&&!(ti0&&giro0===g.giro)&&g.giro===IN.giro&&inVivo()){inAvviso(g.nome+' è arrivato '+inOrdine(inPosto1(g.ti)));tone(660,880,.14,'triangle',.08)}
   if(state==='rule'&&IN.pronto)inAttesa();
   g.qui=g.giro===IN.giro&&inVivo();if(!g.qui)return;
-  if(m.p)inPrendiCorpo(g,m.p);if(m.w)inPrendiFatti(m.w,g);if(m.ev)inPrendiEventi(m.ev,g);if(L.arc&&m.ar)inPrendiArc(m.ar,g,m);
+  if(m.p)inPrendiCorpo(g,m.p,inN(m.t,0,1e13));if(L.lift&&m.as)inPrendiAsc(m.as);if(m.w)inPrendiFatti(m.w,g);if(m.ev)inPrendiEventi(m.ev,g);if(L.arc&&m.ar)inPrendiArc(m.ar,g,m);
   if(m.bo)inPrendiCapo(m.bo,g);if(L.thief&&Array.isArray(m.la)&&!IN.mioLadro){const a=m.la;IN.lad=[inN(a[0],-2e3,9e4),inN(a[1],-3e3,9e3),inN(a[2],0,9),inN(a[3],1,100),a[4]?1:0,a[5]?1:0]}
   if(L.vap&&typeof m.va==='number')IN.vap=inN(m.va,-9e3,9e3);if(L.tl!==undefined&&typeof m.tl==='number'&&!inGuida()){const t=inN(m.tl,.5,999);if(Math.abs(t-L.tl)>1.5)L.tl=t}
   if(Array.isArray(m.e)){const t=performance.now();for(const a of m.e.slice(0,24))if(Array.isArray(a)&&IN.nemici.has(a[0]))g.e.set(a[0],{t,x:inN(a[1],-9e4,9e4),y:inN(a[2],-5e3,9e3),dir:a[3]<0?-1:1,al:inN(a[4],0,3),stun:inN(a[5],0,5),ph:inN(a[6],0,1e6),z:inN(a[7],0,3)|0})}
@@ -6467,12 +6480,23 @@ function inPosta(m){
 // ---- quello che si dice di sé ----
 const IN_NUM=['x','y','vx','vy','d','h','ph','hid','inv','mask','ape','sl','lungo','tr','trd','trk','ride','kick','dash','glide','slam','pu','alt','sch','rov','ab','bot','botX','botY','sing','urla','carM','smoke','cr','su','fl','lq','bag','hit','push','muT','hp'];
 const IN_ARMI=['pugno','knife','gun','skate'];
-function inCorpo(){const o={w:P.who,a:P.wep,o:P.on?1:0,c:P.carry?.nn,s:P.safe?[P.safe.x|0,P.safe.y|0]:0,k:L.auto?.on?'a':L.volo500?.on?'v':0,v:[]};for(const k of IN_NUM){const v=+P[k]||0;o.v.push(Math.round(v*100)/100)}return o}
-function inPrendiCorpo(g,p){
-  const q=g.P;if(!CREW.includes(p.w)||!IN_ARMI.includes(p.a))return;q.who=p.w;q.wep=p.a;q.on=p.o?{t:'g'}:null;q.w=24;q.cd={};q.carry=IN.nemici.get(p.c)||null;q.vei=p.k==='a'||p.k==='v'?p.k:'';
-  IN_NUM.forEach((k,i)=>{const v=inN(p.v?.[i],-1e5,1e5);if(k==='x')g.tx=v;else if(k==='y')g.ty=v;else q[k]=v});q.d=q.d<0?-1:1;q.trk=clamp(q.trk|0,0,3);if(!q.trk)q.tr=0;
-  if(Array.isArray(p.s))g.safe={x:inN(p.s[0],14,L.w*T),y:inN(p.s[1],-3e3,5e3)};g.t=performance.now();
-  if(q.x===undefined||Math.abs(q.x-g.tx)>260||Math.abs(q.y-g.ty)>320){q.x=g.tx;q.y=g.ty}}
+function inCorpo(){const o={w:P.who,a:P.wep,o:P.on?1:0,c:P.carry?.nn,s:P.safe?[P.safe.x|0,P.safe.y|0]:0,k:L.auto?.on?'a':L.volo500?.on?'v':L.lift?.dentro?'l':0,v:[]};for(const k of IN_NUM){const v=+P[k]||0;o.v.push(Math.round(v*100)/100)}return o}
+// Ogni posizione arriva con l'ora in cui è partita: si mettono in fila e si rivedono con lo stesso passo, un soffio dopo. Così i messaggi irregolari non fanno scatti
+function inPrendiCorpo(g,p,t){
+  if(!CREW.includes(p.w)||!IN_ARMI.includes(p.a))return;const ora=performance.now(),v={};
+  IN_NUM.forEach((k,i)=>v[k]=inN(p.v?.[i],-1e5,1e5));v.d=v.d<0?-1:1;v.trk=clamp(v.trk|0,0,3);if(!v.trk)v.tr=0;
+  const d=ora-t;if(g.off===undefined||Math.abs(d-g.off)>4000){g.off=d;g.rit=60;g.coda=[]}g.off=Math.min(g.off+.05,d);const lag=d-g.off;g.rit+=(lag-g.rit)*(lag>g.rit?.35:.015);
+  if(Array.isArray(p.s))g.safe={x:inN(p.s[0],14,L.w*T),y:inN(p.s[1],-3e3,5e3)};g.t=ora;
+  const s={l:t+g.off,w:p.w,a:p.a,o:p.o,c:p.c,vei:['a','v','l'].includes(p.k)?p.k:'',v};(g.coda??=[]).push(s);if(g.coda.length>14)g.coda.shift();if(!g.P.who)inPosa(g,s)}
+function inPosa(g,s){const q=g.P,{x,y,...r}=s.v;Object.assign(q,r);if(q.x===undefined){q.x=x;q.y=y}q.who=s.w;q.wep=s.a;q.on=s.o?{t:'g'}:null;q.w=24;q.cd={};q.carry=IN.nemici.get(s.c)||null;q.vei=s.vei;g.ora=s}
+function inMuovi(g,dt,ora){
+  const q=g.P,Q=g.coda,tr=ora-Math.min(g.rit+80,260);while(Q.length>1&&Q[1].l<=tr)Q.shift();const A=Q[0],B=Q[1];if(!A)return;if(g.ora!==A)inPosa(g,A);
+  let x=A.v.x,y=A.v.y;if(B&&A.l<=tr&&Math.abs(B.v.x-x)<=260&&Math.abs(B.v.y-y)<=320){const u=(tr-A.l)/Math.max(1,B.l-A.l);x+=(B.v.x-x)*u;y+=(B.v.y-y)*u}
+  else if(!B&&inAttivo(g)){const e=clamp((tr-A.l)/1000,0,.14);x+=A.v.vx*e;if(!A.o)y+=A.v.vy*e}
+  if(Math.abs(x-q.x)>260||Math.abs(y-q.y)>320){q.x=x;q.y=y}else{const u=Math.min(1,dt*30);q.x+=(x-q.x)*u;q.y+=(y-q.y)*u}
+  if(inAttivo(g))q.ph+=Math.abs(q.vx)*dt*.075;
+  // in ascensore si sta coi piedi sulla cabina, che è la stessa per tutti
+  if(q.vei==='l'&&L.lift){const f=L.lift;q.x=clamp(q.x,3.05*T+16,6*T-16);if(f.go||Math.abs(q.y-f.y)<26){q.y=f.y;q.on={t:'g'};q.vy=0}}}
 const inAmici=()=>[...IN.G.values()].filter(g=>g.qui&&g.giro===IN.giro&&g.P.who&&performance.now()-(g.t||0)<4000);
 const inAttivo=g=>g.f==='play';
 // ---- nemici ----
@@ -6499,8 +6523,8 @@ function inSparo(a){if(!Array.isArray(a)||shots.length>40)return;const k=a[0],am
   if(a[9]&&L.boss)q.mk=L.boss.y0??L.boss.y;if(k==='nube'){q.r=inN(a[10],8,44,12);q.f=/^#[0-9a-f]{6}$/i.test(a[8])?a[8]:'#e85a9a'}if(k==='corpo')q.o=typeof a[7]==='string'&&Object.hasOwn(LOOK,a[7])?LOOK[a[7]]:CIV[0];if(k==='bul')sfx.shot();shots.push(q)}
 // ---- quello che è successo nel livello ----
 function inMondo(){ // appena caricato: si danno i numeri a nemici, muri e checkpoint, uguali su tutti i telefoni
-  IN.mondo=L;IN.nemici=new Map(L.e.filter(e=>!e.st).map((e,i)=>{e.nn=i;e.hp0=e.hp;return[i,e]}));IN.brk=[...L.brk];IN.nati=[];IN.bd=0;IN.danni=new Map();IN.B={di:0,s:0,vis:inOra(),a:0};IN.zo=[];IN.zoA=new Map();IN.mioLadro=0;IN.lad=null;IN.vap=undefined;IN.gua=0;IN.av=[];IN.avA=new Set();IN.ev=[];IN.pr=0;IN.vivoDa=0;if(L.arc)inPosto(L.arc);IN.muri=[...L.s];IN.casse=L.s.filter(s=>s.t==='crate').map(s=>({s,v:0,x:s.x}));IN.spari=[];IN.vol=null;IN.ko=0;IN.arr=0;IN.pronto=0;
-  for(const g of IN.G.values()){g.e.clear();g.P={};g.qui=false;g.arc=g.arcV=null;g.fu=0}
+  IN.mondo=L;IN.nemici=new Map(L.e.filter(e=>!e.st).map((e,i)=>{e.nn=i;e.hp0=e.hp;return[i,e]}));IN.brk=[...L.brk];IN.nati=[];IN.bd=0;IN.danni=new Map();IN.B={di:0,s:0,vis:inOra(),a:0};IN.zo=[];IN.zoA=new Map();IN.mioLadro=0;IN.lad=null;IN.vap=undefined;IN.gua=0;IN.av=[];IN.avA=new Set();IN.ev=[];IN.pr=0;IN.vivoDa=0;IN.asc=null;IN.fila=null;if(L.arc)inPosto(L.arc);IN.muri=[...L.s];IN.casse=L.s.filter(s=>s.t==='crate').map(s=>({s,v:0,x:s.x}));IN.spari=[];IN.vol=null;IN.ko=0;IN.arr=0;IN.pronto=0;
+  for(const g of IN.G.values()){g.e.clear();g.P={};g.coda=[];g.qui=false;g.arc=g.arcV=null;g.fu=0}
   P.x+=[IN.id,...IN.G.keys()].sort().indexOf(IN.id)*(L.start?16:26)}
 function inFatti(){const vivi=new Set(L.e);return{
   nu:IN.nati.filter(q=>!q.e.ko&&vivi.has(q.e)).slice(-12).map(q=>q.a),k:[...IN.nemici].flatMap(([i,e])=>e.ko||!vivi.has(e)&&P.carry!==e?[i]:[]),h:[...IN.nemici].flatMap(([i,e])=>!e.ko&&e.hp<e.hp0?[[i,e.hp]]:[]),
@@ -6526,11 +6550,11 @@ function inPrendiFatti(w,g){
   for(const a of inL(w.b,20)){const q=IN.casse[a?.[0]],v=inN(a?.[1],0,1e6)|0;if(q&&v>q.v){q.v=v;q.s.x=q.x=inN(a[2],0,L.w*T);if(P.on===q.s)P.on=null}}
   if(lvl)for(const k of inL(w.a,8))if(CREW.includes(k)&&!P.crew.includes(k)&&L.npc.some(n=>n.who===k)){P.crew.push(k);L.npc=L.npc.filter(n=>n.who!==k);sblocca(k);if(L.lift)salvaPiano();sfx.item();say(LOOK[k].n+' è con voi!',P.x,P.y-110,'#c8f04a',18,1.8);ui()}}
 // quanto si è avanti: di lato, o in alto nella torre e nel condominio
-const inPiu=q=>L.tower||L.lift?-q.y:q.x;
+const inPiu=q=>L.lift?(q.x>37*T?1e5+q.x:-q.y):L.tower?-q.y:q.x;
 // ---- ogni istante ----
 function inPasso(dt){
   if(!inGioca())IN.vivoDa=0;else IN.vivoDa||=inOra();if(!inVivo())return;const ora=performance.now();IN.ko=run.ko|0; // le scene hanno un conto loro: vale quello preso mentre si gioca
-  for(const g of inAmici()){const q=g.P,a=Math.min(.18,(ora-g.t)/1000)*(inAttivo(g)?1:0),u=Math.min(1,dt*16),x=g.tx+q.vx*a,y=g.ty+(q.on?0:q.vy*a);q.x+=(x-q.x)*u;q.y+=(y-q.y)*u;if(inAttivo(g))q.ph+=Math.abs(q.vx)*dt*.075}
+  if(state==='play'&&!IN.via)IN.via=ora;for(const g of inAmici())inMuovi(g,dt,ora);
   // chi è spuntato adesso (rinforzi, ondate, guardie): gli do un numero e lo racconto agli altri
   for(const e of L.e)if(e.nn===undefined&&!e.st&&!e.ko){e.nn=1e3+(Math.random()*9e5|0);e.hp0=e.hp;IN.nemici.set(e.nn,e);IN.nati.push({e,a:[e.nn,e.k,Math.round(e.a),Math.round(e.b),Math.round(e.y0),Math.round(e.x),e.ond?1:0]})}
   if(L.guasto>(IN.gua||0)+.5&&L.guasto>clock){inEvento('G',L.guasto-clock);IN.gua=L.guasto}
@@ -6542,36 +6566,51 @@ function inPasso(dt){
 function inUltimo(){if(!IN.on)return true;if(state!=='play'||IN.arr)return![...IN.G.values()].some(g=>g.qui&&inAttivo(g));for(const g of IN.G.values())if(g.qui&&inAttivo(g)&&g.P.who&&(g.P.x<P.x||g.P.x===P.x&&g.id<IN.id))return false;return true}
 // ---- fine livello: si aspettano tutti ----
 const inTutti=()=>[...IN.G.values()].every(g=>g.giro===IN.giro&&g.f==='arrivo'||g.giro!==IN.giro);
-function inArrivo(){if(!IN.arr){IN.arr=1;IN.ti=Math.max(1,Math.floor(run.t*10));P.vx=0;P.inv=9;sfx.win();if(!inTutti())say('Arrivato! Ora aspetta gli altri',P.x,P.y-110,'#c8f04a',18,2.5)}return inTutti()}
+function inArrivo(){if(!IN.arr){IN.arr=1;IN.ti=Math.max(1,Math.round(inGara()));P.vx=0;P.inv=9;sfx.win();if(!inTutti())say('Arrivato '+inOrdine(inPosto1(IN.ti))+'! Ora aspetta gli altri',P.x,P.y-110,'#c8f04a',18,2.5)}return inTutti()}
 function inAspetta(dt){world(dt);for(const e of L.e){e.t+=dt;if(e.ko){e.ko+=dt;continue}const g=[...IN.G.values()].map(g=>g.e.get(e.nn)).find(q=>q&&performance.now()-q.t<450);if(g){e.x+=(g.x-e.x)*Math.min(1,dt*13);e.y=g.y;e.dir=g.dir;e.al=g.al;e.stun=g.stun;e.ph=g.ph}}L.e=L.e.filter(e=>!(e.ko>2.6));shots=shots.filter(q=>{q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});P.ph=0;banner='Aspetti '+[...IN.G.values()].filter(g=>g.giro===IN.giro&&g.f!=='arrivo').map(g=>g.nome).join(' e ')}
 // ---- si torna in gioco accanto a un amico, o dal checkpoint se sono giù tutti ----
 function inRinasci(){
   if(L.arc){P.hp=hearts();P.deadT=0;L.arc.inv=3;L.arc.th=[];state='play';say('Si riparte!',L.arc.x,L.arc.y-70,'#c8f04a',18,1.4);return show()}
-  const A=inAmici().filter(g=>inAttivo(g)&&g.safe&&!g.fu&&inPiu(g.safe)>inPiu(keep)-200).sort((a,b)=>inPiu(b.safe)-inPiu(a.safe))[0],q=A?A.safe:keep;
+  let q;const A=inAmici().filter(g=>inAttivo(g)&&g.safe&&!g.fu&&inPiu(g.safe)>inPiu(keep)-200).sort((a,b)=>inPiu(b.safe)-inPiu(a.safe))[0];q=A?A.safe:keep;
+  if(L.lift&&q.x<7.2*T)q={x:7.2*T,y:(30-pianoDi(q.y)*6)*T}; // mai nel vano: la cabina può essere altrove
   drop();Object.assign(P,{x:q.x,y:q.y-2,vx:0,vy:0,on:null,hp:hearts(),inv:2.6,safe:{x:q.x,y:q.y},hid:0,sl:0,dash:0,slam:0,fling:0,ape:0,tr:0,lost:0,deadT:0,ride:0});
   if(L.thief&&!A){const h=L.thief;h.x=Math.min(h.end,P.x+10*T);h.fi=100;h.st=h.preso=0}if(L.vap)L.vap=Math.max(L.vap,P.y+9*T);if(L.tl!==undefined)L.tl=Math.max(L.tl,35);
   if(L.chase?.on&&inUltimo())L.chase.x=Math.min(L.chase.x,P.x-760);shots=shots.filter(s=>Math.abs(s.x-P.x)>260);cx=clamp(P.x-VW*.4,...limiti());cy=clampY(P.y);
   puff(P.x,P.y-30,18,'#c8f04a');say(A?'Eccoti con '+A.nome+'!':'Si riparte!',P.x,P.y-90,'#c8f04a',18,1.4);state='play';show()}
+// ---- vestiti e mimetiche: ognuno manda i suoi, gli altri lo vedono come si vede lui ----
+const IN_MIM=['gun','mask','canna','skate'],inColore=id=>IN_COL[[IN.id,...IN.G.keys()].sort().indexOf(id)%4]||'#fff';
+const inMieiAbiti=()=>Object.fromEntries(CREW.map(w=>[w,drip.w[w]]).filter(([,o])=>o&&Object.keys(o).length));
+function inPrendiAbiti(g,a,mi){const k=JSON.stringify([a,mi]);if(g.abk===k||typeof a!=='object')return;g.abk=k;g.ab={};g.lk={};
+  for(const w of CREW){const o=a[w];if(!o||typeof o!=='object')continue;const r=g.ab[w]={};for(const s of Object.keys(o).slice(0,12)){const d=DRIP.find(d=>d.id===o[s]);if(d&&d.s===s)r[s]=d.id}}
+  g.mi=IN_MIM.map((_,i)=>inN(mi?.[i],0,3)|0)}
+// mette addosso i suoi vestiti il tempo di disegnarlo; quello che torna li rimette a posto
+function inVesti(g,w){const L0=LOOK[w],s0=mim.s,ele=LEVELS[lvl].ele?1:0;let q=(g.lk??={})[w+ele];
+  if(!q){const d0=drip.w[w];drip.w[w]=g.ab?.[w]||{};try{q=g.lk[w+ele]=dress(w,ele?{ele:'ele'}:undefined)}finally{if(d0)drip.w[w]=d0;else delete drip.w[w]}}
+  LOOK[w]=q;if(g.mi)mim.s=Object.fromEntries(IN_MIM.map((k,i)=>[k,g.mi[i]]));return()=>{LOOK[w]=L0;mim.s=s0}}
+// ---- la gara in diretta: il posto davanti al nome. Contro i capi e nelle ondate si gioca tutti insieme, niente posti ----
+const inGara=()=>IN.via?performance.now()-IN.via:0,inOrdine=n=>['primo','secondo','terzo','quarto'][n-1]||'quarto';
+const inPosto1=ti=>1+[IN.arr?IN.ti:0,...[...IN.G.values()].map(g=>g.giro===IN.giro?g.ti:0)].filter(t=>t&&t<ti).length;
+function inClassifica(){if(!IN.G.size||L.arc||L.boss?.on||L.arena?.on&&!L.sw.a1)return null;const ora=performance.now();if(IN.fila&&ora<IN.filaT)return IN.fila;IN.filaT=ora+500;
+  const R=[{id:IN.id,ti:IN.arr?IN.ti:0,x:inPiu(P)},...inAmici().map(g=>({id:g.id,ti:g.f==='arrivo'?g.ti:0,x:inPiu(g.P)}))];if(R.length<2)return IN.fila=null;
+  return IN.fila=R.sort((a,b)=>a.ti&&b.ti?a.ti-b.ti:a.ti?-1:b.ti?1:b.x-a.x).map(q=>q.id)}
 // ---- disegno ----
-const inAbiti={};
-function inDisegna(){ // gli amici: stesso personaggio, maglia di un altro colore e nome sopra la testa
-  if(!inVivo())return;const io=P,st=state,ids=[IN.id,...IN.G.keys()].sort();
-  for(const g of inAmici()){const q=g.P;if(q.x<cx-90||q.x>cx+VW+90)continue;const i=ids.indexOf(g.id)%4,col=IN_COL[i],w=q.who,L0=LOOK[w];
-    LOOK[w]=inAbiti[w+i]??={...dress(w,{}),top:col};P=q;state=g.f==='morto'?'dead':'play';P.deadT=1;
-    try{if(g.f==='pausa')c.globalAlpha=.5;if(q.vei){const v=q.vei==='a';c.save();c.translate(q.x,q.y);if(!v&&q.y<11*T-4)c.rotate(-.16);c.scale(v?1.35:1.9,v?1.35:1.9);c.translate(0,v?-20:-30);v?cinquecento(w):aereo({vola:1,pil:w});c.restore()}else drawPlayer()}finally{c.globalAlpha=1;P=io;state=st;LOOK[w]=L0}
+function inDisegna(){ // gli amici, vestiti come si vedono loro; chi è chi lo dice il nome sopra la testa
+  if(!inVivo())return;const io=P,st=state;
+  for(const g of inAmici()){const q=g.P;if(q.x<cx-90||q.x>cx+VW+90)continue;if(q.vei==='l'&&L.lift?.go)q.y=L.lift.y;const w=q.who,rimetti=inVesti(g,w);P=q;state=g.f==='morto'?'dead':'play';P.deadT=1;
+    try{if(g.f==='pausa')c.globalAlpha=.5;if(q.vei==='a'||q.vei==='v'){const v=q.vei==='a';c.save();c.translate(q.x,q.y);if(!v&&q.y<11*T-4)c.rotate(-.16);c.scale(v?1.35:1.9,v?1.35:1.9);c.translate(0,v?-20:-30);v?cinquecento(w):aereo({vola:1,pil:w});c.restore()}else drawPlayer()}finally{c.globalAlpha=1;P=io;state=st;rimetti()}
 }}
 // i nomi si scrivono dopo tutti i personaggi, sopra i capelli
-function inNomi(){if(!inVivo())return;const nome=(t,x,y,f)=>text(t,x,y,13,f,INK);
-  for(const g of inAmici()){const q=g.P;if(q.x>cx-60&&q.x<cx+VW+60)nome(g.nome+(g.f==='pausa'?' (pausa)':''),q.x,q.y-(q.h||50)-40,'#fff')}
-  if(IN.G.size)nome(inMio(),P.x,P.y-P.h-40,'#c8f04a')}
+function inNomi(){if(!inVivo())return;const messi=[],nome=(t,x,y,f)=>{for(const q of messi)if(Math.abs(q[0]-x)<84&&Math.abs(q[1]-y)<15)y=q[1]-16;messi.push([x,y]);text(t,x,y,13,f,INK)},F=inClassifica(),po=id=>F?F.indexOf(id)+1+'° ':'';
+  for(const g of inAmici()){const q=g.P;if(q.x>cx-60&&q.x<cx+VW+60)nome(po(g.id)+g.nome+(g.f==='pausa'?' (pausa)':''),q.x,q.y-(q.h||50)-40,inColore(g.id))}
+  if(IN.G.size)nome(po(IN.id)+inMio(),P.x,P.y-P.h-40,'#c8f04a')}
 function inHud(){ // chi è fuori dallo schermo: nome e freccia sul bordo
-  if(!inVivo()||L.arc)return;let n=0;for(const g of inAmici()){const x=g.P.x-cx;if(x>-20&&x<VW+20)continue;const s=x<0?-1:1,X=s<0?16:VW-16,Y=VH*.42+n++*24;poly('#c8f04a',X+s*9,Y,X-s*4,Y-8,X-s*4,Y+8);text(g.nome,X-s*12,Y,13,'#fff6e6',INK,s<0?'left':'right')}}
+  if(!inVivo()||L.arc)return;let n=0;for(const g of inAmici()){const x=g.P.x-cx;if(x>-20&&x<VW+20)continue;const s=x<0?-1:1,X=s<0?16:VW-16,Y=VH*.42+n++*24;poly('#c8f04a',X+s*9,Y,X-s*4,Y-8,X-s*4,Y+8);text(g.nome,X-s*12,Y,13,inColore(g.id),INK,s<0?'left':'right')}}
 function inAvviso(t){const e=$('vt');e.textContent=t;e.hidden=false;clearTimeout(inAvviso.t);inAvviso.t=setTimeout(()=>e.hidden=true,2600)}
 // ---- far partire un livello ----
 function inParti(giro,liv){
   // chi stava ancora guardando la scena finale non perde il livello appena vinto
   if(state==='talk'&&batt?.q==='outro'&&tc){const f=tc;tc=null;tq=[];chiudiNuovo();chiudiScena();f()}
-  if(mg)mg=null;if(fineLiv){fineLiv=null;prova=''}inRicorda();IN.giro=giro;IN.liv=liv;IN.arr=IN.pronto=0;IN.mondo=null;tq=[];tc=null;if(CS)chiudiScena();chiudiNuovo();hard=false;if(P&&L&&!L.menu)attract();
+  if(mg)mg=null;if(fineLiv){fineLiv=null;prova=''}inRicorda();IN.giro=giro;IN.liv=liv;IN.arr=IN.pronto=IN.via=0;IN.mondo=null;tq=[];tc=null;if(CS)chiudiScena();chiudiNuovo();hard=false;if(P&&L&&!L.menu)attract();
   $('info').classList.remove('pieno');start(liv)}
 // ---- schermate ----
 const inB=(a,t,k='')=>`<button class="k ${k}" data-in="${a}">${t}</button>`;
@@ -6591,9 +6630,9 @@ const inPronti=()=>[...IN.G.values()].every(g=>g.giro<IN.giro&&performance.now()
 function inPronto(){IN.pronto=1;IN.parT=performance.now();if([...IN.G.values()].some(g=>g.giro===IN.giro&&['play','morto','arrivo'].includes(g.f))||inPronti())return go('play');inAttesa()}
 function inAttesa(){if(inPronti()||[...IN.G.values()].some(g=>g.giro===IN.giro&&g.f==='play'))return go('play');
   inPan(`<h2>Aspettiamo gli altri</h2><p>Manca ${[...IN.G.values()].filter(g=>!(g.giro===IN.giro&&g.f!=='intro')).map(g=>`<b>${g.nome}</b>`).join(' e ')}. Si parte tutti insieme.</p><div class="row">${inB('ora','Parti lo stesso')}</div>`)}
-// ---- gara: chi arriva prima e chi ne stende di più. Il tempo si ferma quando arrivi tu, non quando arrivano gli altri ----
+// ---- gara: chi arriva prima e chi ne stende di più. Il tempo è quello vero, uguale per tutti: parte col primo che parte e si ferma quando arrivi tu ----
 const inPosti=(R,k,su)=>[...R].sort((a,b)=>su?b[k]-a[k]:a[k]-b[k]);
-const inListe=(R,a,b)=>'<div class="sfl">'+[['ti',a,0,oraDec],['ko',b,1,v=>v===1?'1 steso':v+' stesi']].map(([k,t,su,f])=>{const O=inPosti(R.filter(g=>su||g.ti),k,su);return O.length?`<div><h3>${t}</h3><ol>${O.map(g=>riga(g,O.findIndex(x=>x[k]===g[k]),f(g[k]))).join('')}</ol></div>`:''}).join('')+'</div>';
+const inListe=(R,a,b)=>'<div class="sfl">'+[['ti',a,0,v=>oraDec(Math.floor(v/100))],['ko',b,1,v=>v===1?'1 steso':v+' stesi']].map(([k,t,su,f])=>{const O=inPosti(R.filter(g=>su||g.ti),k,su);return O.length?`<div><h3>${t}</h3><ol>${O.map(g=>riga(g,O.findIndex(x=>x[k]===g[k]),f(g[k]))).join('')}</ol></div>`:''}).join('')+'</div>';
 const inCorridori=()=>[{id:sfida.id,n:inMio(),io:1,ko:IN.ko|0,ti:IN.arr?IN.ti:0},...[...IN.G.values()].filter(g=>g.giro===IN.giro).map(g=>({id:g.si,n:g.nome,ko:g.ko,ti:g.ti}))];
 // il conto delle partite insieme: resta sul telefono e si vede in Collezione, Sfida
 const inConto=()=>{const q=leggi('coop',{});q.g??={};return q};
@@ -6724,8 +6763,25 @@ function inPrendiArc(a,g,m){
   for(const n of inL(m.av,24))if(Number.isInteger(n)&&!IN.avA.has(n)){IN.avA.add(n);const e=A.foes.find(e=>e.nw===n&&!e.dead);if(e){e.dead=1;burst(e.x,e.y,8,['#ffc63d','#fff']);sfx.ko();A.pk.push({k:'acc',x:e.x,y:e.y,t:0,x2:1,mo:e.mo,v10:e.v10})}}}
 function inPosto(A){A.y=clamp(A.y+([IN.id,...IN.G.keys()].sort().indexOf(IN.id)-.5)*38,CR[A.m][0],CR[A.m][1])}
 function inVeicoli(A){const io=P;let i=0;for(const g of inAmici()){if(!g.arc)continue;const o=g.arcV??={x:g.arc.x*VW,y:g.arc.y};o.x+=(g.arc.x*VW-o.x)*.2;o.y+=(g.arc.y-o.y)*.25;if(g.f==='arrivo')continue;c.save();c.globalAlpha=g.f==='play'?.72:.35;c.translate(o.x,o.y);
-    P={...g.P,crew:[g.P.who]};try{arcVehicle({...A,...g.arc,roll:g.arc.roll})}finally{P=io;c.restore()}
-    if(g.arc.mz){c.globalAlpha=.55;for(let k=0;k<3;k++)box(o.x+70+((clock*900+k*90)%270),o.y-(A.m==='fly'?18:14)-2,18,4,'#ffe27a',2);c.globalAlpha=1}text(g.nome,o.x,o.y-62,13,'#fff',INK);i++}if(i)text(inMio(),A.x,A.y-62,13,'#c8f04a',INK)}
+    P={...g.P,crew:[g.P.who]};const rimetti=inVesti(g,g.P.who);try{arcVehicle({...A,...g.arc,roll:g.arc.roll})}finally{P=io;rimetti();c.restore()}
+    if(g.arc.mz){c.globalAlpha=.55;for(let k=0;k<3;k++)box(o.x+70+((clock*900+k*90)%270),o.y-(A.m==='fly'?18:14)-2,18,4,'#ffe27a',2);c.globalAlpha=1}text(g.nome,o.x,o.y-62,13,inColore(g.id),INK);i++}if(i)text(inMio(),A.x,A.y-62,13,'#c8f04a',INK)}
+// ---- l'ascensore: una cabina sola per tutti. Chi tocca il piano porta su chiunque sia dentro ----
+// Si manda solo la partenza (da dove, dove, quando): ogni telefono ci fa scorrere la cabina sopra, con l'orologio della gara
+function inPigia(n){const f=L.lift;IN.asc=[(IN.asc?.[0]||0)+1,f.fl,n,Math.round(inGara()),IN.id];f.fl=n;f.da=IN.asc[1];f.parte=.28;f.go=true;sfx.lever()}
+function inPrendiAsc(a){if(!Array.isArray(a)||typeof a[4]!=='string')return;const n=inN(a[0],0,1e6)|0,q=IN.asc;if(!n||q&&(n<q[0]||n===q[0]&&a[4]<=q[4]))return;
+  IN.asc=[n,inN(a[1],0,4)|0,inN(a[2],0,4)|0,inN(a[3],0,2e7),a[4].slice(0,8)];if(inCabina())sfx.lever()}
+const inDentro=()=>inCabina()||inAmici().some(g=>g.P.vei==='l'&&inAttivo(g));
+function inAscensore(dt){
+  const f=L.lift,A=IN.asc,H=6*T;if(A){f.da=A[1];f.fl=A[2]}const e=A?(inGara()-A[3])/1000:99,q0=f.y0-(A?f.da:f.fl)*H,q=f.y0-f.fl*H,y=q0+Math.sign(q-q0)*clamp((e-.28)*250,0,Math.abs(q-q0));
+  f.parte=Math.max(0,.28-e);f.y=Math.abs(y-f.y)>260?y:f.y+clamp(y-f.y,-520*dt,520*dt);const via=f.parte>0||Math.abs(q-f.y)>1;
+  f.porte=clamp((f.porte||0)+(via?dt*5:-dt*4),0,1);if(f.go&&!via){f.y=q;f.vuota=-1.2;if(Math.abs(P.y-q)<H){tone(1175,1175,.18,'sine',.16);tone(880,880,.3,'sine',.16,.16)}}
+  f.go=via;f.no=Math.max(0,(f.no||0)-dt);
+  // vuota e ferma: va a prendere chi la aspetta davanti alle porte
+  f.vuota=via||inDentro()?Math.min(0,f.vuota||0):(f.vuota||0)+dt;const k=pianoDi(P.y);
+  if(!via&&f.vuota>.5&&inGioca()&&P.on&&P.x<8*T&&k!==f.fl&&pianoAperto(k)){f.vuota=0;inPigia(k)}}
+// se la cabina è altrove le porte del piano sono chiuse: nel vano non si cade
+function inSoglia(){const f=L.lift,X=6.05*T+14;if(f.dentro||P.x>=X)return;const k=pianoDi(P.y),y=(30-k*6)*T;if(!f.go&&Math.abs(f.y-f.y0+k*6*T)<8)return;P.x=X;P.vx=Math.max(0,P.vx);if(P.y>y||y-P.y>130){P.y=y-1;P.vy=0}}
+function inPorteChiuse(){const f=L.lift;for(let k=0;k<5;k++){const y=(30-k*6)*T;if(y<cy-10||y>cy+VH+160||!f.go&&k===f.fl)continue;box(6*T-5,y-150,10,150,'#8f97ad',2);box(6*T-3,y-146,3,142,'#cfd3e0');dot(6*T+16,y-70,5,INK);dot(6*T+16,y-70,3,'#ff4d3d')}}
 // ---------- Impatti sul telefono e salvataggio automatico ----------
 const vib=p=>{try{navigator.vibrate?.(p)}catch{}};
 let corsaK='',corsaT=0;
