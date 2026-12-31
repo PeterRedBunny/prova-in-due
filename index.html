@@ -561,7 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2Lj
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='406562716';
+const VERSIONE='313227594';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -11647,14 +11647,19 @@ app.addEventListener('click',e=>{if(performance.now()<zitto&&e.detail){e.prevent
 let appChiede=null; // Android e computer: la domanda del browser, da tenere finché non si tocca il bottone
 const appAperta=()=>navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches&&!document.fullscreenElement;
 const appMela=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();appChiede=e});
-addEventListener('appinstalled',()=>{appChiede=null;$('mapp').hidden=true});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();appChiede=e;appVia(0)}); // la domanda arriva solo se l'app non c'è
+addEventListener('appinstalled',()=>{appChiede=null;appVia(Date.now())});
+// chi ha già l'app non vede più «Installa l'app», nemmeno dal browser. L'app lo scrive a ogni apertura in un cassetto che di solito vede anche il browser (pure sull'iPhone).
+// Se non la si apre da due mesi il bottone torna: forse l'hanno tolta. La versione Android in APK si riconosce da «wv».
+const APP_C='panetta-dati',appQui=()=>appAperta()||/; wv\)/.test(navigator.userAgent);
+function appVia(t){$('mapp').hidden=!!t||appQui();store.set('appc',String(t));window.caches?.open(APP_C).then(c=>c.put('app-aperta',new Response(String(t)))).catch(()=>{})}
+async function appTasto(){if(appQui())return appVia(Date.now());let t=+store.get('appc')||0;try{const r=await(await caches.open(APP_C)).match('app-aperta');if(r)t=Math.max(t,+await r.text()||0)}catch{}$('mapp').hidden=Date.now()-t<5184e6}
 function appPagina(){
   if(!L.menu)attract();state='info';schermo='app';$('info').classList.remove('pieno');const mela=appMela(),passi=mela?['Tocca <b>Condividi</b>, il quadrato con la freccia in su. Se non lo vedi, è nei tre puntini.','Scorri e scegli <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.','Chiudi qui e apri il gioco dalla nuova icona.']:['Apri il menu del browser, i tre puntini in alto.','Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.','Chiudi qui e apri il gioco dalla nuova icona.'];
   pan(`<h2>Installa l’app</h2><p>Un’icona sul telefono e il gioco a schermo intero, senza la X per uscire per sbaglio.</p>${!mela&&appChiede?'':passi.map((t,i)=>`<p>${i+1}. <span>${t}</span></p>`).join('')}${mela?'<p><small>L’app prova a riprendersi i progressi da sola. Se parte da zero, copia qui il salvataggio, poi nell’app vai in Opzioni e tocca Incolla salvataggio.</small></p>':''}<div class="row">${!mela&&appChiede?'<button class="k hot" data-a="appsi">Installa</button>':''}${mela?'<button class="k lime" data-a="sal">Copia salvataggio</button>':''}<button class="k${!mela&&appChiede?'':' hot'}" data-a="back">Indietro</button></div>`);show()}
-Object.assign(ACT,{async appsi(){const e=appChiede;if(!e)return appPagina();appChiede=null;e.prompt();try{const r=await e.userChoice;if(r.outcome==='accepted'){$('mapp').hidden=true;menu();inAvviso('Fatto: cerca l’icona del gioco')}else appPagina()}catch{appPagina()}}});
+Object.assign(ACT,{async appsi(){const e=appChiede;if(!e)return appPagina();appChiede=null;e.prompt();try{const r=await e.userChoice;if(r.outcome==='accepted'){appVia(Date.now());menu();inAvviso('Fatto: cerca l’icona del gioco')}else appPagina()}catch{appPagina()}}});
 $('mapp').addEventListener('click',()=>{wake();appPagina()});
-if(IN_SITO){$('mapp').hidden=appAperta();
+if(IN_SITO){appTasto();document.addEventListener('visibilitychange',()=>{if(!document.hidden)appTasto()});
   if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
   // il gesto "indietro" del telefono mette in pausa, non chiude il gioco
   let guardia=0;const metti=()=>{if(!guardia){guardia=1;history.pushState({gioco:1},'',location.href)}};
