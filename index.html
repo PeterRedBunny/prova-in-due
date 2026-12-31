@@ -62,7 +62,7 @@ small{font-size:13px;opacity:.85}
 #talk span span{display:block;line-height:1.28;font-weight:600;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 1px 3px #000;animation:sott .3s ease-out}
 @keyframes sott{from{opacity:0;transform:translateY(5px)}}
 #car{position:absolute;inset:0;width:100%;background:none;padding:0;outline:0}#car[hidden]{display:none}
-#skip{position:absolute;right:66px;top:14px;min-height:44px;background:none;color:#fff;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.06em;opacity:.85;text-shadow:0 1px 4px #000,0 0 2px #000}
+#skip{position:absolute;right:66px;top:10px;min-height:44px;background:none;color:#fff;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.06em;opacity:.85;text-shadow:0 1px 4px #000,0 0 2px #000}
 #pad button{position:absolute;border-radius:50%;background:#1c0f2499;border:2px solid #fff6e680;padding:0;display:grid;place-items:center;width:62px;height:62px;color:var(--paper);touch-action:none}
 #pad button.on{background:var(--hot)}
 #pad svg{width:30px;height:30px;fill:currentColor}
@@ -117,7 +117,7 @@ small{font-size:13px;opacity:.85}
 #lift button.qui{background:var(--lime)}#lift button.no{background:#3a3f4e;color:#98a0b4}
 #lift button svg{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;color:#ff8a7a;background:#1c0f24;border-radius:50%;padding:4px}
 @media (max-width:760px) and (orientation:landscape){.sc{flex-wrap:nowrap;gap:14px}.sc .gr{font-size:50px}.sc table{font-size:15px;flex:none}.sc .tot>b{font-size:34px}.sc .tot span{font-size:16px}.sc .tot small{font-size:14px}}
-#snd.off{background:#ff4d3d;position:relative}#snd.off::after{content:'Audio spento';position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:700;font-size:15px;background:#ff4d3d;border-radius:8px;padding:4px 10px}
+#snd.off{background:#ff4d3d;position:relative}#snd.off::after{content:'Audio spento';position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:700;font-size:15px;background:#ff4d3d;border-radius:8px;padding:4px 10px}#app.scena #snd.off::after{display:none}
 .mg{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:16px}.mg canvas{width:44px;height:44px;border-radius:10px;flex:none}.mg b{color:#ff8ab4}
 .vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}.vol{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:6px 12px;background:var(--plum);border-radius:12px;padding:8px 12px;}.vol>b{font-size:17px;grid-column:1/3}.vol .k{width:52px;flex:none;padding:0;text-align:center;font-size:26px;line-height:1}.vol .k:disabled{opacity:.4;cursor:default}
 .vol i{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;height:26px}.vol u{border-radius:3px;background:#1c0f24}.vol u.on{background:var(--lime)}.vol output{grid-row:1;grid-column:3;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -8300,7 +8300,7 @@ function guardaClick(g){let[k,v]=g.split(':');if(k==='w')gw=v;if(k==='s')gs=v;if
   guardaroba()}
 function show(){
   $('menu').hidden=state!=='menu';$('top').style.zIndex=state==='menu'?3:'';$('info').classList.toggle('mappa',state==='info'&&schermo==='map');$('info').hidden=!['info','pause','over','win','rule','mini'].includes(state);$('pad').hidden=!(state==='play'&&(touch||joy));$('pad').classList.toggle('arc',!!L?.arc);$('pau').hidden=state!=='play';
-  $('crew').hidden=state!=='play'||P.crew.length<2;$('talk').hidden=$('skip').hidden=state!=='talk';$('car').hidden=state!=='carica';$('keys').hidden=!(state==='play'&&!touch&&!joy&&!Object.keys(CMD.tasti).length);if(!app.classList.contains('edit'))touchApplica();if(state!=='play'){$('lift').hidden=true;$('lift').dataset.k='';for(const k in inp)inp[k]=0;for(const[i]of PB0)$(i).classList.remove('on');FG0()}
+  $('crew').hidden=state!=='play'||P.crew.length<2;$('talk').hidden=$('skip').hidden=state!=='talk';app.classList.toggle('scena',state==='talk');$('car').hidden=state!=='carica';$('keys').hidden=!(state==='play'&&!touch&&!joy&&!Object.keys(CMD.tasti).length);if(!app.classList.contains('edit'))touchApplica();if(state!=='play'){$('lift').hidden=true;$('lift').dataset.k='';for(const k in inp)inp[k]=0;for(const[i]of PB0)$(i).classList.remove('on');FG0()}
   if(state==='menu'){const u=ultimoCap(),f=duro(u);$('mod').hidden=u<0;$('mdc').textContent='Capitolo '+(u+1);$('mno').setAttribute('aria-checked',!f);$('mdi').setAttribute('aria-checked',f);const[a,b]=puntoStoria();$('qui').textContent=a;$('qn').textContent=b;queueMicrotask(menuSta)}
 }
 // dove siete rimasti nella storia: il livello più avanti che avete raggiunto
