@@ -561,7 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2Lj
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='2887290685';
+const VERSIONE='3502877311';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -8280,15 +8280,15 @@ function inStanzaMia(){try{const q=JSON.parse(store.get('stanza')||'null');retur
 async function inEntra(cod,capo){
   const mia=inStanzaMia(),torno=mia?.cod===cod;inEsci();Object.assign(IN,{on:1,cod,capo,torno,id:torno?mia.id:inCaso(8),n:Date.now(),giro:0,liv:0,arr:0,pronto:0,via:0,nato:performance.now(),mondo:null,trovato:capo,msg:'',sc:null,pt:''});inRicorda();inStanzaUI(1);
   try{await inCarica()}catch{if(IN.cod!==cod)return;inEsci();return inMenu('Non riesco a scaricare il pezzo per collegarsi. Controlla internet e riprova.')}
-  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/13/'+cod;IN.T=T;
+  if(!IN.on||IN.cod!==cod)return;const T='panetta-insieme/14/'+cod;IN.T=T;
   IN.fili=IN_POSTI.map((u,i)=>{const f={u,i,pronto:0,c:mqtt.connect(u,{clientId:'pnt'+inCaso(14),clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000,queueQoSZero:false})};
-    f.c.on('connect',()=>f.c.subscribe([T,T+'/s'],{qos:0},e=>{f.pronto=e?0:1;inStanzaUI()}));f.c.on('close',()=>{f.pronto=0});f.c.on('error',()=>{});
-    f.c.on('message',(a,d)=>{if(d.length>(a===T?9000:3e4)||!IN.fili.includes(f))return;let m;try{m=JSON.parse(d.toString())}catch{return}a===T+'/s'?cpPosta(m):inPosta(m)});return f});
+    f.c.on('connect',()=>f.c.subscribe([T,T+'/s',T+'/r'],{qos:0},e=>{f.pronto=e?0:1;inStanzaUI()}));f.c.on('close',()=>{f.pronto=0});f.c.on('error',()=>{});
+    f.c.on('message',(a,d)=>{if(d.length>(a===T?9000:3e4)||!IN.fili.includes(f))return;let m;try{m=JSON.parse(d.toString())}catch{return}if(a===T+'/r')return void filoPosta(m);if(a===T&&m?.d===IN.id&&m.br&&m.t){const r=performance.now()-m.t;if(r>=0&&r<5000)f.rt=f.rt===undefined?r:f.rt+(r-f.rt)*.3;return}a===T+'/s'?cpPosta(m):inPosta(m)});return f});
   IN.t1=setInterval(inBatti,66)}
 function inEsci(){if(IN.on&&IN.fili.length)inManda({via:1},1);clearInterval(IN.t1);pvVia();for(const f of IN.fili)try{f.c.end(false)}catch{}IN.fili=[];IN.G.clear();IN.on=IN.arr=0;IN.mondo=null}
 // i messaggi fitti passano dal primo centralino che hanno tutti, il saluto di ogni secondo da tutti quanti
 function inManda(m,tutti){const V=IN.fili.filter(f=>f.pronto);if(!V.length)return;const t=JSON.stringify({...m,d:IN.id,n:++IN.n});
-  const q=tutti?null:V.find(f=>[...IN.G.values()].every(g=>g.br.includes(f.i)));for(const f of q?[q]:V)f.c.publish(IN.T,t,{qos:0})}
+  if(tutti&&!m.via)filoManda(t);const q=tutti?null:inCentralino();for(const f of q?[q]:V)f.c.publish(IN.T,t,{qos:0})}
 const inVivo=()=>IN.on&&L&&IN.mondo===L&&['play','pause','dead','rule'].includes(state)&&!(CS&&!CS.live);
 // "fuori": ha lasciato il livello per il menu, il guardaroba o la stanza. Gli altri non lo aspettano, e può rientrare
 const inFase=()=>PV?'pvp':IN.arr?'arrivo':!IN.giro?'stanza':state==='menu'||state==='info'?'fuori':IN.mondo!==L||!IN.pronto?'intro':state==='rule'?'pronto':state==='play'?'play':state==='dead'?'morto':'pausa';
@@ -8299,9 +8299,9 @@ function inBatti(){
   // se chi comanda se n'è andato, comanda il primo della fila
   if(IN.torno&&!IN.trovato&&!IN.G.size&&IN.fili.some(f=>f.pronto)&&ora-IN.nato>6000){IN.capo=IN.trovato=1;inStanzaUI()} // si rientra per primi: la stanza la si riapre
   if(!IN.capo&&IN.trovato&&IN.G.size!==undefined&&![...IN.G.values()].some(g=>g.capo)){IN.senza??=ora;if(ora-IN.senza>4000&&[...IN.G.keys()].every(k=>k>IN.id)){IN.capo=1;inAvviso('Adesso comandi tu')}}else IN.senza=null;
-  const gioco=inVivo()&&IN.pronto;if(!saluto&&!gioco&&!PV)return;
+  const gioco=inVivo()&&IN.pronto;if(!saluto&&!gioco)return;
   const m={t:Math.round(ora),gt:Math.round(inGara()),nome:inMio(),capo:IN.capo?1:0,giro:IN.giro,liv:IN.liv,f:inFase(),mp:PV?1:['menu','info','win'].includes(state)||state==='carica'&&!AT?.ins||state==='talk'&&batt?.q==='outro'?1:0,av:Math.max(best,prog),pr:IN.pr&&inOra()-IN.prT<9000?IN.pr:0,ng:document.hidden?1:0,si:sfida.id,ko:IN.ko|0,ti:IN.arr?IN.ti:0,et:inEta(),br:IN.fili.filter(f=>f.pronto).map(f=>f.i)};
-  if(PV)pvDici(m);if(saluto||PV)salaDici(m);if(saluto){m.ab=inMieiAbiti();m.mi=IN_MIM.map(k=>skin(k))}
+  if(PV)pvDici(m);if(saluto){salaDici(m);m.rt=IN.fili.map(f=>Math.round(f.rt??400));m.ab=inMieiAbiti();m.mi=IN_MIM.map(k=>skin(k))}
   if(saluto&&inTic%75===1&&mieiValori().some(Boolean))m.sf=mieiValori();
   if(gioco){m.p=inCorpo();if(L.fuga)m.fu=1;if(L.lift&&IN.asc)m.as=IN.asc;if(L.arc){m.ar=inArc();const r=inRegia();if(r)m.rg=r;if(IN.av?.length)m.av=IN.av}const ev=inEventi();if(ev.length)m.ev=ev;if(state==='play'&&!IN.arr){m.e=inNemici();const o=inCapo();if(o)m.bo=o;if(L.thief&&inAvanti()){const h=L.thief;m.la=[Math.round(h.x),Math.round(h.y),inR(h.st||0),Math.round(h.fi),h.air?1:0,h.fine?1:0]}if(L.vap&&inBasso())m.va=Math.round(L.vap);if(L.tl!==undefined&&inGuida())m.tl=inR(L.tl);if(IN.spari?.length)m.s=IN.spari.splice(0,6);if(L.chase&&inUltimo())m.h=[L.chase.on?1:0,Math.round(L.chase.x),Math.round(L.chase.y??11*T),+(L.chase.r||0).toFixed(2)]}
     if(IN.capo&&state==='play')m.ck=+clock.toFixed(3);if(inTic%5===0||saluto)m.w=inFatti()}
@@ -8312,10 +8312,11 @@ const inMio=()=>inNome(sfida.n)||'Amico';
 function inPosta(m){
   if(!IN.on||!m||typeof m!=='object'||typeof m.d!=='string'||m.d.length!==8||m.d===IN.id||typeof m.n!=='number')return;let g=IN.G.get(m.d);
   if(m.via){if(g){IN.G.delete(m.d);inAvviso(g.nome+' è uscito');inStanzaUI()}return}
-  if(!g){if(typeof m.nome!=='string')return;
+  if(!g&&m.v===1)return;if(!g){if(typeof m.nome!=='string')return;
     if(IN.G.size>=IN_MAX-1){if(!IN.capo&&performance.now()-IN.nato<5000&&!IN.giro&&[...IN.G.values()].every(g=>g.et>inEta())&&inN(m.et,0,1e9)>inEta()){inScorda();inMenu('In questa partita siete già in '+IN_MAX+'.')}return}
     IN.G.set(m.d,g={id:m.d,n:-1,x:0,y:0,br:[],e:new Map(),P:{}});if(IN.giro||IN.capo)inAvviso(inNome(m.nome)+' è entrato')}
-  if(m.n<=g.n)return;g.n=m.n;g.sentito=performance.now();g.nome=inNome(m.nome)||'Amico';g.capo=m.capo?1:0;g.nascosto=m.ng?1:0;g.et=inN(m.et,0,1e9);g.si=/^[a-z0-9]{6}$/.test(m.si)?m.si:'';g.ko=inN(m.ko,0,999)|0;const ti0=g.ti,giro0=g.giro;g.ti=inN(m.ti,0,2e7)|0;if(Array.isArray(m.sf))inTempi(g,m.sf);{const f=String(m.f).slice(0,8);if(f!==g.f){if(f==='arrivo'&&g.f&&m.giro===IN.giro&&inVivo())inAvviso(g.nome+' è arrivato');g.f=f;g.fT=performance.now()}}g.giro=inN(m.giro,0,1e6)|0;g.av=inN(m.av,0,IN_LIV)|0;g.fu=m.fu?1:0;g.liv=inN(m.liv,0,IN_LIV-1)|0;g.br=inL(m.br,8).filter(Number.isInteger);IN.trovato=1;
+  if(m.v===1)return pvArriva(g,m);
+  if(m.n<=g.n)return;if(Array.isArray(m.rt))g.rt=inL(m.rt,8).map(q=>inN(q,0,5000));g.n=m.n;g.sentito=performance.now();g.nome=inNome(m.nome)||'Amico';g.capo=m.capo?1:0;g.nascosto=m.ng?1:0;g.et=inN(m.et,0,1e9);g.si=/^[a-z0-9]{6}$/.test(m.si)?m.si:'';g.ko=inN(m.ko,0,999)|0;const ti0=g.ti,giro0=g.giro;g.ti=inN(m.ti,0,2e7)|0;if(Array.isArray(m.sf))inTempi(g,m.sf);{const f=String(m.f).slice(0,8);if(f!==g.f){if(f==='arrivo'&&g.f&&m.giro===IN.giro&&inVivo())inAvviso(g.nome+' è arrivato');g.f=f;g.fT=performance.now()}}g.giro=inN(m.giro,0,1e6)|0;g.av=inN(m.av,0,IN_LIV)|0;g.fu=m.fu?1:0;g.liv=inN(m.liv,0,IN_LIV-1)|0;g.br=inL(m.br,8).filter(Number.isInteger);IN.trovato=1;
   if(g.capo&&IN.capo&&(g.giro>IN.giro||g.giro===IN.giro&&g.id<IN.id))IN.capo=0; // due capi: ne resta uno
   // chi entra a livello già cominciato va dagli amici, anche se chi comanda è nel menu
   if(!IN.capo&&g.giro>IN.giro&&!m.mp&&(g.capo||['play','morto','pausa'].includes(g.f)))return inParti(g.giro,g.liv),inBattiSubito();
@@ -8910,8 +8911,8 @@ function pvSenti(g,m){
   else if(g.capo&&!IN.capo&&PV&&m.pv===undefined&&m.sa){pvVia();inStanzaUI(1,1)} // chi comanda è tornato nella stanza: si torna tutti lì
   if(!PV||!Array.isArray(m.pp)){g.pvp=null;return}const s=PV.s,p=m.pp,b=p[2];if(p[0]!==s.mid||p[1]!==s.rd)return;
   if(m.pd)pvDoniSenti(g,m.pd);
-  if(!Array.isArray(b))g.pvp=null;else{const ora=performance.now(),q={l:ora,x:inN(b[0],-900,1900),y:inN(b[1],-3e3,900),vx:inN(b[2],-2e3,2e3),vy:inN(b[3],-2e3,2e3),d:b[4]<0?-1:1,on:b[5]&1,duck:b[5]&2,out:b[5]&4,st:b[5]&8,sl:b[5]&16,gli:b[5]&32,ape:b[5]&64,url:b[5]&128,fr:b[5]&256,len:b[5]&512,cul:b[5]&1024,sca:b[5]&2048,cal:b[5]&4096,mod:b[5]>>13&3,mic:b[5]&32768,eli:b[5]&65536,arm:b[5]&262144?{k:'gun'}:b[5]&131072?{k:'skate'}:null,ph:inN(b[6],0,1e6),pu:inN(b[7],0,1)};
-    if(!g.pvp||g.pvp.rd!==s.rd||g.pvp.mid!==s.mid)g.pvp={rd:s.rd,mid:s.mid,x:q.x,y:q.y,Q:[]};const o=g.pvp;if(q.out&&!o.q?.out&&o.q)pvTonfo(q.x,q.y,g.io);if(q.pu>0&&!(o.q?.pu>0))sfx.vuoto?.();o.q=q;o.Q.push(q);if(o.Q.length>8)o.Q.shift()}
+  if(!Array.isArray(b))g.pvp=null;else{const q={l:pvOra(g,inN(m.t,0,1e13)),x:inN(b[0],-900,1900),y:inN(b[1],-3e3,900),vx:inN(b[2],-2e3,2e3),vy:inN(b[3],-2e3,2e3),d:b[4]<0?-1:1,on:b[5]&1,duck:b[5]&2,out:b[5]&4,st:b[5]&8,sl:b[5]&16,gli:b[5]&32,ape:b[5]&64,url:b[5]&128,fr:b[5]&256,len:b[5]&512,cul:b[5]&1024,sca:b[5]&2048,cal:b[5]&4096,mod:b[5]>>13&3,mic:b[5]&32768,eli:b[5]&65536,arm:b[5]&262144?{k:'gun'}:b[5]&131072?{k:'skate'}:null,ph:inN(b[6],0,1e6),pu:inN(b[7],0,1)};
+    if(!g.pvp||g.pvp.rd!==s.rd||g.pvp.mid!==s.mid)g.pvp={rd:s.rd,mid:s.mid,x:q.x,y:q.y,Q:[]};const o=g.pvp;if(q.out&&!o.q?.out&&o.q)pvTonfo(q.x,q.y,g.io);if(q.pu>0&&!(o.q?.pu>0))sfx.vuoto?.();o.q=q;if(!(o.Q.at(-1)?.l>=q.l))o.Q.push(q);if(o.Q.length>24)o.Q.shift()}
   for(const a of inL(m.pc,12))if(Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>(g.pvN|0)){g.pvN=a[0];if(a[1]===IN.id)pvPreso(a[2]<0?-1:1,inN(a[3],0,PV_BOTTE.length-1)|0,g.io);else{const o=IN.G.get(a[1])?.pvp;if(o)burst(o.x,o.y-30,6,['#ffc63d','#fff'])}}
   for(const a of inL(m.pf,8))if(Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>(g.pvF|0)){g.pvF=a[0];pvScenaAmico(g,a)}}
 // ---- turni ----
@@ -8957,7 +8958,7 @@ const pvTonfo=(x,y,w)=>{const A=PV.A;pvBotto(x,y,w);if(!A.fuori&&pvLato(x))retur
 // ---- un passo di gioco (gira anche in pausa: gli altri non si fermano) ----
 function pvPasso(dt){const s=PV.s,t0=s.tm;s.tm+=dt;if(IN.capo){pvComanda(dt);if(!PV)return}const att=pvAttesa();if(att!==PV.vel){PV.vel=att;$('app').classList.toggle('attesa',att)}if(att)return pvAttesaPasso();
   const b=PV.b;if(s.ph!=='fine')for(let i=1;i<4;i++){if(s.ph==='via')PV.T=0;else if(s.ph==='gioca')PV.T=Math.max(0,t0+(s.tm-t0)*i/3);PV.A.muovi?.(PV.T);pvDoniTrascina();if(b)pvMuovi(b,dt/3)}if(s.ph==='gioca')PV.A.passo?.(dt,t0,s.tm);PV.onda+=dt;if(s.ph==='via'&&s===PV.s)for(const q of[0,.8,1.6])if(t0<=q&&s.tm>q)tone(440,440,.12,'square',.07);
-  const tr=performance.now()-105;for(const g of IN.G.values()){const o=g.pvp;if(!o?.q)continue;const Q=o.Q;while(Q.length>1&&Q[1].l<=tr)Q.shift();const A=Q[0],B=Q[1];let x=A.x,y=A.y;if(B&&A.l<=tr){const u=(tr-A.l)/Math.max(1,B.l-A.l);if(Math.hypot(B.x-x,B.y-y)<260){x+=(B.x-x)*u;y+=(B.y-y)*u}}const u=Math.min(1,dt*28);if(Math.hypot(x-o.x,y-o.y)>280){o.x=x;o.y=y}else{o.x+=(x-o.x)*u;o.y+=(y-o.y)*u}o.r=A;o.pu=A.pu>0?A.pu:0;o.ot=o.q.out?(o.ot||0)+dt:0}
+  for(const g of IN.G.values())pvMostra(g,dt);
   pvPassoFx(dt);pvPassoDoni(dt);
   // la scia di chi sta volando via
   if(!calm)for(const[x,y,vx,vy,su,k]of[...(b&&!b.out?[[b.x,b.y,b.vx,b.vy,b.on>=0||b.sca>0||b.ape>0,'#c8f04a']]:[]),...[...IN.G.values()].filter(g=>g.pvp?.r&&!g.pvp.q.out&&!g.pvp.r.sca&&!g.pvp.r.ape).map(g=>[g.pvp.x,g.pvp.y,g.pvp.r.vx,g.pvp.r.vy,g.pvp.r.on,pvCol(g.id)])])if(!su&&Math.abs(vx)>330){puff(x,y-26,rnd(8,13),k+'b0',.45);puff(x-vx*dt*.5,y-26,rnd(5,8),'#ffffffc0',.35)}
@@ -9017,6 +9018,45 @@ function pvPoveSfondo(X,Y,Z){const g=(a,b,...k)=>{const l=c.createLinearGradient
   for(const a of[348,555]){const m=a<490?1:-1;line('#5b4630',4,a+38.5-m*20,207,a+38.5+m*36,234);box(a,202,77,8,'#c08a4e',2);box(a,202,77,3,'#e0b072',1.5);for(const x of[a+26,a+50])line('#8a5c30',1.6,x,203,x,209);for(const x of[a+5,a+72])dot(x,206,1.6,'#5b4630')}
   for(const x of[-150,24,955,1090]){line('#4a4a55',4,x,F,x,334);box(x-6,322,12,14,'#ffe2a0',3);box(x-8,319,16,4,'#4a4a55',2)}
 }
+// ---------- Il filo diretto: nel PvP i telefoni si parlano senza passare dal centralino ----------
+// Il centralino (MQTT) serve a trovarsi e resta di riserva: se due reti non si lasciano collegare, o il filo cade, si torna lì da soli.
+// Sul filo viaggiano solo messaggi corti e fitti. Se uno si perde non si aspetta: ne arriva subito un altro più fresco.
+const FILO_STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}],FILI=new Map(),FILO_VIVO=1200;
+const filoOk=id=>{const f=FILI.get(id);return!!f&&f.ch?.readyState==='open'&&performance.now()-f.sentito<FILO_VIVO};
+function filoChiudi(id){const f=FILI.get(id);if(!f)return;FILI.delete(id);try{f.ch?.close()}catch{}try{f.pc.close()}catch{}}
+const filoDice=m=>{const t=JSON.stringify({...m,d:IN.id});for(const f of IN.fili)if(f.pronto)f.c.publish(IN.T+'/r',t,{qos:0})};
+function filoCanale(f,ch){f.ch=ch;ch.onopen=()=>{f.sentito=performance.now();const g=IN.G.get(f.id);if(g)g.rete=null};ch.onmessage=e=>{if(FILI.get(f.id)!==f||typeof e.data!=='string'||e.data.length>9000)return;f.sentito=performance.now();let m;try{m=JSON.parse(e.data)}catch{return}if(m&&typeof m==='object'&&m.d===f.id&&!m.via)inPosta(m)}}
+function filoNuovo(id,u){filoChiudi(id);const pc=new RTCPeerConnection({iceServers:window.INPROVA?[]:FILO_STUN}),f={id,u,pc,ch:null,nato:performance.now(),sentito:0};FILI.set(id,f);pc.ondatachannel=e=>filoCanale(f,e.channel);return f}
+// si aspetta di conoscere le proprie strade (al massimo un secondo e mezzo) e si manda tutto in un colpo
+const filoStrade=pc=>new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,1500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})});
+async function filoChiama(id,prove){const f=filoNuovo(id,inCaso(8));f.prove=prove;try{filoCanale(f,f.pc.createDataChannel('p',{ordered:false,maxRetransmits:0}));await f.pc.setLocalDescription(await f.pc.createOffer());await filoStrade(f.pc);if(FILI.get(id)===f)filoDice({a:id,u:f.u,k:'o',s:f.pc.localDescription.sdp})}catch{}}
+async function filoPosta(m){if(!IN.on||!m||m.a!==IN.id||!IN.G.has(m.d)||typeof m.s!=='string'||typeof m.u!=='string'||!window.RTCPeerConnection)return;let f=FILI.get(m.d);
+  try{if(m.k==='o'){if(f?.u===m.u||m.d>IN.id)return;f=filoNuovo(m.d,m.u);await f.pc.setRemoteDescription({type:'offer',sdp:m.s});await f.pc.setLocalDescription(await f.pc.createAnswer());await filoStrade(f.pc);if(FILI.get(m.d)===f)filoDice({a:m.d,u:m.u,k:'r',s:f.pc.localDescription.sdp})}
+    else if(m.k==='r'&&f?.u===m.u&&!f.ris){f.ris=1;await f.pc.setRemoteDescription({type:'answer',sdp:m.s})}}catch{}}
+// ogni secondo: chi ha il codice più basso chiama. Se non risponde riprova, sempre più di rado
+function filoCura(){for(const id of[...FILI.keys()])if(!IN.on||!IN.G.has(id))filoChiudi(id);if(!IN.on||!window.RTCPeerConnection||document.hidden)return;const ora=performance.now();
+  for(const[id,g]of IN.G){if(IN.id>id||g.nascosto||!IN.fili.some(f=>f.pronto))continue;const f=FILI.get(id);if(!f){filoChiama(id,0);continue}
+    const aperto=f.ch?.readyState==='open',zitto=aperto?ora-f.sentito>6000:ora-f.nato>Math.min(60,8*2**(f.prove||0))*1e3;if(zitto)filoChiama(id,aperto?0:Math.min(4,(f.prove||0)+1))}}
+setInterval(filoCura,1000);
+const filoManda=t=>{for(const f of FILI.values())if(f.ch?.readyState==='open'&&f.ch.bufferedAmount<20000)try{f.ch.send(t)}catch{}};
+// ---- il messaggio corto del PvP: dove sono, i colpi, il turno. Il resto (nome, vestiti, stanza) passa una volta al secondo ----
+let filoT=0;
+function pvBatti(subito){if(!IN.on||!PV)return;const m={v:1,t:Math.round(performance.now())};pvDici(m);const t=JSON.stringify({...m,d:IN.id,n:++IN.n});filoManda(t);
+  const tutti=[...IN.G.values()].every(g=>g.nascosto||filoOk(g.id));if(!subito&&(tutti||++filoT%2))return;const f=inCentralino();for(const q of f?[f]:IN.fili.filter(q=>q.pronto))q.c.publish(IN.T,t,{qos:0})}
+setInterval(pvBatti,33);
+let filoNota='';setInterval(()=>{if(PV&&IN.G.size)filoNota=[...IN.G.values()].map(g=>(filoOk(g.id)?'diretta':'centralino')+' '+Math.round(g.rete?.rit||0)+' ms').join(', ')},2000); // va nei messaggi del tasto BETA
+function pvArriva(g,m){if(m.n<=g.n)return;g.n=m.n;g.sentito=performance.now();pvSenti(g,m)}
+// ---- quale centralino: quello che risponde prima a tutti. Il tempo si misura sul proprio saluto che torna indietro ----
+function inCentralino(){const V=IN.fili.filter(f=>f.pronto&&[...IN.G.values()].every(g=>g.br.includes(f.i))),costo=f=>(f.rt??400)+[...IN.G.values()].reduce((a,g)=>a+(g.rt?.[f.i]??400),0);if(!V.length)return;
+  const b=V.reduce((a,f)=>costo(f)<costo(a)?f:a),p=V.find(f=>f===IN.fq);return IN.fq=p&&costo(p)<costo(b)+30?p:b}
+// ---- il ritardo giusto con cui mostrare un amico: poco se la rete è buona, di più se i messaggi arrivano a singhiozzo ----
+// Si usa l'ora di chi manda, non quella di arrivo: così il movimento resta regolare anche se i messaggi arrivano a mucchi
+function pvOra(g,t){g=g.rete??={};const ora=performance.now(),k=ora-t;if(g.off===undefined||Math.abs(k-g.off)>3000){g.off=k;g.tardi=20;g.passo=33;g.ult=t;g.rit??=80}
+  const passo=t-g.ult;if(passo>0&&passo<400)g.passo+=(passo-g.passo)*.1;g.off=Math.min(g.off+Math.max(0,passo)*.01,k);g.ult=Math.max(g.ult,t);const tardi=k-g.off;g.tardi=tardi>g.tardi?tardi:g.tardi+(tardi-g.tardi)*Math.min(1,Math.max(0,passo)/9000);return t+g.off}
+function pvMostra(g,dt){const o=g.pvp;if(!o?.q)return;g=g.rete??={rit:80};const meta=clamp((g.passo||33)+(g.tardi||20)+12,45,280);g.rit+=(meta-g.rit)*Math.min(1,dt*(meta>g.rit?5:.6));const tr=performance.now()-g.rit,Q=o.Q;while(Q.length>1&&Q[1].l<=tr)Q.shift();
+  const A=Q[0],B=Q[1];let x=A.x,y=A.y;if(B&&A.l<=tr){const u=(tr-A.l)/Math.max(1,B.l-A.l);if(Math.hypot(B.x-x,B.y-y)<260){x+=(B.x-x)*u;y+=(B.y-y)*u}}
+  else if(!B&&!A.out&&!A.fr){const u=clamp((tr-A.l)/1000,0,.12);x+=A.vx*u;if(!A.on)y+=A.vy*u} // il prossimo non è ancora arrivato: si va avanti dritti per un attimo invece di fermarsi
+  const u=Math.min(1,dt*28);if(Math.hypot(x-o.x,y-o.y)>280){o.x=x;o.y=y}else{o.x+=(x-o.x)*u;o.y+=(y-o.y)*u}o.r=A;o.pu=A.pu>0?A.pu:0;o.ot=o.q.out?(o.ot||0)+dt:0}
 // ---------- Le altre arene del PvP. Il motore sta in arena.js ----------
 // ================= Ponte Vecchio: l'arena che crolla =================
 // il ponte è fatto di sei tronchi appoggiati su quattro stilate. Le stilate cedono una alla volta (l'ordine cambia a ogni turno): il piede si spezza, il ponte si
@@ -9255,7 +9295,7 @@ const PV_BOTTE=[
   {x:330,y:250,t:.26,n:.8},  // 15 travolti dallo skate
   {x:190,y:95,t:.18,n:.6}];  // 16 colpo di pistola
 // ---- colpire: lo decide chi tira ----
-function pvColpo(id,d,f){PV.nc=Math.max(PV.nc||0,Date.now()%1e9)+1;PV.colpi.push({n:PV.nc,id,d,f,t:performance.now()});inBattiSubito()}
+function pvColpo(id,d,f){PV.nc=Math.max(PV.nc||0,Date.now()%1e9)+1;PV.colpi.push({n:PV.nc,id,d,f,t:performance.now()});pvBatti(1)}
 // tutti quelli che stanno dentro (dx davanti a me, dy) e che questo colpo non ha già preso
 function pvCerca(S,dentro,f,dir){if(PV.s.ph!=='gioca')return 0;const b=PV.b;let n=0;for(const g of IN.G.values()){const o=g.pvp;if(!o||o.q?.out||!PV.s.gi.includes(g.id)||S.has(g.id))continue;const dx=(o.x-b.x)*b.d,dy=o.y-b.y;if(!dentro(dx,dy,o))continue;S.add(g.id);n++;pvColpo(g.id,dir?dir(o):b.d,f);if(PV_BOTTE[f].x){sfx.ko();burst(o.x-b.d*8,o.y-(f===2?10:32),9,['#ffc63d','#fff']);if(!calm)shake=Math.max(shake,5)}}return n}
 // ---- prenderle: lo sente chi le riceve ----
@@ -11695,7 +11735,7 @@ const paErr=leggi('errori',[]),paErrore=t=>{t=String(t||'').slice(0,160);if(!t||
 addEventListener('error',e=>{if(e.message)paErrore(e.message+(e.lineno?' riga '+e.lineno+':'+e.colno:''))});addEventListener('unhandledrejection',e=>paErrore(e.reason?.message||e.reason));
 setInterval(()=>{if(!['play','talk','rule','dead','pause','mini'].includes(state)&&!(typeof PV!=='undefined'&&PV))return;
   const t=PV?'PvP, '+(SALA_MAPPE[PV.map]?.n||PV.map)+', con '+LOOK[salaIo()].n:`Livello ${lvl+1}, ${LEVELS[lvl]?.name}${hard?', Maresciallo':''}${IN.on?', insieme':''}, con ${LOOK[P?.who]?.n||'?'}, a ${Math.round((P?.x||0)/T)} blocchi`;if(t!==paDove){paDove=t;store.set('dove',JSON.stringify(t))}},3000);
-const paDettagli=()=>['Nome: '+(sfida.n||'non lo dice'),'Ultima cosa giocata: '+(paDove||'niente'),'Progressi: livello '+(best+1),'Versione: '+VERSIONE+(appAperta()?', app':''),'Schermo: '+innerWidth+'x'+innerHeight+' x'+(devicePixelRatio||1)+(leggera?', grafica leggera':'')+(lingua==='en'?', inglese':''),'Telefono: '+navigator.userAgent.slice(0,180),'Quando: '+new Date().toLocaleString('it-IT'),...(paErr.length?['Errori: '+paErr.join(' | ')]:[])].join('\n');
+const paDettagli=()=>['Nome: '+(sfida.n||'non lo dice'),'Ultima cosa giocata: '+(paDove||'niente'),'Progressi: livello '+(best+1),...(filoNota?['Rete nel PvP: '+filoNota]:[]),'Versione: '+VERSIONE+(appAperta()?', app':''),'Schermo: '+innerWidth+'x'+innerHeight+' x'+(devicePixelRatio||1)+(leggera?', grafica leggera':'')+(lingua==='en'?', inglese':''),'Telefono: '+navigator.userAgent.slice(0,180),'Quando: '+new Date().toLocaleString('it-IT'),...(paErr.length?['Errori: '+paErr.join(' | ')]:[])].join('\n');
 // ---------- La coda ----------
 const paCoda=()=>{const q=leggi('pareri',[]);return Array.isArray(q)?q:[]};
 async function paManda(){if(paInvio||!PARERE.modulo||!PARERE.campo||!IN_SITO)return;paInvio=1;try{for(let q;(q=paCoda()[0]);){const f=new URLSearchParams({[PARERE.campo]:q[0].toUpperCase()+': '+q[1]+'\n\n'+q[2]});
