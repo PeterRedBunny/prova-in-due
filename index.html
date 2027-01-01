@@ -211,7 +211,16 @@ small{font-size:13px;opacity:.85}
 <button id="mapp" class="k" hidden>Installa l’app</button>
 </section>
 <section id="info" class="scr dim" hidden><div class="pan"></div></section>
-<p id="arrivo">Sto caricando…</p>
+<p id="arrivo">Sto caricando…</p><script>
+/* Se il gioco non finisce di aprirsi, i progressi si possono copiare lo stesso. Stesso codice di salvataggi.js */
+setTimeout(function(){var a=document.getElementById('arrivo'),o={},n=0,S='panetta_';if(!a)return;
+try{'prog best done hard duro fin fin2 banda mappa mapsu tutti drip rec segr mon med mim tempi mg corsa sfida'.split(' ').forEach(function(k){var v=localStorage.getItem(S+k);if(v!=null&&v!==''){o[k]=v;n++}})}catch(e){}
+var d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;bottom:16%;text-align:center;font-size:16px';
+var B=function(t,f){var b=document.createElement('button');b.textContent=t;b.style.cssText='font:inherit;font-weight:700;padding:12px 18px;margin:6px;border:0;border-radius:10px;background:#c8f04a;color:#1c0f24';b.onclick=f;d.appendChild(b);return b};
+B('Riprova',function(){location.reload()});
+if(n)var c=B('Copia salvataggio',function(){var b='',y=new TextEncoder().encode(JSON.stringify(o)),h=5381,i;for(i=0;i<y.length;i++)b+=String.fromCharCode(y[i]);b=btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');for(i=0;i<b.length;i++)h=(h*33^b.charCodeAt(i))>>>0;
+var t=document.createElement('textarea');t.value='PANETTA1.'+b+'.'+h.toString(36);t.readOnly=true;t.rows=3;t.style.cssText='display:block;width:80%;margin:8px auto;font-size:16px;-webkit-user-select:text;user-select:text';d.appendChild(t);t.focus();t.setSelectionRange(0,t.value.length);var k=false;try{k=document.execCommand('copy')}catch(e){}c.textContent=k?'Copiato: incollalo nelle Note':'Tieni premuto sul codice e copialo'});
+a.appendChild(d)},8000)</script>
 </div>
 <script>
 {
@@ -582,7 +591,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='2647591132';
+const VERSIONE='1279835953';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -2701,6 +2710,8 @@ const EN={
 "Pari con":"Tied with",
 ". Pari con":". Tied with",
 ". Che schifo, un pareggio.":". A tie. Gross.",
+"Ho trovato progressi più avanti":"I found more advanced progress",
+"Prendi quelli trovati sul telefono":"Use the ones found on the phone",
 "Sto caricando musica e voci…":"Loading music and voices…",
 "Nuovo nella banda":"New in the gang",
 "Qui comincia tutto":"It all starts here",
@@ -11707,7 +11718,7 @@ const salMsg=t=>{const e=$('smsg');if(e)e.textContent=t};
 const campo=(x='')=>'<textarea id="scod" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Codice del salvataggio" '+x+'></textarea>';
 function paginaSalva(k){
   if(k==='sal'){pan('<h2>Copia salvataggio</h2><p id="smsg" role="status">Tieni questo codice nelle note.</p>'+campo('readonly')+'<div class="row"><button class="k hot" data-a="opz">Indietro</button><button class="k lime" data-a="scopia">Copia di nuovo</button></div>');$('scod').value=codiceSalva()}
-  else{salNuovo=null;pan('<h2>Incolla salvataggio</h2><p id="smsg" role="status">Tieni premuto nel riquadro e incolla il codice.</p>'+campo('placeholder="PANETTA1…"')+'<div class="row"><button class="k hot" data-a="opz">Indietro</button><button class="k lime" data-a="sleggi">Carica</button></div>')}
+  else{salNuovo=null;pan('<h2>Incolla salvataggio</h2><p id="smsg" role="status">Tieni premuto nel riquadro e incolla il codice.</p>'+campo('placeholder="PANETTA1…"')+'<div class="row"><button class="k hot" data-a="opz">Indietro</button><button class="k lime" data-a="sleggi">Carica</button>'+(cpAltra?'<button class="k" data-a="cpalt">Prendi quelli trovati sul telefono</button>':'')+'</div>')}
   // nel riquadro si scrive e si incolla: i tasti e il menu del telefono non devono arrivare al gioco
   for(const t of['keydown','keyup','contextmenu'])$('scod').addEventListener(t,e=>e.stopPropagation())}
 async function copiaCodice(){const e=$('scod'),t=e.value;let ok=false;
@@ -11716,8 +11727,9 @@ async function copiaCodice(){const e=$('scod'),t=e.value;let ok=false;
   if(ok)e.blur();salMsg(ok?'Codice copiato. Incollalo nelle note e tienilo da parte.':'Il telefono non lo copia da solo: tieni premuto sul codice, scegli Seleziona tutto e Copia.')}
 function leggiIncollato(){const t=$('scod').value;if(!t.trim())return salMsg('Il riquadro è vuoto: incolla prima il codice.');
   const o=leggiCodice(t);if(!o)return salMsg('Questo codice non va: forse manca un pezzo. Copialo tutto, da PANETTA1 fino alla fine.');
-  salNuovo=o;let pt=0;try{pt=+JSON.parse(o.drip||'{}').pt||0}catch{}
-  pan('<h2>Carico questo?</h2><p>'+(o.fin==='1'?'Storia finita':'Livello '+(clamp(Math.max(+o.best||0,+o.prog||0),0,ULTIMO)+1)+' di '+(Math.max(+o.best||0,+o.prog||0)<25?25:LEVELS.length))+', '+pt+' punti.<br>Prende il posto dei progressi che hai adesso su questo dispositivo.</p><div class="row"><button class="k hot" data-a="opz">No, lascia stare</button><button class="k lime" data-a="susa">Sì, carica</button></div>')}
+  confermaSalva(o,'Carico questo?')}
+function confermaSalva(o,tit){state='info';schermo='imp';salNuovo=o;let pt=0;try{pt=+JSON.parse(o.drip||'{}').pt||0}catch{}
+  pan('<h2>'+tit+'</h2><p>'+(o.fin==='1'?'Storia finita':'Livello '+(clamp(Math.max(+o.best||0,+o.prog||0),0,ULTIMO)+1)+' di '+(Math.max(+o.best||0,+o.prog||0)<25?25:LEVELS.length))+', '+pt+' punti.<br>Prende il posto dei progressi che hai adesso su questo dispositivo.</p><div class="row"><button class="k hot" data-a="opz">No, lascia stare</button><button class="k lime" data-a="susa">Sì, carica</button></div>')}
 Object.assign(ACT,{sal(){info('sal');copiaCodice()},scopia(){copiaCodice()},imp(){info('imp')},sleggi(){leggiIncollato()},
   susa(){const o=salNuovo;salNuovo=null;if(!o)return info('imp');if(usaSalvataggio(o))sfx.lever();else{info('imp');salMsg('Non sono riuscito a caricarlo. I progressi di prima sono ancora al loro posto.')}}});
 // ---------- Classifica tra amici: niente internet, ci si manda un codice in chat ----------
@@ -11851,14 +11863,25 @@ let cpUltima='',cpPronto=false,cpOfferte=new Map(),cpDate=-1e9,cpDetto='';
 const cpLiv=o=>clamp(Math.max(+o.best||0,+o.prog||0,o.fin==='1'?25:0),0,ULTIMO);
 const cpDove=l=>l>24?'mondo 2, livello '+(l-24):'livello '+(l+1);
 const cpVuoto=()=>['prog','drip','rec','corsa'].every(k=>store.get(k)==null);
+// quanto è avanti un salvataggio: prima i livelli, poi i vestiti, poi i punti
+function cpPeso(o){if(!o)return-1;let d={};try{d=JSON.parse(o.drip||'{}')||{}}catch{}return cpLiv(o)*1e9+Object.values(d.o||{}).reduce((a,q)=>a+(Array.isArray(q)?q.length:0),0)*1e6+clamp(+d.pt||0,0,999999)}
+const cpMio=()=>cpVuoto()?-1:cpPeso(leggiCodice(codiceSalva()));
+async function cpTutte(c){const V=[];for(const k of['app','web','top'])try{const r=await c.match('copia-'+k);if(r){const v=JSON.parse(await r.text());v.o=leggiCodice(String(v.t));if(v.o)V.push({...v,k,p:cpPeso(v.o)})}}catch{}return V.sort((a,b)=>b.p-a.p||b.q-a.q)}
+let cpAltra=null; // una copia più avanti dei progressi di adesso, per esempio quella dell'app vista da Safari
 async function cpMetti(){if(!cpPronto||cpVuoto())return;const t=codiceSalva();if(t===cpUltima)return;
-  try{const c=await caches.open(CP_CASSETTO);await c.put('copia-'+CP_MIO,new Response(JSON.stringify({q:Date.now(),t})));cpUltima=t}catch{}}
+  try{const c=await caches.open(CP_CASSETTO);
+    // la copia più avanti di tutte non si butta mai: se chi scrive è più indietro, quella va nel cassetto «top»
+    const V=await cpTutte(c),su=V[0];if(su&&su.k===CP_MIO&&su.p>cpMio())await c.put('copia-top',new Response(JSON.stringify({q:su.q,t:su.t})));
+    await c.put('copia-'+CP_MIO,new Response(JSON.stringify({q:Date.now(),t})));cpUltima=t}catch{}}
 async function cpAvvio(){
   while(AT?.avvio)await new Promise(f=>setTimeout(f,200)); // prima finisce la barra d'apertura
-  try{if(cpVuoto()){const c=await caches.open(CP_CASSETTO),V=[];for(const k of['app','web']){const r=await c.match('copia-'+k);if(r)try{V.push(JSON.parse(await r.text()))}catch{}}
-    for(const v of V.sort((a,b)=>b.q-a.q)){const o=leggiCodice(String(v.t));if(!o||!cpVuoto()||!(state==='menu'||state==='info'&&schermo==='insieme'))continue;
-      const stanza=state==='info';if(usaSalvataggio(o)){if(stanza)IN.on?inStanzaUI(1):inMenu(IN.inv?'Ti hanno invitato.':'');inAvviso('Progressi ripresi')}break}}}catch{}
+  try{const c=await caches.open(CP_CASSETTO),V=await cpTutte(c);if(cpVuoto()){
+    for(const v of V){const o=v.o;if(!cpVuoto()||!(state==='menu'||state==='info'&&schermo==='insieme'))continue;
+      const stanza=state==='info';if(usaSalvataggio(o)){if(stanza)IN.on?inStanzaUI(1):inMenu(IN.inv?'Ti hanno invitato.':'');inAvviso('Progressi ripresi')}break}}
+    else if(V[0]?.p>cpMio()){cpAltra=V[0];if(store.get('cpvista')!==String(cpAltra.q)){while(state!=='menu')await new Promise(f=>setTimeout(f,300));store.set('cpvista',String(cpAltra.q));cpProponi()}}}catch{}
   cpPronto=true}
+function cpProponi(){if(!cpAltra)return;confermaSalva(cpAltra.o,'Ho trovato progressi più avanti');show()}
+Object.assign(ACT,{cpalt(){cpProponi()}});
 cpAvvio();setInterval(cpMetti,12e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cpMetti()});
 // si chiede al browser di non buttare via i dati quando il telefono è pieno
