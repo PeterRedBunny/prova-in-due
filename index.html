@@ -561,7 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='85682156';
+const VERSIONE='2961433456';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -7550,6 +7550,13 @@ function crateGo(q,dx,n=0){
     if(su<=s.y+3||q.y>=s.y+s.h)continue;if(s.t!=='crate')return false;altre.push(s)}
   if(altre.length&&(n>4||!altre.every(s=>crateGo(s,dx,n+1))))return false;
   q.x+=dx;travolge(q,Math.sign(dx));return true}
+// una cosa da prendere finita sotto una cassa, o nello spazio troppo stretto accanto, sale sopra la cassa: si prende da lì. Se la cassa va via, torna giù
+const LARGA=30;
+function saleSulleCasse(dt){const C=L.s.filter(s=>s.t==='crate'&&!s.gone);if(!C.length)return;
+  for(const a of L.i){if(a.tira||!(a.ys!==undefined||C.some(s=>Math.abs(s.x+s.w/2-a.x)<s.w/2+LARGA+30)))continue;
+    const y=a.ys??a.y,M=L.s.filter(s=>!s.one&&solid(s)&&y>s.y&&y<s.y+s.h),vicina=C.filter(s=>M.includes(s)&&a.x>s.x-LARGA&&a.x<s.x+s.w+LARGA);let v=y;
+    if(vicina.length){let posto=false;for(let x=a.x-27;x<=a.x+27&&!posto;x+=3)posto=!M.some(s=>x+LARGA/2>s.x&&x-LARGA/2<s.x+s.w);if(!posto)v=Math.min(...vicina.map(s=>s.y))-30}
+    if(v!==y)a.ys=y;if(a.ys===undefined)continue;a.y+=(v-a.y)*Math.min(1,dt*14);if(v===y&&Math.abs(a.y-y)<.5){a.y=y;delete a.ys}}}
 function travolge(q,d){const su=q.y+q.h,tocca=(x,y,r)=>x+r>q.x&&x-r<q.x+q.w&&y>q.y+6&&y<su+12;
   for(const e of L.e)if(!e.ko&&!e.held&&tocca(e.x,e.y,LARGO(e))){ko(e,'');e.x=d>0?Math.max(e.x,q.x+q.w+LARGO(e)):d<0?Math.min(e.x,q.x-LARGO(e)):e.x}
   for(const k of[...L.brk])if(tocca(k.x,k.y,18))smash(k)}
@@ -7565,6 +7572,7 @@ function world(dt){
     if(s.t==='crate'){s.vy+=1900*dt;s.y+=s.vy*dt;if(s.vy>220)travolge(s,0);for(const o of L.s)if(o!==s&&!o.gone&&!o.one&&s.x+s.w>o.x+1&&s.x<o.x+o.w-1&&s.y+s.h>o.y&&s.y+s.h<o.y+40){s.y=o.y-s.h;s.vy=0}if(s.y>L.h*T+200){s.x=s.x0;s.y=s.y0;s.vy=0}}
     s.dx=s.x-ox;s.dy=s.y-oy;
   }
+  saleSulleCasse(dt);
   for(const q of L.lev)if(q.time&&q.t>0){q.t-=dt;if(q.t<=0)for(const s of L.s)if(s.id===q.id&&!(L.also&&L.sw.s2))s.open=0;else;else if(Math.floor(q.t*5)!==Math.floor((q.t+dt)*5))tone(900,900,.03,'square',.05)}
 }
 function hurt(from,fall){P.salt=0;
