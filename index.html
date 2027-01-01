@@ -561,7 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2Lj
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='794460254';
+const VERSIONE='758080634';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -7717,7 +7717,7 @@ function step(dt){
   // chi insegue
   const smell=P.smoke?310:175;if(L.ride&&P.on)P.safe=P.on.t==='g'&&P.x>P.on.x+40&&P.x<P.on.x+P.on.w-180?{x:P.x,y:P.y}:P.safe;
   let see=false;const ed=dt*lento(),H=hard?1.22:1;
-  for(const e of L.e){
+  voloTetti();for(const e of L.e){
     e.t+=ed;if(e.ko){e.ko+=dt;if(e.dying)e.y+=dt;continue}
     if(IN.on&&e.nn!==undefined&&inAltrui(e,ed))continue;
     if(e.held){e.x=P.x;e.y=P.y-P.h-6;e.dir=P.d;continue}
@@ -7725,6 +7725,7 @@ function step(dt){
     if(e.k==='dog'){e.vy+=1700*ed;e.y=Math.min(e.y0,e.y+e.vy*ed);if(e.y>=e.y0)e.vy=0}
     if(e.k==='nano'){const lk=(e.x-P.x)*P.d>0;e.sto=e.stun>0||slow>0||lk&&Math.abs(e.x-P.x)<460;if(e.stun>0)e.stun-=ed;if(!e.sto&&Math.abs(e.x-P.x)<520&&Math.abs(P.y-e.y0)<200){e.dir=Math.sign(P.x-e.x)||1;e.x=clamp(e.x+e.dir*EK.nano.v*H*ed,e.a,e.b);e.y=e.y0-Math.abs(Math.sin(e.t*13))*7;sbatte(e,ex0);if(Math.random()<dt*2)tone(1500,1100,.03,'square',.03)}else e.y=e.y0;
       if(Math.abs(e.x-P.x)<24&&P.y>e.y-54&&P.y-P.h<e.y){if(P.vy>40&&P.y<e.y-24){if(e.sto){P.vy=-430;sfx.boing()}else{ko(e,'');P.vy=-430}}else if(!e.sto)hurt(e.x)}continue}
+    if(L.sulTetto&&sottoChiVola(e,dt))continue;
     if(e.kx){e.x=clamp(e.x+e.kx*ed,e.a,e.b);sbatte(e,ex0);e.kx*=.86;if(Math.abs(e.kx)<8)e.kx=0}
     if(e.stun>0){e.stun-=ed;if(e.stun<=0)e.dance=0;continue}
     const dx=P.x-e.x,dy=P.y-e.y0,ad=Math.abs(dx),inR=P.x>e.a-60&&P.x<e.b+60;
@@ -8056,6 +8057,18 @@ function sveglia(e){e.ozio=0;e.desta=.38;const s=L.s.find(s=>!s.mv&&!s.sw&&!s.go
 // quello che si aggiunge al disegno: il telefono in mano, le grattate
 function dettagliOzio(e){const t=e.t;if(e.ges==='telefono'){box(12,-43,7,12,INK,2);box(13,-42,5,9,'#8fe8ff',1);return}
   if(e.ges==='culo'&&!calm&&t%2.6<1.7){const k=Math.sin(t*20)*1.5;for(const i of[0,1])line('#fff6e6',2,-20-i*5,-24+k+i*3,-23-i*5,-17+k+i*3)}}
+// ---------- I tetti dell'ascensore: chi arriva in volo atterra sempre in testa alla guardia ----------
+// Mentre sei in aria sopra un buco largo, la guardia del tetto di fronte corre dove stai per cadere. Se cadi giù torna al suo posto.
+// Chi arriva rasoterra passerebbe sotto la sua testa: allora si accuccia, così gli si plana sopra lo stesso
+function voloTetti(){if(!L.lift)return;const R=L.tetti??=L.s.filter(s=>s.t==='roof').sort((a,b)=>a.x-b.x).filter((s,i,A)=>s.x-(i?A[i-1].x+A[i-1].w:36.6*T)>8*T).map(s=>({s}));
+  const V=L.volo;if(V&&(P.on&&P.on!==V.s||P.y>V.s.y+T||P.on&&V.a))L.volo=null;else if(V&&P.on)V.a=1; // un passo in più dopo l'atterraggio: il colpo conta anche se i piedi toccano il tetto nello stesso momento
+  else if(!V&&!P.on){const q=R.find(q=>P.x<q.s.x&&P.x>q.s.x-17*T&&P.y<q.s.y);if(q){q.a=0;q.e=L.e.filter(e=>!e.ko&&!e.held&&e.k!=='dog'&&Math.abs(e.y0-q.s.y)<4&&e.x>q.s.x-20&&e.x<q.s.x+q.s.w).sort((a,b)=>a.x-b.x)[0];if(q.e){L.volo=q;q.e.tetto=q;L.sulTetto=1}}}}
+function sottoChiVola(e,dt){const q=e.tetto;if(!q)return false;const s=q.s,vola=L.volo===q;let m,v=170,giu=0;
+  if(vola){let x=P.x,y=P.y,vy=P.vy,g=P.gl||0,t=0;while(y<s.y-(vy>200?50:26)&&t<4){if(P.who==='peter'&&inp.j&&vy>70&&g>0){vy=70;g-=.02}else vy=Math.min(760,vy+(vy<0?1500:1900)*.02);y+=vy*.02;x+=P.vx*.02;t+=.02}
+    giu=vy<=200&&t<.45?1:0;m=clamp(x,s.x+6,s.x+s.w-20);v=clamp(Math.abs(m-e.x)/Math.max(.05,t-.1),0,t<.3?1500:420)}
+  else if(e.x<e.a)m=e.a+1;else if(e.x>e.b)m=e.b-1;else{e.tetto=null;return false}
+  const d=m-e.x,p=clamp(d,-v*dt,v*dt);e.cuc=(e.cuc||0)+clamp(giu-(e.cuc||0),-dt*8,dt*8);e.ozio=e.cuccia=e.kx=e.stun=e.al=0;e.x+=p;e.ph+=Math.abs(p)*.085;e.v=Math.abs(p)/dt;if(Math.abs(d)>6)e.dir=Math.sign(d);else e.dir=Math.sign(P.x-e.x)||1;
+  if(!vola)contatto(e);else if(Math.abs(P.x-e.x)<26&&P.y<=s.y+2&&P.y>e.y-(e.cuc>.5?30:52)&&(P.vy>40||P.on)){e.tetto=null;L.volo=null;P.on=null;P.y=Math.min(P.y,s.y-28);ko(e,'stomp');P.vy=inp.j?-560:-400;rimbalzo(e.x,e.y)}return true}
 // ---------- Ostacoli su misura: ognuno serve a qualcuno ----------
 // Misure prese giocando con ciascuno da solo. In alto: Sid 5,4 caselle, Peter 3,5, gli altri 3,1.
 // Buchi: Peter 15 planando, gli altri al massimo 11,3 usando tutti i trucchi. Quindi:
@@ -10877,7 +10890,7 @@ function drawEnemy(e){
   if(e.k==='dog'&&!e.ko&&(rev||Math.abs(e.x-P.x)<340)){c.globalAlpha=.16+.06*Math.sin(clock*5);dot(e.x,e.y0-24,P.smoke?310:175,'#c8f04a',64);c.globalAlpha=1}
   c.save();c.translate(e.x,e.y);dot(0,1,18,'#00000040',3.5);
   if(e.ko){c.globalAlpha=Math.min(1,(2.6-e.ko)*2);const u=Math.min(1,e.ko*4);if(e.k==='dog'){c.scale(e.dir,1);dog({ph:0,run:0,t:clock,happy:1})}else{c.scale(e.dir,1);if(e.how!=='knife'||e.ko>1.2)c.rotate(-u*Math.PI/2*.95),c.translate(0,-0);else c.translate(Math.sin(clock*30)*1.5,0);person(e.civ||LOOK[e.k],{x:1,t:clock,drop:e.how==='knife'})}c.restore();if(e.k!=='dog'&&!calm)for(let i=0;i<3;i++){const a=clock*7+i*2.1;star(e.x-e.dir*46+Math.cos(a)*16,e.y-22+Math.sin(a)*5,4,'#ffc63d',a)}c.globalAlpha=1;return}
-  c.scale(e.dir,1);if(e.k==='dog')dog({ph:e.ph*1.6,run:e.stun>0||e.cuccia?0:1,t:clock,happy:e.dance});else{if(e.k==='mono'){monop();c.translate(-2,-9)}person(e.civ||LOOK[e.k],{ph:e.ph,run:e.stun>0||e.k==='mono'||e.ozio?0:e.desta>0?0:e.al>0?1:.6,gesto:e.ozio&&!hidden&&!(e.stun>0)?e.ges:0,ga:Math.sin(e.t*(e.ges==='culo'&&e.t%2.6<1.7?20:2)),t:e.t,mad:e.al>0,dance:e.dance>0,talk:e.al>1.6,cup:hidden&&e.t%8<4,hit:e.k==='mono'&&!e.ozio||e.k==='svap'&&e.al>0});if(e.ozio&&!hidden&&!(e.stun>0))dettagliOzio(e);if(e.k==='jbl'){e.pump=Math.max(0,(e.pump||0)-.016);c.translate(26,0);c.scale(.8+e.pump,.8+e.pump);BRK.cassa()}if(e.k==='svap'&&(!e.ozio||e.stun>0)){box(25,-44,5,14,'#2ec8c0',2)}}
+  c.scale(e.dir,1);if(e.k==='dog')dog({ph:e.ph*1.6,run:e.stun>0||e.cuccia?0:1,t:clock,happy:e.dance});else{if(e.k==='mono'){monop();c.translate(-2,-9)}person(e.civ||LOOK[e.k],{ph:e.ph,giu:e.tetto?e.cuc:0,run:e.tetto&&e.v<5||e.stun>0||e.k==='mono'||e.ozio?0:e.desta>0?0:e.al>0?1:.6,gesto:e.ozio&&!hidden&&!(e.stun>0)?e.ges:0,ga:Math.sin(e.t*(e.ges==='culo'&&e.t%2.6<1.7?20:2)),t:e.t,mad:e.al>0,dance:e.dance>0,talk:e.al>1.6,cup:hidden&&e.t%8<4,hit:e.k==='mono'&&!e.ozio||e.k==='svap'&&e.al>0});if(e.ozio&&!hidden&&!(e.stun>0))dettagliOzio(e);if(e.k==='jbl'){e.pump=Math.max(0,(e.pump||0)-.016);c.translate(26,0);c.scale(.8+e.pump,.8+e.pump);BRK.cassa()}if(e.k==='svap'&&(!e.ozio||e.stun>0)){box(25,-44,5,14,'#2ec8c0',2)}}
   c.restore();
   if(e.al>0&&e.stun<=0)text('!',e.x,e.y-88,24,'#ff4d3d','#fff');
   if(e.k==='borg'&&rev)text('SBIRRO',e.x,e.y-82,13,'#ff4d3d','#fff');
