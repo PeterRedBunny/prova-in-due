@@ -155,9 +155,13 @@ small{font-size:13px;opacity:.85}
 /* gioca con gli amici */
 .sala{display:grid;grid-template-columns:204px 1fr;gap:9px 12px}.sala h2,.sala>.row{grid-column:1/-1}.sala canvas{display:block}
 .sg{background:var(--plum);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;gap:5px}.sg>div{display:flex;align-items:baseline;justify-content:space-between}.sg strong{font:400 23px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.08em;color:var(--hot)}.sg ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:2px;align-content:start}.sg li{display:flex;align-items:center;gap:8px;min-width:0}.sg li canvas{width:29px;height:29px;border-radius:50%;background:#1c0f24;flex:none}.sg li i{width:10px;height:10px;border-radius:50%;flex:none}.sg li span{display:grid;line-height:1.1;min-width:0}.sg li b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li small{font-size:12px;opacity:.75}.sg li .si{color:var(--lime);opacity:1;font-weight:700}.sg .k{min-height:44px;text-align:center}
-.sd{display:grid;gap:8px;align-content:start;min-width:0}.sm,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{grid-template-columns:repeat(5,1fr);gap:6px}:is(.sd,.st) button{min-width:0;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:5px;text-align:center;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}:is(.sd,.st) button:disabled{opacity:1;cursor:default}:is(.sd,.st) .su{border-color:var(--lime)}.sd b{font-size:15px}.sm canvas{width:130px;max-width:100%;height:auto}.sm span{display:flex;align-items:center;gap:6px;white-space:nowrap}.sm small{background:#ffc63d;color:var(--ink);font-weight:700;font-size:12px;padding:1px 7px;border-radius:7px}
-.basso .sm:not(:only-child) canvas{width:92px}.basso .st canvas{width:36px;height:36px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
-.st p{margin:0 0 4px;font-size:14px;line-height:1.15}.st p b{color:var(--lime)}.st>div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.st button{padding:3px 0}.st canvas{width:40px;height:40px}.st small{font-size:12px}.st .tn{grid-template-columns:repeat(var(--n),1fr);gap:3px}.st .tn button{min-width:0}.st .tn canvas{width:100%;max-width:40px;height:auto}.st .tn small{font-size:10px;letter-spacing:-.2px}
+.sd{display:grid;gap:8px;align-content:start;min-width:0}.sm,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{grid-template-columns:repeat(5,1fr);gap:6px}.sd button{min-width:0;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:5px;text-align:center;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sd button:disabled{opacity:1;cursor:default}.sd .su{border-color:var(--lime)}.sd b{font-size:15px}.sm canvas{width:130px;max-width:100%;height:auto}.sm span{display:flex;align-items:center;gap:6px;white-space:nowrap}.sm small{background:#ffc63d;color:var(--ink);font-weight:700;font-size:12px;padding:1px 7px;border-radius:7px}
+.basso .sm:not(:only-child) canvas{width:92px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
+.tb{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;text-align:left;background:var(--plum);color:var(--paper);border:3px solid var(--lime);border-radius:12px;padding:5px 12px;min-height:56px;line-height:1.15}.sd .tb{flex-direction:row;justify-content:flex-start;text-align:left}.tb canvas{width:44px;height:44px;flex:none}.tb span{display:grid;flex:1;min-width:0}.tb b{font-size:17px}.tb small{font-size:13px;opacity:.85}.tb em{font-style:normal;font-weight:700;color:var(--lime);font-size:15px}
+/* scelta del personaggio */
+.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;min-height:calc(var(--ah) - 36px)}.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:stretch}.tf button{background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:70px;line-height:1.1}.tf .su{border-color:var(--lime);background:#3f7a22}.tf canvas{width:48px;height:48px}.tf small{font-size:13px;font-weight:700}.tf :disabled{opacity:.5}.tf :disabled small{font-size:11px;font-weight:500}.tf strong{font:400 26px/1.3 "Dela Gothic One",Impact,sans-serif}
+.ts{display:flex;flex-direction:column;gap:8px;min-width:0}.tt{display:flex;gap:10px;align-items:center}.tt canvas{width:96px;height:104px;flex:none}.tt>div{flex:1;min-width:0}.tt h2{margin:0 0 7px;line-height:1.1}.tt p{display:flex;align-items:center;gap:4px;margin:0 0 3px;font-size:14px;line-height:1.1}.tt p span{width:82px}.tt i{flex:1;max-width:26px;height:10px;border-radius:3px;background:#fff6e626}.tt .si{background:var(--lime)}.tt .k{align-self:flex-start;min-height:48px}
+.tx{background:var(--plum);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px}.tx h3{margin:0;font-size:17px;color:#ffc63d}.tx small{font-size:13px;opacity:.9}.tx p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.25}.tq{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}.tq>div{padding:8px 10px;border-radius:12px;background:var(--plum)}.tq h3{margin:0 0 5px;font-size:16px;line-height:1.2}.tq ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tq li{font-size:15px;line-height:1.2;padding-left:18px;position:relative}@media (max-width:700px){.tf{grid-template-columns:repeat(4,1fr)}.tt canvas{width:60px;height:65px}.tt{gap:6px}.tt p span{width:74px;font-size:13px}.tt .k{padding-inline:10px}}.tq li:before{position:absolute;left:0;top:0;font-weight:700}.tq .si li:before{content:'+';color:var(--lime)}.tq .no li:before{content:'−';color:#ff8a7a}
 .sala>.row .k:disabled{opacity:.55}
 #info.mappa{padding:0;overflow:hidden;background:#5746b4}#info.mappa .pan{max-width:none;height:100%;margin:0}
 .mp{position:relative;height:var(--ah);overflow:hidden}#kbox{position:absolute;inset:0;overflow:hidden}
@@ -591,7 +595,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='3954998636';
+const VERSIONE='3083300861';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -2710,6 +2714,85 @@ const EN={
 "Pari con":"Tied with",
 ". Pari con":". Tied with",
 ". Che schifo, un pareggio.":". A tie. Gross.",
+"Scatto":"Lunge",
+"Parte in avanti e colpisce chi trova. Funziona anche in aria, una volta per salto.":"Lunges forward and hits whoever’s there. Works in the air too, once per jump.",
+"Corre più di tutti":"Runs faster than anyone",
+"Con lo scatto in aria si salva da una caduta":"The mid-air lunge saves him from a fall",
+"Vola via facile quando lo colpiscono":"Easy to send flying when hit",
+"I suoi colpi spingono un po’ meno":"His hits push a little less",
+"Culata":"Butt slam",
+"Salta, poi cade di sedere: quando tocca terra spinge via chi è vicino.":"Jumps, then drops on his butt: on landing he shoves away anyone close.",
+"I suoi colpi sono i più forti":"The strongest hits of all",
+"È il più difficile da buttare fuori":"The hardest to knock out",
+"È il più lento":"The slowest",
+"Salta un po’ meno degli altri":"Jumps a little lower than the others",
+"Occhio clinico":"Clinical eye",
+"Rallenta per un attimo tutti quelli che ha vicino.":"Briefly slows down everyone close to him.",
+"Può rallentare più avversari insieme":"Can slow several rivals at once",
+"Picchia piano":"Hits softly",
+"La specialità non spinge e si fa aspettare":"The special doesn’t push and takes a while",
+"Calcio lungo":"Long kick",
+"Un calcio che arriva più lontano di un pugno e spinge più forte.":"A kick that reaches further than a punch and pushes harder.",
+"Salta più in alto di tutti":"Jumps higher than anyone",
+"Il calcio torna pronto prestissimo":"The kick is ready again very soon",
+"È il più leggero: vola via prima degli altri":"The lightest: goes flying before the others",
+"Corre un po’ meno della media":"Runs a little slower than average",
+"Microfono":"Microphone",
+"Lancia il microfono col filo e tira verso di sé chi becca.":"Throws the corded mic and pulls in whoever it hits.",
+"Prende anche chi è lontano":"Reaches far-away rivals",
+"Equilibrato, senza veri punti deboli":"Balanced, no real weak spots",
+"Il microfono spinge poco":"The mic pushes little",
+"Se lo colpiscono, il lancio si interrompe":"If he gets hit, the throw is cut short",
+"Un attimo in Punto":"A moment in the Punto",
+"Sale sulla Punto e travolge chi ha davanti.":"Jumps in the Punto and runs over whoever’s ahead.",
+"Colpisce forte":"Hits hard",
+"Buono in tutto il resto":"Good at everything else",
+"In Punto va solo dritto: occhio al bordo":"The Punto only goes straight: mind the edge",
+"La specialità si fa aspettare":"The special takes a while",
+"Urlo":"Scream",
+"Blocca per un attimo tutti quelli che ha vicino.":"Briefly freezes everyone close to her.",
+"Agile: corre e salta bene":"Agile: runs and jumps well",
+"Chi è bloccato non può difendersi":"Frozen rivals can’t defend themselves",
+"È quella che aspetta di più per la specialità":"Her special takes the longest of all",
+"La lancia dritta davanti a sé e colpisce da lontano.":"Throws it straight ahead and hits from afar.",
+"Colpisce senza avvicinarsi":"Hits without getting close",
+"Resiste bene ai colpi":"Takes hits well",
+"È tra i più lenti":"One of the slowest",
+"La chiave spinge poco":"The wrench pushes little",
+"Urlo da Tarzan":"Tarzan yell",
+"Spinge via tutti quelli che ha attorno.":"Shoves away everyone around him.",
+"Si libera di più avversari insieme":"Gets rid of several rivals at once",
+"Mentre urla quasi non si muove":"Barely moves while yelling",
+"Tacco dodici":"Five-inch heel",
+"Parte in avanti col tacco e colpisce chi trova. Funziona anche in aria, una volta per salto.":"Lunges heel-first and hits whoever’s there. Works in the air too, once per jump.",
+"Corre quasi quanto Valerio":"Runs almost as fast as Valerio",
+"Il tacco torna pronto in fretta":"The heel is ready again soon",
+"Vola via facile quando la colpiscono":"Easy to send flying when she’s hit",
+"Elicottero":"Helicopter",
+"Gira su sé stesso, sale e colpisce chi ha attorno.":"Spins, rises and hits everyone around him.",
+"Sale anche se è già in aria: si salva spesso":"Rises even in mid-air: often saves himself",
+"Colpisce da tutti e due i lati":"Hits on both sides",
+"L’elicottero spinge poco":"The helicopter pushes little",
+"Gel per terra":"Gel on the ground",
+"Lascia una pozza di gel per 4 secondi: chi ci passa rallenta.":"Leaves a puddle of gel for 4 seconds: slows whoever steps in it.",
+"Chiude un passaggio agli altri":"Blocks a path for the others",
+"Corre un po’ più della media":"Runs a little faster than average",
+"Il gel si mette solo da terra":"The gel only works from the ground",
+"Riavvolgi":"Rewind",
+"Torna dov’era due secondi prima.":"Goes back to where she was two seconds ago.",
+"Si salva anche quando sta per cadere":"Saves herself even when about to fall",
+"I suoi colpi sono i più deboli":"The weakest hits of all",
+"Il riavvolgi non colpisce nessuno":"The rewind doesn’t hit anyone",
+"Resistenza":"Toughness",
+"Salto":"Jump",
+"Pronta ogni":"Ready every",
+"Nella storia":"In the story",
+"Ancora da sbloccare":"Still locked",
+"Pregi":"Strengths",
+"Difetti":"Weaknesses",
+"Personaggi":"Characters",
+"Sta scegliendo: {}":"Choosing: {}",
+"Stanno scegliendo: {}":"Choosing: {}",
 "Si cambia":"Changing outfit",
 "Ho trovato progressi più avanti":"I found more advanced progress",
 "Prendi quelli trovati sul telefono":"Use the ones found on the phone",
@@ -2946,19 +3029,6 @@ const EN={
 "Copiato: incollalo in chat a chi ti ha passato il gioco.":"Copied: paste it in a chat to whoever gave you the game.",
 "Non riesce a copiarlo: fai uno screenshot.":"Can’t copy it: take a screenshot.",
 "Beta: segnala un bug o manda un’idea":"Beta: report a bug or send an idea",
-"Forte, ma l’urlo si fa aspettare. Urlo da Tarzan: spinge via chi è vicino":"Strong, but the yell takes a while. Tarzan yell: shoves away anyone close",
-"Veloce e leggera. Tacco dodici: parte in avanti e buca chi trova":"Fast and light. Five-inch heel: lunges forward and skewers whoever’s there",
-"Bravo in aria, ma vola via facile. Elicottero: gira, sale e falcia attorno":"Great in the air, but easy to send flying. Helicopter: spins, rises and mows",
-"Furbo, ma picchia piano. Gel per terra: chi ci passa rallenta":"Sneaky, but hits softly. Gel on the ground: slows whoever steps in it",
-"Agile, ma picchia pianissimo. Riavvolgi: torna dov’era due secondi prima":"Agile, but hits very softly. Rewind: back to where she was two seconds ago",
-"Il più veloce, ma vola via facile. Scatto corto, anche in aria":"The fastest, but easy to send flying. Short dash, in the air too",
-"Forte e pesante, ma lento. Culata: spinge chi atterra vicino":"Strong and heavy, but slow. Butt slam: shoves anyone near the landing",
-"Tieni premuto salto e plana, ma picchia piano. Occhio clinico: rallenta chi è vicino":"Hold jump to glide, but hits softly. Clinical eye: slows whoever is close",
-"Salta più in alto, ma è leggero. Calcio lungo":"Jumps the highest, but he’s light. Long kick",
-"Buono in tutto. Un attimo in Punto: travolge, ma va dritto":"Good at everything. A moment in the Punto: runs people over, but only straight",
-"Solido, ma poco agile. Lancia la chiave inglese da lontano":"Solid, but not agile. Throws the wrench from afar",
-"Agile, ma picchia piano. Urlo: blocca un attimo chi è vicino":"Agile, but hits softly. Scream: freezes whoever is close for a moment",
-"Equilibrato, ma da vicino rende meno. Il microfono tira a sé chi becca":"Balanced, but weaker up close. The mic pulls in whoever it hits",
 "A caso":"Random",
 "Pronto":"Ready",
 "Sei pronto":"You’re ready",
@@ -8611,7 +8681,7 @@ const inScorda=()=>{inEsci();store.set('stanza','null')},inLascia=()=>{inRicorda
 const IN_ACT={crea(){if(inChiediNome())inEntra(inCaso(5),1)},cod(){if(!inChiediNome())return;const t=prompt('Il codice della partita (5 caratteri)','');if(t===null)return;const k=inCod(t);k?inEntra(k,0):inMenu('Il codice ha 5 caratteri: ricontrollalo.')},
   inv(){const k=IN.inv;if(!inChiediNome())return;IN.inv='';history.replaceState(null,'',location.pathname);inEntra(k,0)},nome(){inChiediNome(1);IN.on?(inBattiSubito(),inStanzaUI(1)):inMenu()},via(){if(IN.on)inScorda();IN.inv='';attract();go('menu')},esci(){inLascia();attract();go('menu')},menu(){menu()},torna(){const q=inStanzaMia();q&&inChiediNome()?inEntra(q.cod,0):inMenu()},rientra(){inParti(IN.giro,IN.liv);inBattiSubito()},
   invito:inInvita,mappa(){if(!L.menu)attract();info('map')},ora(){go('play')},vai(){if(inAmici().some(inAttivo)){const h=P.hp;inRinasci();P.hp=h}else{go('play');inAvviso('Non c’è nessuno da raggiungere')}}};
-$('info').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(!b)return;e.stopImmediatePropagation();wake();const a=b.dataset.in;a.startsWith('cp')?cpRiprendi(a.slice(2)):/^sc[mpw]-?\d$/.test(a)?salaScegli(a[2],+a.slice(3)):a.startsWith('liv')?inLivello(clamp(+a.slice(3)||0,0,IN_LIV-1)):IN_ACT[a]?.()},true);
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(!b)return;e.stopImmediatePropagation();wake();const a=b.dataset.in;a.startsWith('cp')?cpRiprendi(a.slice(2)):/^sc[mpw]-?\d+$/.test(a)?salaScegli(a[2],+a.slice(3)):a.startsWith('liv')?inLivello(clamp(+a.slice(3)||0,0,IN_LIV-1)):IN_ACT[a]?.()},true);
 $('min').addEventListener('click',()=>{wake();if(IN.on)return inStanzaUI(1);const q=inStanzaMia();q&&!q.fuori&&inNome(sfida.n)?inEntra(q.cod,0):inMenu()});
 // tornando dalla chat i fili si riaprono subito; se l'iPhone aveva congelato la pagina si rifanno da capo
 let inNas=0;document.addEventListener('visibilitychange',()=>{if(!IN.on)return;if(document.hidden){inNas=Date.now();return inBattiSubito()}const tanto=Date.now()-inNas>4000;for(const g of IN.G.values())g.sentito=performance.now();
@@ -8880,7 +8950,7 @@ const SALA=[{n:'Storia insieme',ok:1},{n:'PvP',ok:1,mappe:['pove','ponte','aero'
 const salaSc=()=>IN.sc??=[0,-1],salaChi=()=>salaSc().join('.');
 const salaOk=()=>{const[m,p]=salaSc(),M=SALA[m];return!!M.ok&&(!M.mappe||(p<0?M.mappe.some(k=>SALA_MAPPE[k].ok):!!SALA_MAPPE[M.mappe[p]]?.ok))};
 const salaQui=()=>state==='info'&&schermo==='insieme';
-const salaVeste=()=>!!IN.veste&&state==='info'&&schermo==='drip'; // è nel guardaroba aperto dalla stanza
+const salaVeste=()=>PV?!!PV.tipi&&state==='over':!!IN.veste&&state==='info'&&(schermo==='drip'||schermo==='tipi'); // è nel guardaroba aperto dalla stanza
 const salaPronto=g=>g.pt===salaChi(),salaMancano=()=>[...IN.G.values()].filter(g=>!g.nascosto&&!salaPronto(g));
 // ---- PvP e Party: ognuno col suo personaggio, tra quelli che ha sbloccato, coi suoi vestiti. Resta scelto anche la volta dopo.
 // Nella storia no: lì si usano quelli del livello ----
@@ -8893,7 +8963,7 @@ function salaSenti(g,m){
   g.pt=pt;g.sala=qui;g.io=io;
   if(g.capo&&!IN.capo&&Array.isArray(m.sc)){const M=inN(m.sc[0],0,SALA.length-1)|0,q=[M,inN(m.sc[1],-1,(SALA[M].mappe?.length||0)-1)|0];if(q.join('.')!==IN.sc?.join('.')){IN.sc=q;IN.pt='';nuovo=1}}
   if(nuovo)inStanzaUI()}
-const salaFatto=()=>{tone(520,680,.06,'triangle',.08);inBattiSubito();if(PV)return pvCambiato();inStanzaUI(1)};
+const salaFatto=()=>{tone(520,680,.06,'triangle',.08);inBattiSubito();if(PV)return pvCambiato();if(tipiOra())return tipiUI();inStanzaUI(1)};
 function salaScegli(k,v){if(k==='w'){const w=PV_TUTTI[v];if(!pvSbloccati().includes(w))return;store.set('tipo',w);return salaFatto()}
   if(!IN.capo)return;const s=salaSc();if(k==='m'){s[0]=clamp(v,0,SALA.length-1);s[1]=-1}if(k==='p')s[1]=v;salaFatto()}
 Object.assign(IN_ACT,{
@@ -8902,7 +8972,6 @@ Object.assign(IN_ACT,{
   // dal guardaroba si torna nella stanza. Intanto non si risulta pronti, così nessuno parte senza di te
   veste(){const w=salaIo();if(CREW.includes(w))gw=w;IN.pt='';info('drip');IN.veste=1;inBattiSubito()},rivincita(){inDallaMappa(IN.liv)}});
 // ---- come si presenta ----
-const salaTipi=(mio=salaIo())=>'<div class="st"><p><b>'+LOOK[mio].n+'</b> · <span>'+pvT(mio).t+'</span></p><div'+(pvSbloccati().length>8?' class="tn" style="--n:'+pvSbloccati().length+'"':'')+'>'+pvSbloccati().map(w=>`<button data-in="scw${PV_TUTTI.indexOf(w)}" class="${w===mio?'su':''}" aria-pressed="${w===mio}"><canvas width="88" height="88" data-chi="" data-w="${w}"></canvas><small>${LOOK[w].n}</small></button>`).join('')+'</div></div>';
 function salaHtml(){
   const[m,p]=salaSc(),M=SALA[m],io=IN.capo,ok=salaOk(),B=(a,su,h)=>`<button class="${su?'su':''}" ${io?'data-in="'+a+'"':'disabled'} aria-pressed="${su}">${h}</button>`;
   const riga=(id,n,w,ab,st,si)=>`<li>${M.mappe?`<canvas width="64" height="64" data-chi="${id}" data-w="${w}" data-ab="${ab}"></canvas>`:`<i style="background:${id?inColore(id):'#c8f04a'}"></i>`}<span><b>${n}</b><small${si?' class="si"':''}>${st}</small></span></li>`,mia=IN.pt===salaChi(),mio=salaIo();
@@ -8948,7 +9017,7 @@ const ARENE={pove:{w:980,h:450,fondo:404,
   passo:pvPove,sfondo:pvPoveSfondo,sopra:pvPoveSopra}};
 const pvY=(l,x)=>l[1]+(l[3]-l[1])*(x-l[0])/(l[2]-l[0]),pvSu=(A,x,y)=>{let k=-1,Y=1e9;A.linee.forEach((l,i)=>{if(!l.no&&x>=l[0]&&x<=l[2]){const q=pvY(l,x);if(q>=y-1&&q<Y){Y=q;k=i}}});return k};
 // ---- entrare e uscire ----
-function pvEntra(s){attract();const A=ARENE[s.map];PV={A,map:s.map,s,b:null,colpi:[],nu:[],fx:[],ko:[],doni:[],tf:null,bg:null,onda:9,g0:performance.now()};IN.pt='';IN.pvS=s.mid;$('app').classList.add('pvp');$('app').classList.toggle('attesa',s.tm<0);P.crew=[salaIo()];if(!CREW.includes(P.crew[0]))P.crew=['valerio'];P.who=P.crew[0];P.wep='pugno';ui();$('keys').textContent='Frecce o A/D · Spazio: salta, anche dai muri · Giù: accucciati, in corsa scivoli, sulle assi scendi · J: pugno (con giù: in alto da terra, in basso in aria) · K: specialità';pvNasci();state='play';show()}
+function pvEntra(s){attract();const A=ARENE[s.map];$('info').classList.remove('pieno');PV={A,map:s.map,s,b:null,colpi:[],nu:[],fx:[],ko:[],doni:[],tf:null,bg:null,onda:9,g0:performance.now()};IN.pt='';IN.pvS=s.mid;$('app').classList.add('pvp');$('app').classList.toggle('attesa',s.tm<0);P.crew=[salaIo()];if(!CREW.includes(P.crew[0]))P.crew=['valerio'];P.who=P.crew[0];P.wep='pugno';ui();$('keys').textContent='Frecce o A/D · Spazio: salta, anche dai muri · Giù: accucciati, in corsa scivoli, sulle assi scendi · J: pugno (con giù: in alto da terra, in basso in aria) · K: specialità';pvNasci();state='play';show()}
 function pvVia(){if(!PV)return;PV=null;$('app').classList.remove('pvp','attesa')}
 function pvNasci(){const s=PV.s,k=s.gi.indexOf(IN.id);PV.onda=9;PV.fin=0;PV.T=0;PV.A.muovi?.(0);if(k<0){PV.b=null;PV.ko=[];pvDoni();return}const v=PV.A.via[(k+s.rd-1)%PV.A.via.length],i=pvSu(PV.A,v[0],v[2]||0);PV.b={x:v[0],y:pvY(PV.A.linee[i],v[0]),vx:0,vy:0,d:-v[1],on:i,ph:0,co:0,buf:0,pu:0,cd:0,st:0,inv:0,n:0,duck:0,out:0,mu:0,acd:0};PV.fx=[];PV.ko=[];pvDoni();pvMano()}
 const pvPresenti=()=>[IN.id,...[...IN.G.values()].filter(g=>!g.nascosto&&g.f==='pvp').map(g=>g.id)].sort();
@@ -8988,14 +9057,14 @@ function pvComanda(dt){const s=PV.s,fase=f=>{s.ph=f;s.tm=0;pvFase();inBattiSubit
   if(s.ph==='via'){const z=PV_ATT?-.35:.11;if(s.tm>z-.01&&s.tm<z+.19&&performance.now()-PV.g0<5000+PV_ATT*1e3&&s.rd===1&&s.gi.some(id=>id!==IN.id&&IN.G.get(id)?.pvp?.mid!==s.mid))s.tm=z;if(s.tm>2.4)fase('gioca')}
   else if(s.ph==='gioca'&&s.tm>.4){const v=pvVivi();if(v.length<2){PV.fin+=dt;if(PV.fin>.45){s.vin=v[0]||'';if(s.vin)s.pt[s.vin]=(s.pt[s.vin]|0)+1;fase('punto')}}else PV.fin=0}
   else if(s.ph==='punto'&&s.tm>2){if((s.pt[s.vin]|0)>=PV_PUNTI)fase('fine');else{s.rd++;s.gi=P0.slice(0,IN_MAX);s.vin='';pvNasci();fase('via')}}}
-function pvFase(){const s=PV.s;if(s.ph==='gioca'){tone(880,880,.25,'square',.08)}if(s.ph==='punto')s.vin===IN.id?sfx.win():sfx.coin();if(s.ph==='fine')pvFine();else if(state==='over'){state='play';show()}}
+function pvFase(){const s=PV.s;PV.tipi=0;$('info').classList.remove('pieno');if(s.ph==='gioca'){tone(880,880,.25,'square',.08)}if(s.ph==='punto')s.vin===IN.id?sfx.win():sfx.coin();if(s.ph==='fine')pvFine();else if(state==='over'){state='play';show()}}
 function pvFine(){const s=PV.s;state='over';if(s.vin===IN.id)sfx.win();pvFineUI();show()}
 // a fine partita si cambia personaggio lì, senza passare dalla stanza: vale dalla rivincita
-function pvCambiato(){if(state!=='over')return;const I=$('info'),y=I.scrollTop;pvMano();pvFineUI();I.scrollTop=y}
+function pvCambiato(){if(state!=='over')return;pvMano();PV.tipi?tipiUI():pvFineUI()}
 function pvFineUI(){const s=PV.s,R=[...s.gi].sort((a,b)=>(s.pt[b]|0)-(s.pt[a]|0));
-  pan(`<h2>${s.vin===IN.id?'Hai vinto':'Vince '+pvNome(s.vin)}</h2><div class="sfl"><div><ol>${R.map((id,i)=>`<li${id===IN.id?' class="io"':''}><b>${i+1}</b><span>${pvNome(id)}</span><i>${s.pt[id]|0}</i></li>`).join('')}</ol></div></div>${salaTipi()}<p id="pvv"></p><div class="row">${inB('rivincita','Rivincita','hot')}${inB('sala','Cambia mappa')}${inB('esci','Esci')}</div><p><small>${pvMisura()}</small></p>`);$('info').querySelectorAll('.st [data-chi]').forEach(m=>face(m,m.dataset.w,{happy:1}));pvVuole()}
+  pan(`<h2>${s.vin===IN.id?'Hai vinto':'Vince '+pvNome(s.vin)}</h2><div class="sfl"><div><ol>${R.map((id,i)=>`<li${id===IN.id?' class="io"':''}><b>${i+1}</b><span>${pvNome(id)}</span><i>${s.pt[id]|0}</i></li>`).join('')}</ol></div></div>${salaTipi()}<p id="pvv"></p><div class="row">${inB('rivincita','Rivincita','hot')}${inB('sala','Cambia mappa')}${inB('esci','Esci')}</div><p><small>${pvMisura()}</small></p>`);$('info').querySelectorAll('.tb canvas').forEach(m=>face(m,m.dataset.w,{happy:1}));pvVuole()}
 // chi vuole la rivincita lo dice; la fa partire chi comanda
-function pvVuole(){const e=$('pvv');if(!e||!PV)return;const V=[...IN.G.values()].filter(salaPronto).map(g=>g.nome),t=IN.capo?V.length?(V.length>1?'Vogliono':'Vuole')+' la rivincita: '+V.join(' e '):'':IN.pt?'Aspettiamo '+inCapoNome():'';if(e.textContent!==t)e.textContent=t}
+function pvVuole(){const e=$('pvv');if(!e||!PV)return;const V=[...IN.G.values()].filter(salaPronto).map(g=>g.nome),C=[...IN.G.values()].filter(g=>g.sala===2).map(g=>g.nome),t=IN.capo?C.length?(C.length>1?'Stanno':'Sta')+' scegliendo: '+C.join(' e '):V.length?(V.length>1?'Vogliono':'Vuole')+' la rivincita: '+V.join(' e '):'':IN.pt?'Aspettiamo '+inCapoNome():'';if(e.textContent!==t)e.textContent=t}
 {const r0=IN_ACT.rivincita,s0=IN_ACT.sala;IN_ACT.rivincita=()=>{if(!PV)return r0();if(IN.capo)return pvInizia(1);IN.pt=salaChi();inBattiSubito();pvVuole()};IN_ACT.sala=()=>{const era=PV;pvVia();if(era){attract();IN.pt=''}s0()}}
 IN_ACT.comincia=()=>{if(IN.capo&&salaOk()&&SALA[salaSc()[0]].mappe&&!salaMancano().length)pvInizia()};
 // ---- comandi ----
@@ -9350,19 +9419,19 @@ function pedeDavanti(){const s=peAvviso();if(!s||Math.sin(s*26)<-.2)return;const
 // La storia non passa di qui: là valgono AB e ability(). Per regolare un personaggio si toccano solo questi numeri.
 // v: corsa, s: salto, f: quanto spinge quando colpisce, p: quanto vola quando le prende, cd: attesa della specialità
 const PV_TIPI={
-  valerio:{v:1.12,s:1,f:.95,p:1.1,cd:2.6,t:'Il più veloce, ma vola via facile. Scatto corto, anche in aria'},
-  pergia:{v:.94,s:.985,f:1.14,p:.8,cd:3.4,t:'Forte e pesante, ma lento. Culata: spinge chi atterra vicino'},
-  peter:{v:1,s:1,f:.9,p:1.04,cd:6.5,t:'Tieni premuto salto e plana, ma picchia piano. Occhio clinico: rallenta chi è vicino'},
-  sid:{v:.98,s:1.07,f:1,p:1.12,cd:2.4,t:'Salta più in alto, ma è leggero. Calcio lungo'},
-  furly:{v:.98,s:1,f:1.06,p:1,cd:6,t:'Buono in tutto. Un attimo in Punto: travolge, ma va dritto'},
-  zanin:{v:.97,s:1,f:.97,p:.95,cd:3.4,t:'Solido, ma poco agile. Lancia la chiave inglese da lontano'},
-  arianna:{v:1.05,s:1.02,f:.88,p:1,cd:7.5,t:'Agile, ma picchia piano. Urlo: blocca un attimo chi è vicino'},
-  luca:{v:.98,s:1,f:1,p:1.02,cd:3.4,t:'Equilibrato, ma da vicino rende meno. Il microfono tira a sé chi becca'},
-  franzo:{v:.99,s:1.01,f:1.08,p:1,cd:5.5,t:'Forte, ma l’urlo si fa aspettare. Urlo da Tarzan: spinge via chi è vicino'},
-  anna:{v:1.09,s:1.02,f:.92,p:1.1,cd:2.8,t:'Veloce e leggera. Tacco dodici: parte in avanti e buca chi trova'},
-  ale:{v:.98,s:1.01,f:.97,p:1.08,cd:3.4,t:'Bravo in aria, ma vola via facile. Elicottero: gira, sale e falcia attorno'},
-  flori:{v:1.03,s:1,f:.92,p:1,cd:5,t:'Furbo, ma picchia piano. Gel per terra: chi ci passa rallenta'},
-  gaia:{v:1.05,s:1.03,f:.85,p:1.04,cd:7,t:'Agile, ma picchia pianissimo. Riavvolgi: torna dov’era due secondi prima'}};
+  valerio:{v:1.12,s:1,f:.95,p:1.1,cd:2.6},
+  pergia:{v:.94,s:.985,f:1.14,p:.8,cd:3.4},
+  peter:{v:1,s:1,f:.9,p:1.04,cd:6.5},
+  sid:{v:.98,s:1.07,f:1,p:1.12,cd:2.4},
+  furly:{v:.98,s:1,f:1.06,p:1,cd:6},
+  zanin:{v:.97,s:1,f:.97,p:.95,cd:3.4},
+  arianna:{v:1.05,s:1.02,f:.88,p:1,cd:7.5},
+  luca:{v:.98,s:1,f:1,p:1.02,cd:3.4},
+  franzo:{v:.99,s:1.01,f:1.08,p:1,cd:5.5},
+  anna:{v:1.09,s:1.02,f:.92,p:1.1,cd:2.8},
+  ale:{v:.98,s:1.01,f:.97,p:1.08,cd:3.4},
+  flori:{v:1.03,s:1,f:.92,p:1,cd:5},
+  gaia:{v:1.05,s:1.03,f:.85,p:1.04,cd:7}};
 // gli amici che si incontrano andando avanti nella storia: si possono scegliere solo qui, da quando si gioca il primo livello con loro
 const PV_AMICI=['franzo','anna','ale','flori','gaia'],PV_TUTTI=[...CREW,...PV_AMICI];
 const pvSbloccati=()=>[...sbloccati(),...PV_AMICI.filter(w=>{const i=LEVELS.findIndex(l=>l.crew.includes(w));return i>=0&&i<=Math.max(best,prog)})];
@@ -9510,6 +9579,38 @@ function pvDoniSenti(g,a){for(const r of inL(a,6)){if(!Array.isArray(r))continue
 function pvDisegnaDoni(){if(PV.s.ph==='via')return;for(const q of PV.doni){if(q.p||PV.T<q.t0||q.y>PV.A.fondo)continue;if(q.giu>DONO_RESTA-2.5&&Math.floor(clock*8)%2)continue;c.save();c.translate(q.x,q.y-18);
   const r=calm?26:26+Math.sin(clock*5)*3;dot(0,0,r,'#ffc63d50');dot(0,0,r*.72,'#fff6e670');if(!q.giu){c.rotate(calm?0:Math.sin(clock*2.4)*.12);path('M-30-40Q-28-70 0-70Q28-70 30-40Q20-47 10-40Q0-47-10-40Q-20-47-30-40','#ff4d3d',INK,2.5);for(const x of[-29,-10,10,29])line(INK,1.4,x,-40,x*.3,-12)}
   c.scale(1.15,1.15);item(q.k,1);c.restore()}}
+// ---------- PvP: la pagina dove si sceglie il personaggio. Si apre dalla stanza e a fine partita ----------
+// sp: la specialità, fa: che cosa fa, si e no: pregi e difetti. I quadratini vengono dai numeri veri di PV_TIPI: se si regola un personaggio, qui va riletta la scheda
+const PV_SCHEDE={
+  valerio:{sp:'Scatto',fa:'Parte in avanti e colpisce chi trova. Funziona anche in aria, una volta per salto.',si:['Corre più di tutti','Con lo scatto in aria si salva da una caduta'],no:['Vola via facile quando lo colpiscono','I suoi colpi spingono un po’ meno']},
+  pergia:{sp:'Culata',fa:'Salta, poi cade di sedere: quando tocca terra spinge via chi è vicino.',si:['I suoi colpi sono i più forti','È il più difficile da buttare fuori'],no:['È il più lento','Salta un po’ meno degli altri']},
+  peter:{sp:'Occhio clinico',fa:'Rallenta per un attimo tutti quelli che ha vicino.',si:['Tieni premuto salto e plana','Può rallentare più avversari insieme'],no:['Picchia piano','La specialità non spinge e si fa aspettare']},
+  sid:{sp:'Calcio lungo',fa:'Un calcio che arriva più lontano di un pugno e spinge più forte.',si:['Salta più in alto di tutti','Il calcio torna pronto prestissimo'],no:['È il più leggero: vola via prima degli altri','Corre un po’ meno della media']},
+  luca:{sp:'Microfono',fa:'Lancia il microfono col filo e tira verso di sé chi becca.',si:['Prende anche chi è lontano','Equilibrato, senza veri punti deboli'],no:['Il microfono spinge poco','Se lo colpiscono, il lancio si interrompe']},
+  furly:{sp:'Un attimo in Punto',fa:'Sale sulla Punto e travolge chi ha davanti.',si:['Colpisce forte','Buono in tutto il resto'],no:['In Punto va solo dritto: occhio al bordo','La specialità si fa aspettare']},
+  arianna:{sp:'Urlo',fa:'Blocca per un attimo tutti quelli che ha vicino.',si:['Agile: corre e salta bene','Chi è bloccato non può difendersi'],no:['Picchia piano','È quella che aspetta di più per la specialità']},
+  zanin:{sp:'Chiave inglese',fa:'La lancia dritta davanti a sé e colpisce da lontano.',si:['Colpisce senza avvicinarsi','Resiste bene ai colpi'],no:['È tra i più lenti','La chiave spinge poco']},
+  franzo:{sp:'Urlo da Tarzan',fa:'Spinge via tutti quelli che ha attorno.',si:['Colpisce forte','Si libera di più avversari insieme'],no:['Mentre urla quasi non si muove','La specialità si fa aspettare']},
+  anna:{sp:'Tacco dodici',fa:'Parte in avanti col tacco e colpisce chi trova. Funziona anche in aria, una volta per salto.',si:['Corre quasi quanto Valerio','Il tacco torna pronto in fretta'],no:['Vola via facile quando la colpiscono','Picchia piano']},
+  ale:{sp:'Elicottero',fa:'Gira su sé stesso, sale e colpisce chi ha attorno.',si:['Sale anche se è già in aria: si salva spesso','Colpisce da tutti e due i lati'],no:['Vola via facile quando lo colpiscono','L’elicottero spinge poco']},
+  flori:{sp:'Gel per terra',fa:'Lascia una pozza di gel per 4 secondi: chi ci passa rallenta.',si:['Chiude un passaggio agli altri','Corre un po’ più della media'],no:['Picchia piano','Il gel si mette solo da terra']},
+  gaia:{sp:'Riavvolgi',fa:'Torna dov’era due secondi prima.',si:['Si salva anche quando sta per cadere','Agile: corre e salta bene'],no:['I suoi colpi sono i più deboli','Il riavvolgi non colpisce nessuno']}};
+// da 1 a 5, confrontando tutti
+const PV_VOCI=[['Velocità','v'],['Salto','s'],['Forza','f'],['Resistenza','p',1]];
+const pvTacche=(w,k,giu)=>{const V=PV_TUTTI.map(q=>PV_TIPI[q][k]),a=Math.min(...V),b=Math.max(...V),u=(PV_TIPI[w][k]-a)/(b-a);return 1+Math.round(4*(giu?1-u:u))};
+const tipiOra=()=>PV?!!PV.tipi:state==='info'&&schermo==='tipi';
+function tipiUI(){const mio=salaIo(),S=pvSbloccati(),q=PV_SCHEDE[mio],I=$('info');I.classList.add('pieno');
+  pan(`<div class="tp"><div class="tf" role="group" aria-label="Personaggi">${PV_TUTTI.map((w,i)=>S.includes(w)?`<button data-in="scw${i}" class="${w===mio?'su':''}" aria-pressed="${w===mio}"><canvas width="104" height="104" data-w="${w}"></canvas><small>${LOOK[w].n}</small></button>`:'<button disabled aria-label="Ancora da sbloccare"><strong>?</strong><small>Nella storia</small></button>').join('')}</div>
+<div class="ts"><div class="tt"><canvas id="tpv" width="240" height="260"></canvas><div><h2>${LOOK[mio].n}</h2>${PV_VOCI.map(([n,k,g])=>{const v=pvTacche(mio,k,g);return`<p role="img" aria-label="${n} ${v} su 5"><span>${n}</span>${[1,2,3,4,5].map(i=>`<i class="${i<=v?'si':''}"></i>`).join('')}</p>`}).join('')}</div>${inB('tipiok','Fatto','hot')}</div>
+<div class="tx"><h3>${q.sp}</h3><small><span>Pronta ogni</span> <b>${String(PV_TIPI[mio].cd).replace('.',lingua==='it'?',':'.')} s</b></small><p>${q.fa}</p></div>
+<div class="tq"><div><h3>Pregi</h3><ul class="si">${q.si.map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h3>Difetti</h3><ul class="no">${q.no.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></div></div>`);
+  I.querySelectorAll('.tf canvas').forEach(m=>face(m,m.dataset.w,{happy:1}));tipiFigura()}
+function tipiFigura(){const m=$('tpv');if(!m)return;const w=salaIo(),o=c;c=m.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,240,260);dot(120,240,58,'#00000060',9);c.translate(118,236);c.scale(2.9,2.9);try{person(LOOK[w],{t:clock,happy:1,dance:!calm&&clock%5>3.6})}finally{c=o}}
+Object.assign(IN_ACT,{
+  tipi(){if(PV){if(state!=='over')return;PV.tipi=1;inBattiSubito();return tipiUI()}IN.pt='';attract();state='info';schermo='tipi';IN.veste=1;tipiUI();show();inBattiSubito()},
+  tipiok(){$('info').classList.remove('pieno');if(PV){PV.tipi=0;inBattiSubito();return pvFineUI()}IN.veste=0;inStanzaUI(1);inBattiSubito()}});
+// il personaggio di adesso e il tasto per cambiarlo
+const salaTipi=(mio=salaIo())=>`<button class="tb" data-in="tipi"><canvas width="88" height="88" data-chi="" data-w="${mio}"></canvas><span><b>${LOOK[mio].n}</b><small>${PV_SCHEDE[mio].sp}</small></span><em>Cambia personaggio</em></button>`;
 // ---------- Impatti sul telefono e salvataggio automatico ----------
 const vib=p=>{try{navigator.vibrate?.(p)}catch{}};
 let corsaK='',corsaT=0;
@@ -11230,7 +11331,7 @@ function drawMenu(){const G=P.crew,N=G.length;const q=S*DPR;c.setTransform(q,0,0
   const r=document.querySelector('.col').offsetWidth;if(r)BW=r+22;const a=cx+(BW||VW*S*.4)/S+20,lar=cx+VW-14-a,z=Math.min(N<3?2.5:2.1,lar/(N+.4)/39),sp=Math.min(lar/(N+.4),z*52),x0=a+(lar-sp*N)/2,y=11*T+Math.min(46,VH*.12);luciTrap(y);c.globalAlpha=1;
   G.forEach((w,i)=>{c.save();c.translate(x0+sp*(i+.5),y);c.scale(z,z);dot(0,0,17,'#00000050',3.500);person(LOOK[w],{t:clock+i*1.700,happy:1,...(calm?{}:{run:.92,swag:1,ph:clock*PASSO+i*.9}),bag:w==='peter'&&!LOOK.peter.nk});c.restore()})}
 function loop(now){requestAnimationFrame(loop);sentiScatti(now-last);const dt=Math.min(.034,(now-last)/1000||0);last=now;tick(dt);
-  if(state==='info'&&schermo==='map');else if(state==='carica')drawAttesa();else if(state==='menu'||state==='info'){sfila(dt);draw();if(state==='menu'||schermo==='cre')drawMenu()}else if(state==='talk'&&NM)drawNuovo();else{draw();if(state==='talk'&&CS)drawScena()}if(state==='info'||fineLiv)gpDraw();if(state==='mini'&&mg)disegnaMini();
+  if(state==='info'&&schermo==='map');else if(state==='carica')drawAttesa();else if(state==='menu'||state==='info'){sfila(dt);draw();if(state==='menu'||schermo==='cre')drawMenu()}else if(state==='talk'&&NM)drawNuovo();else{draw();if(state==='talk'&&CS)drawScena()}if(state==='info'||fineLiv)gpDraw();if($('tpv')&&(state==='info'||state==='over'))tipiFigura();if(state==='mini'&&mg)disegnaMini();
   if(state==='talk'&&CS&&!NM&&(inRadio(CS.w)||!dove(CS.w))){const m=$('talk').querySelector('canvas');face(m,m.dataset.w,recita(m.dataset.w),'#ffb14a')}}
 resize();addEventListener('resize',resize);leggiDuri();
 // si parte quando è caricato tutto, anche il secondo mondo: il menu può mostrare un suo livello e un suo personaggio
