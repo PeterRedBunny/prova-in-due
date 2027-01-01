@@ -599,7 +599,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='3809080750';
+const VERSIONE='2417825292';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -6747,7 +6747,8 @@ function parete(dt,dir){
 // pugno in aria: si va in avanti di slancio, una volta per salto
 function affondo(){if(P.on||P.aff||L.skate||L.ride||P.wep!=='pugno'||P.carry||P.mu)return;
   P.aff=1;P.vx=P.d*Math.max(Math.abs(P.vx),420);P.vy=Math.min(P.vy,-90);P.fling=.2;P.fl=0;P.su=0;if(!calm)for(let i=0;i<5;i++)puff(P.x-P.d*i*7,P.y-26,6-i,'#ffffffb0',.3)}
-// ---------- Lo schiaffo di Arianna ----------
+// ---------- Lo schiaffo di Arianna, e di Anna e Gaia ----------
+const SCHIAFFO=['arianna','anna','gaia'];
 // u va da 0 a 1; il segno dice la mano: positivo = dritto, negativo = rovescio. La mano gira attorno alla spalla
 const SCH=.26,schiaffoAng=u=>{const q=Math.min(1,Math.abs(u)/.62),k=1-(1-q)**2;return u>0?-2.15+k*2.65:.85-k*1.95};
 const schiaffo=(u,sh)=>{const a=schiaffoAng(u);return[-3+Math.cos(a)*25,sh-1+Math.sin(a)*23]};
@@ -7760,7 +7761,7 @@ function attack(){
   if(P.wep==='gun'){if(P.ammo-->0){shots.push({k:'bul',x:P.x+P.d*32,y:P.y-30,vx:P.d*640,vy:0,l:VITA_COLPO[grado('gun')]});sfx.shot();puff(P.x+P.d*38,P.y-30,4)}if(P.ammo<=0){P.wep='pugno';say('Scarica!',P.x,P.y-74)}ui();return}
   if(P.wep==='skate'&&skin('skate'))return trick(skin('skate')); // con la mimetica non si lancia: si fa il trick
   if(P.wep==='skate'){P.wep='pugno';P.ride=0;shots.push({k:'skate',x:P.x+P.d*20,y:P.y-8,vx:P.d*430,vy:0,l:1});sfx.dash();say('Tiè, stronzo!',P.x,P.y-74);ui();return}
-  affondo();sfx.vuoto();const sb=P.who==='arianna'&&P.wep==='pugno';if(sb){P.sch=SCH;P.hit=0;P.rov=!P.rov}if(!sb){P.pu=PUGNO;P.hit=0;P.alt=!P.alt}P.colpiti=new Set();const R=P.wep==='knife'?62:54;
+  affondo();sfx.vuoto();const sb=SCHIAFFO.includes(P.who)&&P.wep==='pugno';if(sb){P.sch=SCH;P.hit=0;P.rov=!P.rov}if(!sb){P.pu=PUGNO;P.hit=0;P.alt=!P.alt}P.colpiti=new Set();const R=P.wep==='knife'?62:54;
   if(strike(R,P.wep==='knife'?2:1,P.wep,P.colpiti)){botta(R);if(sb)sfx.schiaffo()}
 }
 function swap(){
@@ -9453,7 +9454,7 @@ const PV_TIPI={
 const PV_AMICI=['franzo','anna','ale','flori','gaia'],PV_TUTTI=[...CREW,...PV_AMICI];
 const pvSbloccati=()=>[...sbloccati(),...PV_AMICI.filter(w=>{const i=LEVELS.findIndex(l=>l.crew.includes(w));return i>=0&&i<=Math.max(best,prog)})];
 // le ragazze tirano schiaffi, come Arianna nella storia: in su di dorso, in giù di palmo, dritto un po' e un po'. Il colpo è lo stesso
-const PV_SCHIAFFO=['arianna','anna','gaia'],pvSberla=(b,w,u)=>u&&PV_SCHIAFFO.includes(w)&&!(b.arm?.k==='skate')?(b.mod===1?-1:b.mod===2?1:b.alt===false?-1:1)*Math.max(.01,u):0;
+const PV_SCHIAFFO=SCHIAFFO,pvSberla=(b,w,u)=>u&&PV_SCHIAFFO.includes(w)&&!(b.arm?.k==='skate')?(b.mod===1?-1:b.mod===2?1:b.alt===false?-1:1)*Math.max(.01,u):0;
 const pvT=w=>PV_TIPI[w]||PV_TIPI.valerio;
 // che cosa fa ogni colpo a chi lo prende: x e y della spinta, stordimento, quanto conta per volare di più dopo. Il numero viaggia tra i telefoni
 const PV_BOTTE=[
@@ -11042,9 +11043,11 @@ const SEGNI1=()=>[
 // si appoggia altrove nella sua metà, conta quanto si muove da lì: il disegno non gli va mai dietro. Su serve nel PvP e in volo.
 // Chi preferisce le frecce le sceglie in Personalizza comandi (CMD.touch.modo): in volo la leva serve comunque a tutti.
 const JP={id:null,x:0,y:0,R:60,l:0,r:0,u:0,d:0,tu:-1e4,tg:-1e4};
+// il PvP c'è solo nel gioco online
+const jpPvp=()=>typeof PV!=='undefined'&&!!PV;
 const jpTolto=()=>!$('bw').getBoundingClientRect().width;
 // quello che dice il joypad va nei comandi del gioco; il tasto giù a destra continua a valere per conto suo
-function jpScrivi(){inp.l=JP.l;inp.r=JP.r;inp.d=JP.d||[...FG.values()].some(f=>f.B&&f.B[1]==='d')?1:0;inp.u=PV?JP.u:0;const b=$('bw').classList;for(const k of'lrud')b.toggle(k,!!JP[k])}
+function jpScrivi(){inp.l=JP.l;inp.r=JP.r;inp.d=JP.d||[...FG.values()].some(f=>f.B&&f.B[1]==='d')?1:0;inp.u=jpPvp()?JP.u:0;const b=$('bw').classList;for(const k of'lrud')b.toggle(k,!!JP[k])}
 function jpZero(){JP.id=null;JP.l=JP.r=JP.u=JP.d=0;JP.tu=JP.tg=-1e4;inp.ax=inp.ay=0;const b=$('bw');b.classList.remove('giu','l','r','u','d');b.querySelector('i').style.transform=''}
 // vero se questo dito lo prende il joypad
 function jpPrende(e){if(JP.id!==null||jpTolto())return false;const[x,y]=loc(e),W=app.clientWidth,H=app.clientHeight,b=$('bw'),R=b.getBoundingClientRect().width/2,[hx,hy]=centroTasto(b),vicino=Math.hypot(x-hx,y-hy)<R*1.3,parte=L.arc?.6:.5;
@@ -11133,7 +11136,7 @@ function drawPlayer(){
   const PU=P.pu>0&&P.wep!=='skate'&&P.wep!=='gun'?1-P.pu/PUGNO:0,slancioPu=PU?tiraPugno(PU):0; // il corpo accompagna il colpo
   if(PU){c.translate(slancioPu*10,0);c.rotate(slancioPu*.11)}
   if(PU>.2&&PU<.72){const q=(PU-.2)/.52;for(let i=0;i<3;i++)line(`rgba(255,255,255,${(.85*(1-q)).toFixed(2)})`,3-i*.6,4,-40+i*8,26+q*16,-38+i*5)}
-  person(LOOK[P.who],{pugno:PU,alto:P.alt,wig:L.velo,ph:P.ph,sk,run:P.sl>0||P.kick>0?0:r,sci:P.sl>0,kick:P.kick>0?Math.min(1,Math.sin(P.kick/.28*Math.PI)*1.5):0,air:tr>0||!P.on&&!sk&&!(P.sl>0),duck:P.hid,giu:sk||P.sl>0||P.hid?0:P.cr||0,vola:!P.on&&!sk&&!P.glide&&!P.carry&&!L.ride&&!P.slam&&!(P.ape>0)&&state==='play'?clamp(P.vy/520,-1,1)||.01:0,gira:P.fl>0,t:clock,hit:P.hit>0||P.push>0,sb:P.sch>0&&P.who==='arianna'?(P.rov?1:-1)*Math.max(.01,1-P.sch/SCH):0,mask:P.mask>0,joint:P.smoke>0,bag:P.bag,x:state==='dead',wep:P.wep==='skate'&&(sk||tr)||P.wep==='pugno'?0:P.wep,mic:P.who==='luca'&&!shots.some(q=>q.k==='mic'),dance:P.sing>0&&!P.urla,lift:!!P.carry||P.glide||P.sing>0&&P.urla,talk:P.sing>0,...recita(P.who)});
+  person(LOOK[P.who],{pugno:PU,alto:P.alt,wig:L.velo,ph:P.ph,sk,run:P.sl>0||P.kick>0?0:r,sci:P.sl>0,kick:P.kick>0?Math.min(1,Math.sin(P.kick/.28*Math.PI)*1.5):0,air:tr>0||!P.on&&!sk&&!(P.sl>0),duck:P.hid,giu:sk||P.sl>0||P.hid?0:P.cr||0,vola:!P.on&&!sk&&!P.glide&&!P.carry&&!L.ride&&!P.slam&&!(P.ape>0)&&state==='play'?clamp(P.vy/520,-1,1)||.01:0,gira:P.fl>0,t:clock,hit:P.hit>0||P.push>0,sb:P.sch>0&&SCHIAFFO.includes(P.who)?(P.rov?1:-1)*Math.max(.01,1-P.sch/SCH):0,mask:P.mask>0,joint:P.smoke>0,bag:P.bag,x:state==='dead',wep:P.wep==='skate'&&(sk||tr)||P.wep==='pugno'?0:P.wep,mic:P.who==='luca'&&!shots.some(q=>q.k==='mic'),dance:P.sing>0&&!P.urla,lift:!!P.carry||P.glide||P.sing>0&&P.urla,talk:P.sing>0,...recita(P.who)});
   if(P.ab>0&&P.who==='pergia'){star(40,-34,22,'#ffc63d',clock*9,8);star(40,-34,13,'#fff',clock*9,8)}
   c.restore();
   if(P.bot>0){const u=1-P.bot/.14;c.globalAlpha=1-u*.6;star(P.botX,P.botY,9+u*9,'#ffc63d',.4,8);star(P.botX,P.botY,4+u*4,'#fff',.4,8);c.globalAlpha=1}
@@ -11229,7 +11232,7 @@ function sottotitolo(){const d=$('talk').querySelector('div'),q=d.querySelector(
 addEventListener('resize',()=>{if(state==='talk')requestAnimationFrame(sottotitolo)});
 function face(m,w,p={},bg){const o=c;c=m.getContext('2d');const s=m.width/64;c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,64,64);if(bg)box(0,0,64,64,bg);const L0=LOOK[w];c.translate(30,64);c.fillStyle=L0.top;c.beginPath();c.roundRect(-14*L0.b,-14,28*L0.b,30,10);c.fill();c.translate(0,L0.viso?-26:-29);c.scale(L0.viso?1.5:1.65,L0.viso?1.5:1.65);headArt(L0,p);c=o}
 function icon(m,k){const o=c;c=m.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,92,92);c.translate(46,46);c.scale(2.3,2.3);item(k);c=o}
-function ui(){if(!P)return;icon($('bb').querySelector('canvas'),P.wep!=='pugno'?P.wep:P.who==='arianna'?'sberla':'pugno');const e=$('bb').querySelector('em');e.hidden=P.wep!=='gun';e.textContent=P.ammo;face($('bc').querySelector('canvas'),P.crew[1]||P.crew[0]);$('bc').hidden=P.crew.length<2;crewUI();$('bg').hidden=P.wep==='pugno';$('bg').className=P.wep==='skate'?P.ride?'scendi':'sali':'';$('bg').setAttribute('aria-label',P.wep!=='skate'?'Lascia l’arma a terra':P.ride?'Scendi dallo skate':'Sali sullo skate');$('bs').hidden=!(P.cart&&P.filt);icon($('bs').querySelector('canvas'),'canna');
+function ui(){if(!P)return;icon($('bb').querySelector('canvas'),P.wep!=='pugno'?P.wep:SCHIAFFO.includes(P.who)?'sberla':'pugno');const e=$('bb').querySelector('em');e.hidden=P.wep!=='gun';e.textContent=P.ammo;face($('bc').querySelector('canvas'),P.crew[1]||P.crew[0]);$('bc').hidden=P.crew.length<2;crewUI();$('bg').hidden=P.wep==='pugno';$('bg').className=P.wep==='skate'?P.ride?'scendi':'sali':'';$('bg').setAttribute('aria-label',P.wep!=='skate'?'Lascia l’arma a terra':P.ride?'Scendi dallo skate':'Sali sullo skate');$('bs').hidden=!(P.cart&&P.filt);icon($('bs').querySelector('canvas'),'canna');
   $('keys').textContent=L.arc?'Frecce o WASD: muoviti · Spazio: piroetta · K: super · Q: cambia chi spara':'Frecce o A/D · Spazio: salta · Giù: nasconditi, scivola correndo, entra · J: colpisci · K: '+AB[P.who][0].toLowerCase()+(P.crew.length>1?' · 1-8 o Q: cambia':'')+(L.door.length?' · Giù: porta':'')+(P.wep==='skate'?P.ride?' · G: scendi dallo skate':' · G: sali sullo skate':P.wep!=='pugno'?' · G: lascia l’arma':'')+(P.cart&&P.filt?' · E: canna':'')}
 // ---------- Volume: pulsanti in Opzioni e in Pausa, tasti + e - ----------
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const d=e.key==='+'||e.key==='='?'+':e.key==='-'?'-':'';if(d){e.preventDefault();volume(d,true)}});
@@ -11333,6 +11336,8 @@ const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowDown:'d',KeyS:'d'
 const KEY0={...KEY},AZIONI=[['l','Sinistra'],['r','Destra'],['d','Giù / scivola'],['j','Salta'],['u','Su (salta, o sali in volo)'],['b','Colpisci'],['a','Abilità'],['c','Cambia personaggio'],['s','Canna'],['g','Lascia l’arma'],['p','Pausa']];
 const PAD0={d:1,j:0,b:2,a:3,c:5,s:4,g:7,p:9};
 let CMD={tasti:{},pad:{},touch:{pos:{},scala:{},tutti:1,opac:1}};try{const d=JSON.parse(store.get('comandi')||'null');if(d)CMD={tasti:d.tasti||{},pad:d.pad||{},touch:{...CMD.touch,...d.touch}}}catch{}
+// chi aveva già spostato le frecce a destra (mancini) le tiene: il joypad gli finirebbe sopra agli altri tasti
+{const t=CMD.touch;if(!t.modo&&!t.pos.bw&&t.pos.bl?.[0]>.3)t.modo='frecce'}
 const cmdSalva=()=>store.set('comandi',JSON.stringify(CMD)),padDi=a=>CMD.pad[a]??PAD0[a];
 function cmdTasti(){for(const k in KEY)delete KEY[k];const miei=Object.values(CMD.tasti);for(const[k,a]of Object.entries(KEY0))if(!CMD.tasti[a]&&!miei.includes(k))KEY[k]=a;for(const[a,k]of Object.entries(CMD.tasti))if(k)KEY[k]=a}
 cmdTasti();
@@ -11429,7 +11434,7 @@ function joyLegge(t){
     const su=!$('lift').hidden; // in ascensore la croce sceglie il piano
     if(su){const l=joyBottoni('#lift button');if(nuovo(14))joyScegli(l,'l');if(nuovo(15))joyScegli(l,'r')}
     const piano=su&&document.activeElement?.closest?.('#lift');
-    const vuole={l:+(x<-.35||!su&&b(14)),r:+(x>.35||!su&&b(15)),d:+(y>.6||b(13)||b(padDi('d'))),u:+((!!L.arc||!!PV)&&(y<-.6||b(12)))};
+    const vuole={l:+(x<-.35||!su&&b(14)),r:+(x>.35||!su&&b(15)),d:+(y>.6||b(13)||b(padDi('d'))),u:+((!!L.arc||jpPvp())&&(y<-.6||b(12)))};
     for(const k in vuole)if(vuole[k]!==(joyInp[k]||0)){inp[k]=vuole[k];joyInp[k]=vuole[k]}
     if(L.arc){const m=Math.hypot(x,y),v=m<.2?0:1;inp.ax=v*x;inp.ay=v*y}
     if(nuovo(padDi('j'))){if(piano){piano&&document.activeElement.click();document.activeElement.blur()}else press('j')}
