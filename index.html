@@ -90,7 +90,10 @@ small{font-size:13px;opacity:.85}
 #pad canvas{width:46px;height:46px;pointer-events:none}
 #pad em{position:absolute;right:-3px;top:-3px;min-width:20px;padding:0 5px;border-radius:10px;background:var(--lime);color:var(--ink);font:700 13px/20px Barlow,sans-serif}
 #pad button{pointer-events:none}
-#pad #bw{left:max(14px,env(safe-area-inset-left));bottom:12px;width:138px;height:138px;background:none;border:0}#bw span{position:absolute;inset:0;border-radius:50%;border:2px solid #fff6e680;background:#1c0f2480}#bw i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#fff6e6d0;box-shadow:0 0 0 3px #1c0f24;transition:transform .12s ease-out}#bw.giu i{background:var(--lime);transition:none}#bw.giu span{border-color:#fff6e6c0}#pad #bw svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff6e6a0}#app.basso #pad #bw{width:126px;height:126px}#bd{right:130px;bottom:10px;width:84px!important;height:84px!important}#bd svg{width:38px;height:38px}
+#pad #bw{left:max(12px,env(safe-area-inset-left));bottom:10px;width:128px;height:128px;background:none;border:0;opacity:.8}#pad #bw.giu{opacity:1}#bw span{position:absolute;inset:0;border-radius:50%;border:3px solid #1c0f24;background:#1c0f2488;box-shadow:inset 0 0 0 2px #fff6e638}#bw i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#fff6e6 45%,#dccfbd);border:3px solid #1c0f24;transition:transform .09s ease-out}#bw.giu i{transition:none}#pad #bw svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff6e670}#bw.l .l,#bw.r .r,#bw.u .u,#bw.d .d{fill:var(--lime)}#app:not(.pvp,.edit) #pad:not(.arc) #bw .u{opacity:0}#app.basso #pad #bw{width:118px;height:118px}
+/* frecce al posto del joypad, per chi le preferisce. In volo la leva serve a tutti */
+#bl{left:10px;bottom:12px;width:78px!important;height:78px!important}#br{left:104px;bottom:12px;width:78px!important;height:78px!important}#app:not(.frecce,.ambo) #pad :is(#bl,#br),#app.frecce:not(.ambo) #pad:not(.arc) #bw,#pad.arc :is(#bl,#br){display:none!important}
+#bd{right:130px;bottom:10px;width:84px!important;height:84px!important}#bd svg{width:38px;height:38px}
 #bj{right:12px;bottom:10px;width:104px!important;height:104px!important}#bj svg{width:46px;height:46px}#bb{right:122px;bottom:108px;width:68px!important;height:68px!important}#ba{right:34px;bottom:126px;width:64px!important;height:64px!important}#bc{right:228px;bottom:12px;width:52px!important;height:52px!important}#bg{right:292px;bottom:14px;width:48px!important;height:48px!important}#pad #bg svg{width:22px;height:22px}#pad.arc #bg{display:none}#bs{right:204px;bottom:104px;width:56px!important;height:56px!important;background:#3f7a22!important}
 #bd .dr{display:none}#bd.door{background:#3f7a22;border-color:var(--lime)}#bd.door svg{display:none}#bd.door .dr{display:block;width:32px;height:32px}
 #pad.arc #bd,#pad.arc #bb,#pad.arc #bs{display:none}#pad.arc #ba{right:134px;bottom:14px;width:76px!important;height:76px!important}#pad.arc #bc{right:228px}
@@ -149,14 +152,16 @@ small{font-size:13px;opacity:.85}
 .gi .pr{border-color:#ffc63d;background:#5a3a10}.pv{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:0 8px 8px;flex:none}.pv small{grid-column:1/-1;padding:0!important}.pv .k{min-height:44px;padding:4px;font-size:14px;text-align:center}.pv .k:disabled{opacity:.4;cursor:default}
 @media (max-width:600px){.pv{grid-template-columns:1fr;gap:5px;padding-bottom:5px}.pv .k{min-height:36px}.pv small br{display:none}}
 .mini .tocca{touch-action:none;cursor:pointer}.mini .row b{font-size:18px}.mini{display:grid;gap:10px}.mini canvas{width:100%;max-height:calc(var(--ah) - 110px);object-fit:contain;display:block}.mini .row{align-items:center;justify-content:center}.mini output{font-weight:700;font-size:18px;color:var(--lime);font-variant-numeric:tabular-nums}
-/* pvp: joypad, salto, pugno e specialità; giù si fa col joypad */
-#app.pvp :is(#bd,#bc,#bs,#bg,#crew){display:none!important}#app.attesa>:not(canvas,#info,#car){visibility:hidden!important}#app.pvp #bb{right:124px;bottom:10px;width:84px!important;height:84px!important}#app.pvp #ba{right:216px;bottom:10px;width:70px!important;height:70px!important}#pvv{min-height:1.3em;margin:0}
+/* pvp: per muoversi, salto, pugno e specialità; giù si fa col joypad, con le frecce resta il suo tasto */
+#app.pvp :is(#bc,#bs,#bg,#crew),#app.pvp:not(.frecce) #bd{display:none!important}#app.attesa>:not(canvas,#info,#car){visibility:hidden!important}#app.pvp #bb{right:124px;bottom:10px;width:84px!important;height:84px!important}#app.pvp #ba{right:216px;bottom:10px;width:70px!important;height:70px!important}#app.pvp #bd{right:294px;bottom:10px;width:68px!important;height:68px!important}#pvv{min-height:1.3em;margin:0}
 /* gioca con gli amici */
 .sala{display:grid;grid-template-columns:204px 1fr;gap:9px 12px}.sala h2,.sala>.row{grid-column:1/-1}.sala canvas{display:block}
 .sg{background:var(--plum);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;gap:5px}.sg>div{display:flex;align-items:baseline;justify-content:space-between}.sg strong{font:400 23px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.08em;color:var(--hot)}.sg ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:2px;align-content:start}.sg li{display:flex;align-items:center;gap:8px;min-width:0}.sg li canvas{width:29px;height:29px;border-radius:50%;background:#1c0f24;flex:none}.sg li i{width:10px;height:10px;border-radius:50%;flex:none}.sg li span{display:grid;line-height:1.1;min-width:0}.sg li b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li small{font-size:12px;opacity:.75}.sg li .si{color:var(--lime);opacity:1;font-weight:700}.sg .k{min-height:44px;text-align:center}
 .sd{display:grid;gap:8px;align-content:start;min-width:0}.sm,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{grid-template-columns:repeat(5,1fr);gap:6px}.sd button{min-width:0;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:5px;text-align:center;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sd button:disabled{opacity:1;cursor:default}.sd .su{border-color:var(--lime)}.sd b{font-size:15px}.sm canvas{width:130px;max-width:100%;height:auto}.sm span{display:flex;align-items:center;gap:6px;white-space:nowrap}.sm small{background:#ffc63d;color:var(--ink);font-weight:700;font-size:12px;padding:1px 7px;border-radius:7px}
 .basso .sm:not(:only-child) canvas{width:92px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
 .tb{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;text-align:left;background:var(--plum);color:var(--paper);border:3px solid var(--lime);border-radius:12px;padding:5px 12px;min-height:56px;line-height:1.15}.sd .tb{flex-direction:row;justify-content:flex-start;text-align:left}.tb canvas{width:44px;height:44px;flex:none}.tb span{display:grid;flex:1;min-width:0}.tb b{font-size:17px}.tb small{font-size:13px;opacity:.85}.tb em{font-style:normal;font-weight:700;color:var(--lime);font-size:15px}
+/* joypad o frecce */
+.cmv{display:flex;gap:10px;margin:0 0 12px}.cmv button{display:flex;align-items:center;gap:12px;min-width:170px;min-height:64px;padding:6px 16px 6px 10px;border:3px solid #0000;border-radius:12px;background:var(--plum);color:var(--paper);font-size:17px;font-weight:700}.cmv [aria-pressed=true]{border-color:var(--lime);background:#3f7a22}.cmv svg{width:56px;height:48px;flex:none}
 /* scelta del personaggio */
 .tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;min-height:calc(var(--ah) - 36px)}.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:stretch}.tf button{background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:70px;line-height:1.1}.tf .su{border-color:var(--lime);background:#3f7a22}.tf canvas{width:48px;height:48px}.tf small{font-size:13px;font-weight:700}.tf :disabled{opacity:.5}.tf :disabled small{font-size:11px;font-weight:500}.tf strong{font:400 26px/1.3 "Dela Gothic One",Impact,sans-serif}
 .ts{display:flex;flex-direction:column;gap:8px;min-width:0}.tt{display:flex;gap:10px;align-items:center}.tt canvas{width:96px;height:104px;flex:none}.tt>div{flex:1;min-width:0}.tt h2{margin:0 0 7px;line-height:1.1}.tt p{display:flex;align-items:center;gap:4px;margin:0 0 3px;font-size:14px;line-height:1.1}.tt p span{width:82px}.tt i{flex:1;max-width:26px;height:10px;border-radius:3px;background:#fff6e626}.tt .si{background:var(--lime)}.tt .k{align-self:flex-start;min-height:48px}
@@ -175,7 +180,7 @@ small{font-size:13px;opacity:.85}
 .kg{display:flex;gap:8px}.kg .k{text-align:center;padding:6px 10px;font-size:15px}.kg .hot{flex:1;min-width:0;padding:6px 4px;font:400 clamp(15px,1.9vw,20px)/1.1 "Dela Gothic One",Impact,sans-serif}
 #kmw{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:12px;min-height:46px;box-shadow:0 0 0 3px var(--ink);background:var(--lime);color:var(--ink)}#kmw::after{content:' →'}#kmw.torna::after{content:''}#kmw.torna::before{content:'← '}#kmw.chiuso::after{content:''}#kmw.chiuso{filter:grayscale(1) brightness(.85)}
 @media (prefers-reduced-motion:reduce){.carta.via{transition:none}}
-#app.joy #pad :is(#bw,#bj,#bc,#bg),#app.joy #pad #bd:not(.door){display:none}#app.joy #pad button{opacity:.85}#app.joy #pad #ba{right:14px;bottom:14px;width:56px!important;height:56px!important}#app.joy #pad #bb{display:grid;right:80px;bottom:14px;width:56px!important;height:56px!important}#app.joy #pad #bs{right:146px;bottom:14px;width:52px!important;height:52px!important}#app.joy #pad #bs:not([hidden]){display:grid}#app.joy #pad #bd.door{right:212px;bottom:14px;width:52px!important;height:52px!important}#app.joy #pad button::after{content:attr(data-j);position:absolute;left:-4px;top:-4px;min-width:20px;padding:0 4px;border-radius:10px;background:var(--paper);color:var(--ink);font:700 13px/20px Barlow,sans-serif}#app.joy button:focus{outline:4px solid var(--lime);outline-offset:2px}
+#app.joy #pad :is(#bw,#bl,#br,#bj,#bc,#bg),#app.joy #pad #bd:not(.door){display:none}#app.joy #pad button{opacity:.85}#app.joy #pad #ba{right:14px;bottom:14px;width:56px!important;height:56px!important}#app.joy #pad #bb{display:grid;right:80px;bottom:14px;width:56px!important;height:56px!important}#app.joy #pad #bs{right:146px;bottom:14px;width:52px!important;height:52px!important}#app.joy #pad #bs:not([hidden]){display:grid}#app.joy #pad #bd.door{right:212px;bottom:14px;width:52px!important;height:52px!important}#app.joy #pad button::after{content:attr(data-j);position:absolute;left:-4px;top:-4px;min-width:20px;padding:0 4px;border-radius:10px;background:var(--paper);color:var(--ink);font:700 13px/20px Barlow,sans-serif}#app.joy button:focus{outline:4px solid var(--lime);outline-offset:2px}
 .cmr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:7px}.cmr button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 12px;background:var(--plum);color:var(--paper);border:2px solid #0000;border-radius:10px;text-align:left}.cmr span{font-weight:700;color:var(--lime);text-align:right}.cmr .ora{border-color:var(--lime)}#app.edit #pad button{pointer-events:auto;touch-action:none;cursor:grab}#app.edit #pad button.sel{outline:3px solid var(--lime);outline-offset:3px}#app.edit #menu,#app.edit #top{display:none}#edbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(96%,640px);background:#1c0f24e6;border-radius:14px;padding:10px;text-align:center;z-index:6}#edbar p{margin:0 0 8px;font-weight:700;font-size:15px}#edbar div{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}#edbar .k{min-height:40px;padding:4px 12px;font-size:14px}
 </style>
 </head>
@@ -185,7 +190,9 @@ small{font-size:13px;opacity:.85}
 <div id="top"><button id="snd" aria-label="Audio" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="w1" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path id="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="pau" aria-label="Pausa" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></div>
 <div id="crew" hidden></div>
 <div id="pad" hidden>
-<button id="bw" aria-label="Joypad: muoviti"><span><i></i><svg viewBox="0 0 100 100"><path d="M50 5l6 8H44zM50 95l6-8H44zM5 50l8-6v12zM95 50l-8-6v12z"/></svg></span></button>
+<button id="bw" aria-label="Joypad: muoviti"><span><i></i><svg viewBox="0 0 100 100"><path class="u" d="M50 6l9 11H41z"/><path class="d" d="M50 94l9-11H41z"/><path class="l" d="M6 50l11-9v18z"/><path class="r" d="M94 50l-11-9v18z"/></svg></span></button>
+<button id="bl" aria-label="Sinistra"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg></button>
+<button id="br" aria-label="Destra"><svg viewBox="0 0 24 24"><path d="M8 4v16l11-8z"/></svg></button>
 <button id="bd" aria-label="Nasconditi o scendi"><svg viewBox="0 0 24 24"><path d="M4 8h16l-8 11z"/></svg><svg class="dr" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 5v14h8V5zM13 11h2v3h-2z" fill-rule="evenodd"/></svg></button>
 <button id="bj" aria-label="Salta"><svg viewBox="0 0 24 24"><path d="M12 3l9 10h-5v8H8v-8H3z"/></svg></button>
 <button id="bb" aria-label="Colpisci"><canvas width="92" height="92"></canvas><em hidden></em></button>
@@ -592,7 +599,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='1076597424';
+const VERSIONE='452942724';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -2352,10 +2359,12 @@ const EN={
 "Rigioca":"Replay",
 "Comandi":"Controls",
 "Joypad":"Joypad",
-"Muoviti. Giù vale come il tasto giù. Sulla tastiera: frecce, oppure A e D.":"Move. Down works like the down button. On the keyboard: arrows, or A and D.",
+"Frecce":"Arrows",
+"Per muoversi":"Movement",
+"Muoviti. Giù vale come il tasto giù. Preferite le frecce? Opzioni, Personalizza comandi. Sulla tastiera: frecce, oppure A e D.":"Move. Down works like the down button. Prefer arrows? Options, Customize controls. On the keyboard: arrows, or A and D.",
 "Sul telefono giri il joypad dove vuoi. Spari da solo, il salto è la piroetta.":"On the phone, push the joypad wherever you want. You shoot automatically, jump is the barrel roll.",
 "Combo nel PvP":"PvP combos",
-"Su e pugno: lo mandi in alto. In aria, giù e pugno: lo schiacci a terra. Giù mentre corri: scivolata.":"Up and punch: you launch them. In the air, down and punch: you slam them down. Down while running: slide.",
+"Su e pugno: lo mandi in alto. In aria, giù e pugno: lo schiacci a terra. Giù mentre corri: scivolata. Senza joypad lo mandi in alto con giù e pugno da fermo.":"Up and punch: you launch them. In the air, down and punch: you slam them down. Down while running: slide. Without the joypad, launch them with down and punch while standing still.",
 "Frecce":"Arrows",
 "Muoviti. Tasti A e D.":"Move. A and D keys.",
 "Freccia su":"Up arrow",
@@ -4492,7 +4501,7 @@ function corpo(o,p){
   const tiro=calm?.6:clamp(Math.sin(t*1.100)*2.200,0,1);if(posa==='fuma')bl=[S,17-tiro*2,sh+7-tiro*16,1];if(posa==='chiavi')bl=[S,18,sh+6,1];
   if(p.wep||p.cup||p.mic&&posa!=='mic')if(!p.lift&&!p.x&&!p.dance&&!ar&&!p.gira)bv=[-S+2,12+D*.5+(run?s*-2:0),sh+11,-1];
   if(p.hit)bv=[-S+2,20+D*.6,sh+1,-1];
-  if(p.pugno){const e=tiraPugno(p.pugno),cx=Math.max(0,-e),av=Math.max(0,e);bv=[-S+2+av*5,12+D*.5-cx*30+av*(21+D*.3),sh+11-cx*16-av*(p.alto?17:10),-1];bl=[S,9+D*.5,sh+4,1]}
+  if(p.pugno){const e=tiraPugno(p.pugno),cx=Math.max(0,-e),av=Math.max(0,e);bv=[-S+2+av*5,12+D*.5-cx*30+av*(21+D*.3),sh+11-cx*16-av*(p.alto?17:10),-1];if(p.verso===1)bv=[-S+5+av*4,14+D*.5-cx*12+av*7,sh+15+cx*6-av*44,-1];if(p.verso===2)bv=[-S+2+av*4,13+D*.5-cx*8+av*8,sh+8-cx*26+av*20,-1];bl=[S,9+D*.5,sh+4,1]}
   if(p.sb)bv=[-S+2,...schiaffo(p.sb,sh),-1];
   const ge=p.gesto&&fermo&&g1<.6&&!p.hit&&!p.sb&&!p.lift&&!p.dance&&!p.x&&!p.kick&&!p.wep&&!p.cup?p.gesto:'';if(ge){const q=mani(ge,p.ga||0,S,D,sh);if(q){if(q[0])bl=q[0];bv=q[1]}}
   const aw=5.800*Math.min(1.500,b),la=(9.300+sa)*(p.lift?1.480:1),lb=p.pugno?16.500+sa:p.hit||p.sb?13.600+sa:la;
@@ -9070,7 +9079,7 @@ function pvVuole(){const e=$('pvv');if(!e||!PV)return;const V=[...IN.G.values()]
 {const r0=IN_ACT.rivincita,s0=IN_ACT.sala;IN_ACT.rivincita=()=>{if(!PV)return r0();if(IN.capo)return pvInizia(1);IN.pt=salaChi();inBattiSubito();pvVuole()};IN_ACT.sala=()=>{const era=PV;pvVia();if(era){attract();IN.pt=''}s0()}}
 IN_ACT.comincia=()=>{if(IN.capo&&salaOk()&&SALA[salaSc()[0]].mappe&&!salaMancano().length)pvInizia()};
 // ---- comandi ----
-function pvTasto(k){const b=PV.b;if(!b||b.out||PV.s.ph==='via'||PV.s.ph==='fine')return;if(k==='a')return pvAbilita(b);if(k==='j'){inp.j=1;b.buf=.13}if(k==='b'&&b.cd<=0&&b.st<=0&&!(b.fr>0)&&!b.cul&&!(b.ape>0)&&!(b.sca>0)&&!(b.url>0)){const dr=(inp.r?1:0)-(inp.l?1:0);if(dr)b.d=dr;if(b.arm?.k==='gun'&&!inp.d&&!inp.u)return pvSpara(b);b.pu=PUGNO;b.mod=inp.u?1:inp.d?b.on>=0?b.sl>0?0:1:2:0;b.cd=.36;b.presi=new Set();b.alt=!b.alt;if(b.on<0)b.vx+=b.d*70;b.sl=0;sfx.vuoto?.()}}
+function pvTasto(k){const b=PV.b;if(!b||b.out||PV.s.ph==='via'||PV.s.ph==='fine')return;if(k==='a')return pvAbilita(b);if(k==='j'){inp.j=1;b.buf=.13}if(k==='b'&&b.cd<=0&&b.st<=0&&!(b.fr>0)&&!b.cul&&!(b.ape>0)&&!(b.sca>0)&&!(b.url>0)){const dr=(inp.r?1:0)-(inp.l?1:0);if(dr)b.d=dr;const mira=jpMira();if(b.arm?.k==='gun'&&!mira)return pvSpara(b);b.pu=PUGNO;b.mod=mira===1?1:mira?b.on>=0?b.sl>0?0:1:2:0;b.cd=.36;b.presi=new Set();b.alt=!b.alt;if(b.on<0)b.vx+=b.d*70;b.sl=0;sfx.vuoto?.()}}
 // ---- il corpo ----
 function pvMuovi(b,dt){const A=PV.A,T=pvT(salaIo()),fermo=PV.s.ph==='via'||b.st>0||b.fr>0,dir=fermo?0:(inp.r?1:0)-(inp.l?1:0);
   for(const k of['buf','pu','cd','st','inv','co','mu','sl','slc','gb','acd','fr','len','imm','sca','cal','ape','url','mic','eli','vl','mc'])b[k]=Math.max(0,(b[k]||0)-dt);if(b.out){b.ot=(b.ot||0)+dt;return}if(b.on>=0){const l=A.linee[b.on];if(l.no){b.on=-1;b.co=.05;b.vy=0}else if(l.dx)b.x+=l.dx}
@@ -9088,6 +9097,8 @@ function pvMuovi(b,dt){const A=PV.A,T=pvT(salaIo()),fermo=PV.s.ph==='via'||b.st>
   else{b.vy=Math.min(760,b.vy+(b.vy<0?1500:PV_G)*dt);if(M&&b.st<=0&&!b.cul&&dir!==M&&b.vy>(dir===-M?95:150))b.vy=dir===-M?95:150;b.y+=b.vy*dt;
     if(b.vy>=0)A.linee.forEach((l,i)=>{if(b.on>=0||l.no||l===b.giu||b.x<l[0]||b.x>l[2])return;const Y=pvY(l,b.x),Y0=pvY(l,clamp(x0+(l.dx||0),l[0],l[2]));if(y0<=Y0+5&&b.y>=Y){b.y=Y;b.on=i;if(b.vy>330)puff(b.x,Y,8);b.vy=0;b.sal=0;if(b.cul)pvCulata(b)}})}
   if(b.on<0&&!(A.sfonda&&b.vl>0&&Math.abs(b.vx)>260))for(const[mx,my,mw,mh]of A.muri)if(b.y>my+10&&b.x+12>mx&&b.x-12<mx+mw&&(!mh||b.y-46<my+mh)){if(mh&&b.vy<0&&y0-46>=my+mh-3){b.y=my+mh+46;b.vy=0;continue}const s=x0<mx+mw/2?-1:1;b.x=s<0?mx-12:mx+mw+12;if(b.vx*s<0)b.vx*=b.st>0?-.35:0}
+  // se il su arriva un attimo dopo il pugno, prima che il braccio parta, il colpo va in alto lo stesso
+  if(b.mod===0&&b.pu>PUGNO*.75&&inp.u)b.mod=1;
   // il pugno conta quando il braccio è steso
   if(b.pu>0&&b.pu<PUGNO*.75&&b.pu>PUGNO*.2&&b.st<=0)b.mod===1?pvCerca(b.presi,(dx,dy)=>dx>-24&&dx<50&&dy<16&&dy>-92,3):b.mod===2?pvCerca(b.presi,(dx,dy)=>dx>-26&&dx<46&&dy>-16&&dy<78,4):pvCerca(b.presi,(dx,dy)=>dx>-8&&dx<62&&Math.abs(dy)<46,b.on<0?1:0);
   if(b.sl>0)pvCerca(b.presS,(dx,dy)=>Math.abs(dx)<=34&&Math.abs(dy)<=28,2);
@@ -9110,8 +9121,8 @@ function pvDisegna(){if(pvAttesa())return pvAttesaDisegna();const A=PV.A,s=PV.s,
   if(!PV.bg||PV.bg.width!==cv.width||PV.bg.height!==cv.height){PV.bg=document.createElement('canvas');PV.bg.width=cv.width;PV.bg.height=cv.height;const o=c;c=PV.bg.getContext('2d');try{c.setTransform(q*V.k,0,0,q*V.k,q*V.x,q*V.y);A.sfondo(-V.x/V.k-2,-V.y/V.k-2,A.w+V.x/V.k+2)}finally{c=o}}
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(PV.bg,0,0);c.setTransform(q*V.k,0,0,q*V.k,q*(V.x+rnd(-j,j)),q*(V.y+rnd(-j,j)));A.sopra();
   const omo=(id,b,w,io)=>{if(b.out&&(pvLato(b.xv??b.x)||A.steso?.(b,w)))return;c.save();c.translate(b.x,b.y);if(b.out){c.translate(-b.d*20,0);c.rotate(-b.d*1.45);c.scale(b.d,1);person(LOOK[w],{t:clock,x:1});c.restore();for(let i=0;i<3;i++){const a=clock*4+i*2.1;star(b.x+b.d*22+Math.cos(a)*18,b.y-30+Math.sin(a)*5,5,'#ffc63d',a)}return}
-    dot(0,b.on||b.on===0?1:3,15,'#00000045',b.on>=0&&b.on!==false?3.5:2);c.scale(b.d,1);if(b.st)c.rotate(-.28);if(b.sl){c.rotate(-.5);c.translate(-3,1)}const su=io?b.on>=0:b.on,PU=b.pu>0?1-b.pu/PUGNO:0;if(PU)c.translate(tiraPugno(PU)*6,0);const sk=b.arm?.k==='skate'&&!b.st&&!(b.ape>0);if(sk){skate(0,-3,.9);c.translate(0,-12)}if(pvPosa(b,w)){c.restore();return pvSopraTesta(b,w)}
-    person(LOOK[w],{pugno:PU,alto:b.alt,ph:b.ph,run:Math.abs(b.vx)>25&&su&&!b.duck&&!b.sl&&!sk?1:0,sk,wep:b.arm?.k==='gun'&&!PU&&!b.duck?'gun':0,sci:!!b.sl,air:!su,duck:b.duck,vola:su?0:clamp(b.vy/520,-1,1)||.01,t:clock,x:b.st||b.fr>0?1:0,...pvFaccia(b,w)});c.restore();pvSopraTesta(b,w)};
+    dot(0,b.on||b.on===0?1:3,15,'#00000045',b.on>=0&&b.on!==false?3.5:2);c.scale(b.d,1);if(b.st)c.rotate(-.28);if(b.sl){c.rotate(-.5);c.translate(-3,1)}const su=io?b.on>=0:b.on,PU=b.pu>0?1-b.pu/PUGNO:0;if(PU){const e=tiraPugno(PU);b.mod===1?c.translate(e*2,-Math.max(0,e)*5):c.translate(e*6,0)}const sk=b.arm?.k==='skate'&&!b.st&&!(b.ape>0);if(sk){skate(0,-3,.9);c.translate(0,-12)}if(pvPosa(b,w)){c.restore();return pvSopraTesta(b,w)}
+    person(LOOK[w],{pugno:PU,verso:b.mod,alto:b.alt,ph:b.ph,run:Math.abs(b.vx)>25&&su&&!b.duck&&!b.sl&&!sk?1:0,sk,wep:b.arm?.k==='gun'&&!PU&&!b.duck?'gun':0,sci:!!b.sl,air:!su,duck:b.duck,vola:su?0:clamp(b.vy/520,-1,1)||.01,t:clock,x:b.st||b.fr>0?1:0,...pvFaccia(b,w)});c.restore();pvSopraTesta(b,w)};
   for(const[id,q]of PV.scie||[])if(q.length>2){const n=q.length,L=[],R=[];q.forEach(([x,y],i)=>{const p=q[Math.max(0,i-1)],z=q[Math.min(n-1,i+1)],dx=p[0]-z[0],dy=p[1]-z[1],m=Math.hypot(dx,dy)||1,r=11*(1-i/(n-1));L.push(x-dy/m*r,y+dx/m*r);R.unshift(x+dy/m*r,y-dx/m*r)});c.globalAlpha=.6;poly(id===IN.id?'#c8f04a':pvCol(id),...L,...R);c.globalAlpha=1}
   const N=[];for(const id of s.gi){if(id===IN.id)continue;const g=IN.G.get(id),o=g?.pvp;if(!o?.r)continue;const w=g.io||'valerio',r=inVesti(g,w),b={...o.r,xv:o.q.x,x:o.x,y:o.y,pu:o.pu,ot:o.ot};try{omo(id,b,w,0)}finally{r()}if(!b.out)N.push([id,o.x,o.y-(b.duck?48:hgt(w)+26)])}
   if(PV.b){const w=salaIo(),b=PV.b;if(!(b.inv>0&&Math.floor(clock*16)%2)||b.out)omo(IN.id,b,w,1);if(!b.out){const y=b.y-(b.duck?48:hgt(w)+26);N.push([IN.id,b.x,y]);if(s.ph==='via')poly('#c8f04a',b.x-9,y-24,b.x+9,y-24,b.x,y-12)}}
@@ -11020,27 +11031,31 @@ const SEGNI1=()=>[
  [24,1190,mapSegnoG(1290,1200,S_CASTELLO,.86)],[24,1290,mapSegnoG(1110,1300,S_ALBERO_MORTO,1)],[24,1230,mapSegnoG(1530,1215,S_ALBERO_MORTO,.8,1)],
  [24,1330,mapSegnoG(1390,1345,'<rect x="-32" y="-20" width="64" height="20" fill="#c8303a"/><path d="M-12-20V-40H12V-20" fill="#8a5a34"/><circle cy="-54" r="16" fill="#8a5a34"/>',.85)],
 ];
-// ---------- Il joypad sullo schermo: al posto delle frecce, otto direzioni ----------
-// Sta al suo posto in basso (#bw, si sposta da Personalizza comandi). Toccandolo si va subito da quella parte;
-// toccando altrove nella sua metà dello schermo viene lui sotto al dito. Su serve nel PvP (colpo in alto) e in volo.
-const JP={id:null,x:0,y:0,R:60,l:0,r:0,u:0,d:0};
-const jpTolto=()=>{const b=$('bw').getBoundingClientRect();return !b.width};
+// ---------- Il joypad sullo schermo: otto direzioni ----------
+// Resta fermo nel suo angolo (#bw, si sposta da Personalizza comandi). Toccandolo si va subito da quella parte; se il pollice
+// si appoggia altrove nella sua metà, conta quanto si muove da lì: il disegno non gli va mai dietro. Su serve nel PvP e in volo.
+// Chi preferisce le frecce le sceglie in Personalizza comandi (CMD.touch.modo): in volo la leva serve comunque a tutti.
+const JP={id:null,x:0,y:0,R:60,l:0,r:0,u:0,d:0,tu:-1e4,tg:-1e4};
+const jpTolto=()=>!$('bw').getBoundingClientRect().width;
 // quello che dice il joypad va nei comandi del gioco; il tasto giù a destra continua a valere per conto suo
-function jpScrivi(){inp.l=JP.l;inp.r=JP.r;inp.d=JP.d||[...FG.values()].some(f=>f.B&&f.B[1]==='d')?1:0;inp.u=PV?JP.u:0}
-function jpZero(){JP.id=null;JP.l=JP.r=JP.u=JP.d=0;inp.ax=inp.ay=0;const b=$('bw');b.classList.remove('giu');b.firstElementChild.style.transform='';b.firstElementChild.firstElementChild.style.transform=''}
+function jpScrivi(){inp.l=JP.l;inp.r=JP.r;inp.d=JP.d||[...FG.values()].some(f=>f.B&&f.B[1]==='d')?1:0;inp.u=PV?JP.u:0;const b=$('bw').classList;for(const k of'lrud')b.toggle(k,!!JP[k])}
+function jpZero(){JP.id=null;JP.l=JP.r=JP.u=JP.d=0;JP.tu=JP.tg=-1e4;inp.ax=inp.ay=0;const b=$('bw');b.classList.remove('giu','l','r','u','d');b.querySelector('i').style.transform=''}
 // vero se questo dito lo prende il joypad
-function jpPrende(e){if(JP.id!==null||jpTolto())return false;const[x,y]=loc(e),W=app.clientWidth,H=app.clientHeight,b=$('bw'),R=b.getBoundingClientRect().width/2,[hx,hy]=centroTasto(b),vicino=Math.hypot(x-hx,y-hy)<R*1.35,parte=L.arc?.6:.5;
+function jpPrende(e){if(JP.id!==null||jpTolto())return false;const[x,y]=loc(e),W=app.clientWidth,H=app.clientHeight,b=$('bw'),R=b.getBoundingClientRect().width/2,[hx,hy]=centroTasto(b),vicino=Math.hypot(x-hx,y-hy)<R*1.3,parte=L.arc?.6:.5;
   if(!vicino&&!(hx<W/2?x<W*parte:x>W*(1-parte)))return false;
-  JP.id=e.pointerId;JP.R=R;JP.x=vicino?hx:clamp(x,R*.8,W-R*.8);JP.y=vicino?hy:clamp(y,R*.8,H-R*.8);
-  const k=R*2/b.offsetWidth||1;b.classList.add('giu');b.firstElementChild.style.transform=`translate(${(JP.x-hx)/k}px,${(JP.y-hy)/k}px)`;JP.k=k;jpMuovi(x,y);return true}
-function jpMuovi(x,y){let dx=x-JP.x,dy=y-JP.y,m=Math.hypot(dx,dy);const R=JP.R;
-  // se il dito scappa lontano il centro lo segue di nascosto: per girarsi non serve tornare tutto indietro
-  if(!L.arc&&m>R*1.4){const q=1-R*1.4/m;JP.x+=dx*q;JP.y+=dy*q;dx*=1-q;dy*=1-q;m=R*1.4}
-  const s=m||1,g=Math.min(m,R*.62)/JP.k,X=dx/s,Y=dy/s;$('bw').firstElementChild.firstElementChild.style.transform=`translate(${X*g}px,${Y*g}px)`;
-  if(L.arc){const v=m<6?0:Math.min(1,m/(R*.6));inp.ax=X*v;inp.ay=Y*v;return}
-  // di lato fino a 67 gradi, su e giù da 37 in poi: in mezzo valgono tutti e due
-  const via=m>R*.22,forte=m>R*.4;JP.l=via&&X<-.38?1:0;JP.r=via&&X>.38?1:0;JP.d=forte&&Y>(JP.d?.5:.6)?1:0;JP.u=forte&&Y<(JP.u?-.5:-.6)?1:0;jpScrivi()}
-function jpLascia(){jpZero();jpScrivi()}
+  // in volo il centro non si sposta: se il dito è vicino al bordo gli si lascia lo spazio per tirare da tutte le parti
+  const m=L.arc?R*.7:0;JP.id=e.pointerId;JP.R=R;JP.k=R*2/b.offsetWidth||1;JP.x=vicino?hx:clamp(x,m,W-m);JP.y=vicino?hy:clamp(y,m,H-m);b.classList.add('giu');jpMuovi(x,y);return true}
+function jpMuovi(x,y){let dx=x-JP.x,dy=y-JP.y,m=Math.hypot(dx,dy);const R=JP.R,C=R*.62;
+  // oltre la corsa del pomello il centro segue il dito: per girarsi basta tornare indietro di poco
+  if(!L.arc&&m>C){const q=1-C/m;JP.x+=dx*q;JP.y+=dy*q;dx*=1-q;dy*=1-q;m=C}
+  const s=m||1,g=Math.min(m,C)/JP.k,X=dx/s,Y=dy/s;$('bw').querySelector('i').style.transform=`translate(${X*g}px,${Y*g}px)`;
+  if(L.arc){const v=m<5?0:Math.min(1,m/(R*.55));inp.ax=X*v;inp.ay=Y*v;return}
+  // di lato fino a 67 gradi. Su e giù non partono per sbaglio correndo, ma una volta presi si tengono più facilmente
+  const via=m>R*.13,u0=JP.u,d0=JP.d;JP.l=via&&X<-.38?1:0;JP.r=via&&X>.38?1:0;JP.d=m>R*.28&&Y>(d0?.45:.64)?1:0;JP.u=m>R*.22&&Y<(u0?-.32:-.45)?1:0;
+  const t=performance.now();if(u0&&!JP.u)JP.tu=t;if(d0&&!JP.d)JP.tg=t;jpScrivi()}
+function jpLascia(){const u=JP.u,d=JP.d,t=performance.now();jpZero();if(u)JP.tu=t;if(d)JP.tg=t;jpScrivi()}
+// il pollice che colpisce arriva spesso un attimo dopo che l'altro ha già mollato: la mira appena lasciata vale ancora
+const jpMira=()=>{const t=performance.now();return inp.u?1:inp.d?2:t-JP.tu<150&&JP.tu>=JP.tg?1:t-JP.tg<150?2:0};
 // ---------- Quadro ----------
 const LIP={gondola:1,plat:1,wood:1,tray:1,swing:1,seesaw:1,ramp:1,crate:1,bin:1,jersey:1,kiosk:1,toy:1,safe:1,block:1,muro:1,impal:1,fun:1,belt:1,nuv:1,camino:1,pietra:1,rail:1,balc:1,stall:1,table:1,omb:1,roof:1,str:1,ramo:1,sagra:1,disco:1};
 function drawSolid(s,p){drawSolid0(s,p);if(LIP[s.t]&&!s.gone&&s.x<cx+VW&&s.x+s.w>cx)lip(s.x,s.y+(s.sq||0)*8,s.w)}
@@ -11171,7 +11186,7 @@ function hud(){
 }
 function wrap(t,w){const o=[];let l='';for(const k of t.split(' ')){if(c.measureText(l+' '+k).width>w&&l){o.push(l);l=k}else l+=(l?' ':'')+k}o.push(l);return o}
 // ---------- Schermate ----------
-const PB0=['bw','bd','bj','bb','ba','bc','bs','bg'].map(i=>[i]),FG0=()=>{try{FG.clear();jpZero()}catch{}};
+const PB0=['bw','bl','br','bd','bj','bb','ba','bc','bs','bg'].map(i=>[i]),FG0=()=>{try{FG.clear();jpZero()}catch{}};
 const dripSave=()=>store.set('drip',JSON.stringify(drip));
 function leggiDrip(){drip={o:{},w:{},pt:0,v:2};try{const d=JSON.parse(store.get('drip')||'null');if(d&&(d.own||d.o)){drip=sistemaDrip(d);if(d.v!==2)dripSave()}}catch{}for(const i of[4,9])if((()=>{try{return JSON.parse(store.get('rec')||'{}')[i]}catch{}})())regala(PREMIO[i]);dressAll()}leggiDrip();
 for(const d of DRIP)if((d.s==='boss'||d.s==='ele')&&CREW.some(w=>miei(w).includes(d.id)))regala(d.id);
@@ -11220,7 +11235,7 @@ function start(i){battCorsa=0;scordaCorsa();const D=LEVELS[i];$('info').classLis
 function finish(){if(IN.on&&!inArrivo())return;const capNuovo=lvl%5===4&&!capFinito(capDi(lvl));run.fatto=1;scordaCorsa();conta(0);$('info').classList.remove('pieno');sfx.win();run.got=P.got;const last=lvl===4,fine=lvl===24,cap=lvl%5===4,sc=punti();
   talk(LEVELS[lvl].outro,()=>{if(last){done=true;store.set('done','1')}best=Math.max(best,Math.min(ULTIMO,lvl+1));prog=Math.max(prog,Math.min(ULTIMO,lvl+1));if(fine)store.set('fin','1');store.set('prog',prog);store.set('best',best);if(lvl===9)store.set('fin2','1');const premio=PREMIO[lvl]&&regala(PREMIO[lvl])?DRIP.find(d=>d.id===PREMIO[lvl]).n:'';const elegante=lvl===14&&!miei('valerio').includes('ele');if(lvl===14)for(const w of CREW)if(!miei(w).includes('ele'))miei(w).push('ele');const nuovo=record(lvl,sc);salvaSegrete();const md=assegna(),sfd=segnaTempo();sc.paga=paga(sc);sc.nota=notaDieci();segnaPrese();drip.pt+=sc.paga;dripSave();state='win';const t=Math.round(run.t);
     pan(`<h2>${fine?'Fine. Forse.':cap&&lvl>4?nomeCap(capDi(lvl))+' chiuso':last?(hard?'Avete battuto pure il Maresciallo cattivo':'Luca è libero, la panetta pure'):'Livello superato'}</h2>${scontrino(sc,nuovo)}${sfd}${mancate(md)}${premio?'<p><b>Sbloccato l’outfit del boss: '+premio+'</b>, per tutti i personaggi. Lo trovate nel guardaroba, alla voce Boss.</p>':''}${elegante?'<p><b>Sbloccati i completi eleganti</b>, uno per ogni personaggio. Li trovate nel guardaroba, alla voce Elegante.</p>':''}${commento(sc.g)}${capNuovo?`<p><b>Sbloccato il Maresciallo per il ${lvl<25?'':'mondo 2, '}capitolo ${capDi(lvl)%5+1}</b>: sbirri più svegli, boss più cattivi, punti doppi e monete di nuovo da 1 euro. Si accende dal menu o dalla mappa.</p>`:''}<div class="row">${fine||lvl===ULTIMO?'':`<button class="k hot" data-a="next">${cap?nomeCap(capDi(lvl)+1):'Prossimo livello'}</button>`}<button class="k lime" data-a="drip">Guardaroba</button><button class="k" data-a="sfd">Sfida gli amici</button><button class="k" data-a="again">Rigioca</button><button class="k" data-a="menu">Menu</button></div>`);face($('info').querySelector('.mg canvas'),'miss',{happy:1},'#7a1f4a');disegnaMancate();if(IN.on)inFine()},{i:lvl,q:'outro'})}
-const HELP=`<h2>Comandi</h2><div class="cards"><p style="display:block"><b>Joypad</b>Muoviti. Giù vale come il tasto giù. Sulla tastiera: frecce, oppure A e D.</p><p style="display:block"><b>Freccia su</b>Salta. Più tieni premuto, più sali. Spazio.</p><p style="display:block"><b>Freccia giù</b>Mentre corri: scivolata. Tenuta premuta con una direzione: cammini accovacciato. Da fermo ti nascondi, entri nelle porte, scendi da una pedana. Sul telefono è accanto al salto: scivola col pollice da uno all’altro e fai il salto lungo. Tasto S.</p><p style="display:block"><b>Muro</b>In aria contro un palazzo ti aggrappi: salta e voli verso l’altra parete.</p><p style="display:block"><b>Pugno</b>Colpisci o usi l’arma che hai in mano. In aria è un affondo in avanti. Tasto J.</p><p style="display:block"><b>Freccia a terra</b>Lasci l’arma dove sei e poi la riprendi. Con lo skate scendi, e risali quando vuoi. Tasto G.</p><p style="display:block"><b>Fulmine</b>L’abilità del personaggio. Tasto K.</p><p style="display:block"><b>Faccia</b>Passi all’amico successivo, o tocca la sua faccia in alto. Tasti Q e 1-8.</p><p style="display:block"><b>Volume</b>In Opzioni o in Pausa, oppure tasti + e -.</p><p style="display:block"><b>Volo e guida</b>Sul telefono giri il joypad dove vuoi. Spari da solo, il salto è la piroetta.</p><p style="display:block"><b>Combo nel PvP</b>Su e pugno: lo mandi in alto. In aria, giù e pugno: lo schiacci a terra. Giù mentre corri: scivolata.</p><p style="display:block"><b>Bordo giallo-verde</b>Lì sopra si salta, sempre.</p></div><h2>Oggetti</h2><div class="cards" id="its"></div><div class="row"><button class="k hot" data-a="opz">Indietro</button></div>`;
+const HELP=`<h2>Comandi</h2><div class="cards"><p style="display:block"><b>Joypad</b>Muoviti. Giù vale come il tasto giù. Preferite le frecce? Opzioni, Personalizza comandi. Sulla tastiera: frecce, oppure A e D.</p><p style="display:block"><b>Freccia su</b>Salta. Più tieni premuto, più sali. Spazio.</p><p style="display:block"><b>Freccia giù</b>Mentre corri: scivolata. Tenuta premuta con una direzione: cammini accovacciato. Da fermo ti nascondi, entri nelle porte, scendi da una pedana. Sul telefono è accanto al salto: scivola col pollice da uno all’altro e fai il salto lungo. Tasto S.</p><p style="display:block"><b>Muro</b>In aria contro un palazzo ti aggrappi: salta e voli verso l’altra parete.</p><p style="display:block"><b>Pugno</b>Colpisci o usi l’arma che hai in mano. In aria è un affondo in avanti. Tasto J.</p><p style="display:block"><b>Freccia a terra</b>Lasci l’arma dove sei e poi la riprendi. Con lo skate scendi, e risali quando vuoi. Tasto G.</p><p style="display:block"><b>Fulmine</b>L’abilità del personaggio. Tasto K.</p><p style="display:block"><b>Faccia</b>Passi all’amico successivo, o tocca la sua faccia in alto. Tasti Q e 1-8.</p><p style="display:block"><b>Volume</b>In Opzioni o in Pausa, oppure tasti + e -.</p><p style="display:block"><b>Volo e guida</b>Sul telefono giri il joypad dove vuoi. Spari da solo, il salto è la piroetta.</p><p style="display:block"><b>Combo nel PvP</b>Su e pugno: lo mandi in alto. In aria, giù e pugno: lo schiacci a terra. Giù mentre corri: scivolata. Senza joypad lo mandi in alto con giù e pugno da fermo.</p><p style="display:block"><b>Bordo giallo-verde</b>Lì sopra si salta, sempre.</p></div><h2>Oggetti</h2><div class="cards" id="its"></div><div class="row"><button class="k hot" data-a="opz">Indietro</button></div>`;
 const ITX={cartina:'Con il filtro fa la canna: invincibile, doppi danni e tutto rallenta',grinder:'La canna dura 15 secondi invece di 9',mask:'Invisibile per 8 secondi',borsello:'Un cuore in più e più colpi',sigarette:'Recuperi un cuore',knife:'Taglia la cintura agli sbirri',gun:'Dodici colpi, nessun rumore',spritz:'Picchi il doppio, ma balla tutto',skate:'Vai veloce, o lo tiri addosso. Con la freccia scendi e risali'};
 const CAPN=['Ridateci la panetta','Fumo negli occhi','Dov’è la 500?','Ridateci Pergia','Volo low cost'];
 // ogni mondo ha cinque capitoli di cinque livelli: i numeri ripartono da 1
@@ -11275,8 +11290,8 @@ function luciTrap(y){const n=L.tr;if(!n)return;const col=['#ff4d8a','#2ec8e0','#
   if(n>1)for(let i=0;i<n*3;i++)dot(cx+VW*(.42+.6*(((i*.137-t*.012*(1+i%3))%1+1)%1)),y+6-(i%3)*5,34+(i%4)*9,'#ffffff12',11);
   if(n>2)for(let i=0;i<(n-2)*5;i++){const u=((t*.09*(1+i%3*.3)+i*.173)%1),x=cx+VW*(.44+.55*((i*.377)%1))+Math.sin(t*1.4+i)*16;c.save();c.translate(x,cy-10+u*(y-cy));c.rotate(Math.sin(t*1.7+i*2)*.7);c.scale(1,.35+.65*Math.abs(Math.cos(t*2.1+i)));box(-11,-6,22,12,'#3f9a5a',1.5);box(-9,-4,18,8,'#8fd06a',1);dot(0,0,2.6,'#2f7a4a');c.restore()}}
 function conferma(a,t){pan('<h2>Sicuri?</h2><p>'+t+' Non si torna indietro.</p><div class="row"><button class="k lime" data-a="zero">No, lascia stare</button><button class="k hot" data-a="'+a+'">Sì, cancella</button></div>');show()}
-const ACT={cmd(){cmdTab=joy?'pad':touch?'touch':'tasti';attesa=null;info('cmd')},ctab(b){cmdTab=b.dataset.x;attesa=null;info('cmd')},cmod(b){attesa=b.dataset.x;info('cmd')},
-creset(){if(cmdTab==='tasti'){CMD.tasti={};cmdTasti()}else if(cmdTab==='pad')CMD.pad={};else CMD.touch={pos:{},scala:{},tutti:1,opac:1};attesa=null;cmdSalva();info('cmd')},cedit(){edita(true)},zero(){state='info';schermo='';$('info').classList.remove('pieno');pan('<h2>Riparti da 0</h2><p>Scegli cosa azzerare. Prima di cancellare vi chiedo conferma.</p><div class="row"><button class="k lime" data-a="czp">Punti e vestiti a 0</button><button class="k hot" data-a="czt">Tutto da capo, livelli compresi</button><button class="k" data-a="opz">Lascia stare</button></div><p>Adesso avete <b>'+drip.pt+'</b> punti e '+(q=>q+(q===1?' vestito':' vestiti'))(Object.values(drip.o).flat().length)+'.</p>');show()},
+const ACT={cmd(){cmdTab=joy?'pad':touch?'touch':'tasti';attesa=null;info('cmd')},ctab(b){cmdTab=b.dataset.x;attesa=null;info('cmd')},cmod(b){attesa=b.dataset.x;info('cmd')},cmuo(b){CMD.touch.modo=b.dataset.x;cmdSalva();FG0();touchApplica();info('cmd')},
+creset(){if(cmdTab==='tasti'){CMD.tasti={};cmdTasti()}else if(cmdTab==='pad')CMD.pad={};else{CMD.touch={pos:{},scala:{},tutti:1,opac:1,modo:CMD.touch.modo};touchApplica()}attesa=null;cmdSalva();info('cmd')},cedit(){edita(true)},zero(){state='info';schermo='';$('info').classList.remove('pieno');pan('<h2>Riparti da 0</h2><p>Scegli cosa azzerare. Prima di cancellare vi chiedo conferma.</p><div class="row"><button class="k lime" data-a="czp">Punti e vestiti a 0</button><button class="k hot" data-a="czt">Tutto da capo, livelli compresi</button><button class="k" data-a="opz">Lascia stare</button></div><p>Adesso avete <b>'+drip.pt+'</b> punti e '+(q=>q+(q===1?' vestito':' vestiti'))(Object.values(drip.o).flat().length)+'.</p>');show()},
 czp(){conferma('zp','Perdete i '+drip.pt+' punti e tutti i vestiti. I livelli restano.')},czt(){conferma('zt','Perdete punti, vestiti, record, monete segrete, medaglie, mimetiche e la partita salvata. Si riparte dal livello 1.')},opz(){info('opz')},lin(){cambiaLingua(lingua==='it'?'en':'it');info('opz')},help(){info('help')},cre(){info('cre')},
 zp(){monDaCapo();drip={o:{},w:{},pt:0,v:2};dressAll();dripSave();sfx.lever();info('drip')},zt(){drip={o:{},w:{},pt:0,v:2};rec={};azzeraCol();store.set('rec','{}');MAPPA.azzera();banda=[];store.set('banda','');scordaCorsa();dressAll();dripSave();prog=best=0;done=hard=false;duri.clear();keep=null;for(const k of['prog','best'])store.set(k,0);for(const k of['done','hard','fin','fin2'])store.set(k,'0');store.set('duro','');sfx.lever();menu()},drip(){state==='win'?vestitiFine():info('drip')},col(){colT='ob';info('col')},play(){IN.on&&IN.giro?inPronto():go('play')},next(){const da=lvl;if(!L.menu)attract();state='info';schermo='map';MAPPA.apri(da)},canz(){cambiaMusica();info('opz')},gra(){cambiaGrafica();info('opz')},sfd(){colT='s';sfV='';sfMsg='';state==='win'?sfidaFine():info('col')},voci(){vociSi=!vociSi;store.set('voci',vociSi?'1':'0');info('opz')},liv(){MAPPA.apriTutti(!MAPPA.tutti());info('opz')},again(){start(lvl)},menu,back(){if(fineLiv)return tornaFine();if(IN.on&&IN.veste){IN.veste=0;inStanzaUI(1);return inBattiSubito()}go('menu')},mgo(){MAPPA.gioca()},corsa(){carica(continua)},resume(){go('play')},retry(){load(lvl,keep);go('play')}};
 $('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wake();if(b.dataset.v)return volume(b.dataset.v);if(b.dataset.m)return mg&&(b.dataset.m==='esci'?esciMini():MINI[mg.k].premi(b.dataset.m));if(b.dataset.k||b.dataset.z)return MAPPA.click(b);if(b.dataset.c)return colClick(b.dataset.c);if(b.dataset.g)return guardaClick(b.dataset.g);ACT[b.dataset.a]?.(b)});
@@ -11294,7 +11309,7 @@ $('lift').addEventListener('click',e=>{const b=e.target.closest('button');if(b)l
 // ---------- Comandi ----------
 const press=k=>{if(state!=='play')return;if(PV)return pvTasto(k);if(L.arc&&(k==='j'||k==='b'))return arcRoll();if(k==='j'){inp.j=1;jb=.13}if(k==='b')attack();if(k==='a')ability();if(k==='c')swap();if(k==='s')smoke();if(k==='g')posaArma()};
 // ogni dito va al pulsante più vicino, così non se ne schiaccia uno per l'altro
-const PB=[['bd','d'],['bj','j'],['bb','b'],['ba','a'],['bc','c'],['bs','s'],['bg','g']],FG=new Map();
+const PB=[['bl','l'],['br','r'],['bd','d'],['bj','j'],['bb','b'],['ba','a'],['bc','c'],['bs','s'],['bg','g']],FG=new Map();
 const vicino=(x,y,only,m=1.7)=>{let B=null;for(const[i,k]of PB){if(only&&!only.includes(k))continue;const r=$(i).getBoundingClientRect();if(!r.width)continue;const d=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/(r.width/2);if(d<m){m=d;B=[i,k]}}return B};
 const giu=B=>{$(B[0]).classList.add('on');if('lrd'.includes(B[1]))inp[B[1]]=1;else press(B[1])},su=B=>{$(B[0]).classList.remove('on');if(![...FG.values()].some(f=>f.B&&f.B[1]===B[1])&&!(B[1]==='d'&&JP.d))inp[B[1]]=0};
 const loc=e=>app.classList.contains('rot')?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
@@ -11304,8 +11319,8 @@ app.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||joy||state!==
 addEventListener('pointermove',e=>{if(e.pointerId===JP.id)return jpMuovi(...loc(e));const f=FG.get(e.pointerId);
   // il pollice è rimasto appoggiato durante una scenetta: il joypad lo riprende
   if(!f){if(e.pointerType==='touch'&&!joy&&state==='play'&&!$('pad').hidden&&!e.target.closest?.('#top,#crew,#lift'))jpPrende(e);return}
-  // il pollice destro rotola da scivolata a salto: così esce il salto lungo
-  if('dj'.includes(f.B[1])){const B=vicino(e.clientX,e.clientY,'dj',.95);if(B&&B[1]!==f.B[1]){const o=f.B;f.B=B;if(o[1]==='d'){giu(B);su(o)}else{su(o);giu(B)}}}});
+  // il pollice sinistro passa tra le due frecce, il destro rotola da scivolata a salto: così esce il salto lungo
+  const G=['lr','dj'].find(g=>g.includes(f.B[1]));if(G){const B=vicino(e.clientX,e.clientY,G,G==='dj'?.95:1.7);if(B&&B[1]!==f.B[1]){const o=f.B;f.B=B;if(o[1]==='d'){giu(B);su(o)}else{su(o);giu(B)}}}});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId===JP.id)return jpLascia();const f=FG.get(e.pointerId);if(!f)return;FG.delete(e.pointerId);su(f.B)});
 const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowDown:'d',KeyS:'d',ArrowUp:'u',KeyW:'u',Space:'j',KeyJ:'b',KeyX:'b',KeyK:'a',KeyC:'a',KeyQ:'c',Tab:'c',KeyE:'s',KeyG:'g',KeyP:'p'};
 // ---------- Comandi su misura: tastiera, controller e tasti sullo schermo ----------
@@ -11444,7 +11459,7 @@ function joyEtichette(){for(const[i,k]of[['bb','b'],['ba','a'],['bs','s'],['bd',
 function cmdScheda(){
   const tab=[['touch','Sullo schermo'],['tasti','Tastiera'],['pad','Controller']].map(([k,n])=>`<button class="k" data-a="ctab" data-x="${k}" aria-selected="${cmdTab===k}">${n}</button>`).join('');
   let corpo;
-  if(cmdTab==='touch')corpo='<p>Spostate ogni tasto dove vi torna comodo, ingranditelo, rendetelo più trasparente o mettete tutto per mancini.</p><div class="row"><button class="k lime" data-a="cedit">Sistema i tasti</button></div>';
+  if(cmdTab==='touch')corpo='<div class="cmv" role="group" aria-label="Per muoversi">'+[['joypad','Joypad','<circle cx="28" cy="24" r="21" fill="#1c0f24" stroke="#fff6e680" stroke-width="2"/><circle cx="33" cy="20" r="10" fill="#fff6e6"/>'],['frecce','Frecce','<circle cx="14" cy="24" r="13" fill="#1c0f24"/><circle cx="42" cy="24" r="13" fill="#1c0f24"/><path d="M18 17v14l-9-7zM38 17v14l9-7z" fill="#fff6e6"/>']].map(([k,n,g])=>'<button data-a="cmuo" data-x="'+k+'" aria-pressed="'+((CMD.touch.modo||'joypad')===k)+'"><svg viewBox="0 0 56 48" aria-hidden="true">'+g+'</svg>'+n+'</button>').join('')+'</div><p>Spostate ogni tasto dove vi torna comodo, ingranditelo, rendetelo più trasparente o mettete tutto per mancini.</p><div class="row"><button class="k lime" data-a="cedit">Sistema i tasti</button></div>';
   else{const pad=cmdTab==='pad';corpo=`<p>${attesa?(pad?'Adesso premi il tasto sul controller.':'Adesso premi il tasto sulla tastiera. Esc annulla.'):pad?'Tocca una riga e poi premi il tasto che vuoi. Levetta e croce muovono sempre.':'Tocca una riga e poi premi il tasto che vuoi.'}</p><div class="cmr">${AZIONI.filter(([k])=>!pad||k in PAD0).map(([k,n])=>`<button data-a="cmod" data-x="${k}" class="${attesa===k?'ora':''}"><b>${n}</b><span>${attesa===k?'…':pad?nomePad(padDi(k)):CMD.tasti[k]?nomeTasto(CMD.tasti[k]):Object.keys(KEY0).filter(c=>KEY0[c]===k&&KEY[c]===k).map(nomeTasto).join(' o ')||'nessuno'}</span></button>`).join('')}</div>`}
   pan(`<h2>Personalizza comandi</h2><div class="ctab">${tab}</div>${corpo}<div class="row"><button class="k hot" data-a="opz">Indietro</button><button class="k" data-a="creset">Come all’inizio</button></div>`)}
 addEventListener('keydown',e=>{if(!attesa||cmdTab!=='tasti'||schermo!=='cmd'||state!=='info')return;e.preventDefault();e.stopImmediatePropagation();
@@ -11452,7 +11467,7 @@ addEventListener('keydown',e=>{if(!attesa||cmdTab!=='tasti'||schermo!=='cmd'||st
   attesa=null;info('cmd')},true);
 // ---------- Tasti sullo schermo: dove stanno e quanto sono grandi ----------
 let scelto=null;
-function touchApplica(){const T0=CMD.touch;for(const[i]of PB0){const e=$(i),p=joy?null:T0.pos[i],k=joy?1:(T0.scala[i]||1)*T0.tutti;
+function touchApplica(){const T0=CMD.touch;app.classList.toggle('frecce',T0.modo==='frecce');for(const[i]of PB0){const e=$(i),p=joy?null:T0.pos[i],k=joy?1:(T0.scala[i]||1)*T0.tutti;
   e.style.transform=p||k!==1?`translate(${(p?.[0]||0)*app.clientWidth}px,${(p?.[1]||0)*app.clientHeight}px) scale(${k})`:'';e.style.opacity=!joy&&T0.opac!==1?T0.opac:''}}
 // centro del tasto nelle misure del gioco, anche quando è ruotato
 function centroTasto(e){const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return app.classList.contains('rot')?[y,innerWidth-x]:[x,y]}
@@ -11469,8 +11484,10 @@ function edita(si){
 function edClick(e){const a=e.target.closest('button')?.dataset.e,T0=CMD.touch;if(!a)return;
   if(a==='piu'||a==='meno'){const f=a==='piu'?1.1:1/1.1;if(scelto)T0.scala[scelto]=stringi((T0.scala[scelto]||1)*f,.6,1.7);else T0.tutti=stringi(T0.tutti*f,.7,1.5)}
   if(a==='opac')T0.opac=T0.opac>.85?.7:T0.opac>.55?.45:1;
-  if(a==='mano'){const W=app.clientWidth;for(const[i]of PB0){const[x,y]=centroTasto($(i));sposta1(i,W-x,y)}}
-  if(a==='zero')CMD.touch={pos:{},scala:{},tutti:1,opac:1};
+  if(a==='mano'){const W=app.clientWidth;app.classList.add('ambo');for(const[i]of PB0){if(!$(i).offsetWidth)continue;const[x,y]=centroTasto($(i));sposta1(i,W-x,y)}
+    // le frecce restano nel loro verso: sinistra a sinistra
+    const a1=centroTasto($('bl')),a2=centroTasto($('br'));if(a1[0]>a2[0]){sposta1('bl',...a2);sposta1('br',...a1)}app.classList.remove('ambo')}
+  if(a==='zero')CMD.touch={pos:{},scala:{},tutti:1,opac:1,modo:T0.modo};
   if(a==='ok')return edita(false);
   touchApplica()}
 let trascino=null;
