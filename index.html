@@ -561,7 +561,7 @@ const AUDIO={"musica":{"casa-di-sid":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2Lj
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='758080634';
+const VERSIONE='3535683523';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -3951,13 +3951,16 @@ function gazzella(t,fl){ // la volante
 // ---------- Oggetti ----------
 const ITEM={cartina:'Cartina',filtro:'Filtro',grinder:'Grinder',mask:'Ski mask',knife:'Coltellino',gun:'Pistola silenziata',borsello:'Borsello',sigarette:'Sigarette',skate:'Skate',acc:'Moneta da un euro',spritz:'Spritz',orol:'Tempo in più',canna:'Canna',pugno:'Pugni',panetta:'Panetta',key:'Chiave',fumo:'Il fumo'};
 // un euro: anello dorato con le stelline, cuore argento, e gira su se stesso
+// la faccia delle monete si disegna una volta sola e poi si riusa: nei livelli pieni erano metà del lavoro di ogni immagine
+const faccia=(n,f)=>{let m=SPR.get(n);if(!m)SPR.set(n,m=mk(32,32,()=>{c.translate(16,16);f()}));c.drawImage(m,-16,-16,32,32)};
+function euroFaccia(){dot(0,0,12.5,'#8a5a14');dot(0,0,11.6,'#f2bd3a');for(let i=0;i<12;i++){const a=i*TAU/12;dot(Math.cos(a)*9.7,Math.sin(a)*9.7,.9,'#a06a12')}
+  dot(0,0,7.9,'#9aa1b2');dot(0,0,7.2,'#e6eaf2');poly('#59617a',-2.6,-2.4,.4,-5.2,2,-5.2,2,5,-.6,5,-.6,-1.9,-2.6,-.6);
+  c.strokeStyle='#fff';c.globalAlpha*=.75;c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.arc(0,0,10.6,3.5,4.6);c.stroke();c.lineCap='butt';}
 function euro(fermo){
   const u=fermo||calm?1:Math.cos(clock*3.2+c.getTransform().e*.012),w=Math.max(.16,Math.abs(u));
   dot(0,-7,16,'#ffe27a30');c.save();c.translate(0,-7);
   if(w<.98)dot(u>0?-1.6:1.6,0,12.5*w,'#8a5a14',12.5);
-  c.scale(w,1);dot(0,0,12.5,'#8a5a14');dot(0,0,11.6,'#f2bd3a');for(let i=0;i<12;i++){const a=i*TAU/12;dot(Math.cos(a)*9.7,Math.sin(a)*9.7,.9,'#a06a12')}
-  dot(0,0,7.9,'#9aa1b2');dot(0,0,7.2,'#e6eaf2');poly('#59617a',-2.6,-2.4,.4,-5.2,2,-5.2,2,5,-.6,5,-.6,-1.9,-2.6,-.6);
-  c.strokeStyle='#fff';c.globalAlpha*=.75;c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.arc(0,0,10.6,3.5,4.6);c.stroke();c.lineCap='butt';c.restore()}
+  c.scale(w,1);fermo?euroFaccia():faccia('euro',euroFaccia);c.restore()}
 function item(k,fermo){
   if(k==='acc')return euro(fermo);if(k==='seg')return monetaSegreta(fermo);if(k==='micro'){c.save();c.rotate(-.7);micro();c.restore();return}
   if(k==='spritz'){path('M-9-14H9L6 2Q0 8-6 2z','#ff7a1f');path('M-9-14H9L8-9H-8z','#ffd0a0');line('#fff',2.5,0,4,0,12);line('#fff',2.5,-6,13,6,13);line('#fff',2,3,-10,9,-21);dot(-4,-14,4,'#3f9a4a')}
@@ -6649,6 +6652,10 @@ PZ.vicolo=(h,tm,o={})=>{const top=11-h,G=h,W=9+G+1;return{w:W,cima:top-6,f(){
   pend(8.4,top,8.4+G,11,{t:'tetto',tm,v:430});for(let i=1;i<G-1;i+=2)co(8.4+i,top+i*(11-top)/G-1.1,1);
   it(o.dono||'sigarette',7.8,top-1.2);tip(4.4,o.dice||'Salta contro il muro e risalta: da una parete all’altra fino in cima','');
   VIA(['to',5.6],['mur',7.8,top],['to',W-.5])}}};
+// ---- Peter e i buchi larghi ----
+// Un salto solo, mai una seconda spinta in aria. Ma se davanti c'è il vuoto, lasciare il tasto non taglia il salto:
+// chi salta con un tocco e poi tiene premuto per planare arriva come chi ha tenuto premuto dall'inizio. Sulla terra i saltini restano corti
+function bucoDavanti(){if(Math.abs(P.vx)<90)return 0;const d=Math.sign(P.vx);for(let k=100;k<=300;k+=25){const x=P.x+d*k;if(L.s.some(s=>solid(s)&&!s.gone&&x>s.x-4&&x<s.x+s.w+4&&s.y>P.y-3*T&&s.y<P.y+9*T))return 0}return 1}
 // ---------- Percorsi segreti: sotto la strada, sui tetti, dietro la facciata ----------
 // Sono facoltativi: la strada resta libera e si tira dritto. Ognuno ha le sue monete e una moneta segreta in fondo. Tre per livello.
 // Si intravedono da fuori: il tombino che fuma, la scia che sale, la finestra accesa.
@@ -7079,12 +7086,13 @@ function segnaPrese(){const t=new Set(L.tk),b=L.mon.map(m=>m.v||t.has(m.n)?1:0);
 // chi butta via punti e vestiti ma tiene i livelli deve poterli guadagnare di nuovo
 function monDaCapo(){mon={};for(const i in rec)mon[i]=[0,''];salvaMon()}
 // dieci centesimi: tutta d'oro, bordo a tacche, un po' più piccola dell'euro. Gira come lui
+function dieciFaccia(){dot(0,0,10.6,'#7a4c12');for(let i=0;i<10;i++){const a=i*TAU/10;dot(Math.cos(a)*8.7,Math.sin(a)*8.7,1.9,'#d99a34')}
+  dot(0,0,9.2,'#d99a34');dot(0,0,7.7,'#eab550');text('10',-.2,.3,10.5,'#7a4c12');
+  c.strokeStyle='#fff';c.globalAlpha*=.6;c.lineWidth=1.3;c.lineCap='round';c.beginPath();c.arc(0,0,8.6,3.5,4.6);c.stroke();c.lineCap='butt';}
 function dieci(fermo){
   const u=fermo||calm?1:Math.cos(clock*3.2+c.getTransform().e*.012),w=Math.max(.16,Math.abs(u));
   c.save();c.translate(0,-7);if(w<.98)dot(u>0?-1.4:1.4,0,10.6*w,'#7a4c12',10.6);
-  c.scale(w,1);dot(0,0,10.6,'#7a4c12');for(let i=0;i<10;i++){const a=i*TAU/10;dot(Math.cos(a)*8.7,Math.sin(a)*8.7,1.9,'#d99a34')}
-  dot(0,0,9.2,'#d99a34');dot(0,0,7.7,'#eab550');text('10',-.2,.3,10.5,'#7a4c12');
-  c.strokeStyle='#fff';c.globalAlpha*=.6;c.lineWidth=1.3;c.lineCap='round';c.beginPath();c.arc(0,0,8.6,3.5,4.6);c.stroke();c.lineCap='butt';c.restore()}
+  c.scale(w,1);fermo?dieciFaccia():faccia('dieci',dieciFaccia);c.restore()}
 const moneta=a=>da10(a)?dieci():item(a.k);
 const monetaHud=()=>L.rif&&!L.nuove.size?dieci(1):item('acc',1);
 const notaDieci=()=>{if(!L.rif)return'';const n=nuovePrese(),v=Math.max(0,run.got-n);return`<small>Livello già fatto: ${n} monete nuove da 1 euro, ${v} da 10 centesimi.</small>`};
@@ -7669,17 +7677,15 @@ function step(dt){
   const s0=P.on;if(s0&&!s0.gone){if(s0.dx)moveX(P,s0.dx,P.w/2,P.h);if(s0.belt&&!(L.guasto>clock))moveX(P,s0.belt*dt,P.w/2,P.h);P.y+=s0.dy||0}
   {const lo=L.ride&&inp.d,H0=lo?26:P.sl>0?Math.min(28,hgt(P.who)/2):P.giu?30:hgt(P.who);if(H0<P.h)P.h=H0;else if(H0>P.h){const q={x:P.x-P.w/2,y:P.y-H0,w:P.w,h:H0-P.h};if(!L.s.some(s=>!s.one&&solid(s)&&s.t!=='crate'&&hitBox(q,s))){P.h=H0;P.tetto=P.cun=0}else{P.tetto=1;if(!(P.sl>0)&&P.on&&P.h<=30)P.cun=1}}else{P.tetto=0;if(!P.giu)P.cun=0}}
   const dir=P.mlk>0?0:(inp.r?1:0)-(inp.l?1:0),rail=P.on?.t==='rail',boost=(P.smoke?1.08:1)*(P.ride&&!L.skate?1.3:1)*spinta()*(L.skate?rail?1.75:1.45:1)*(P.cough?.6:1)*(P.carry?.85:1);
-  L.ct=Math.max(0,(L.ct||0)-dt);if(P.on){P.gl=1.3;P.sy=P.y;P.rip=0}
+  L.ct=Math.max(0,(L.ct||0)-dt);if(P.on){P.gl=1.3;P.buco=-1}else if(P.buco<0&&P.who==='peter'&&P.salt&&P.vy<0&&!inp.j)P.buco=bucoDavanti();
   P.spr=dir&&dir===P.d&&Math.abs(P.vx)>150&&!L.skate&&!L.ride?Math.min(1.4,(P.spr||0)+dt):P.on?0:P.spr||0;if(P.spr>1&&P.on&&Math.random()<dt*9)puff(P.x-P.d*14,P.y-3,4,'#ffffff90',.3);
   const gk=L.turb&&clock%8>4.6?.4:1,vmax=(P.spr>1?1.12:1)*(P.who==='valerio'?290:P.who==='pergia'?200:P.who==='peter'&&!P.on?290:215)*boost;
   const nh=P.on&&inp.d&&L.hid.find(h=>Math.abs(h.x-P.x)<46&&Math.abs(h.y-P.y)<10);P.hid=!!nh&&!dir;
-  if(!P.dash){const q=P.ape>0?P.d*440:L.ride?(dir>0?400:dir<0?255:330):P.sl>0?P.d*(P.tetto?240:90):P.hid?0:P.giu&&P.on?dir*100:dir*vmax,a=(P.sl>0?(Math.abs(P.vx)<240&&P.tetto?1500:620):P.lungo&&!P.on&&dir*P.vx>=0?160:L.skate?dir?dir*P.vx<0?1500:620:330:P.on?2100:1500)*dt;if(!(P.fling>0&&!P.on&&dir*P.vx>=0&&Math.abs(P.vx)>40))P.vx+=clamp(q-P.vx,-a,a);if(L.ride)P.d=1;else if(dir&&!(P.sl>0)&&!(P.ape>0))P.d=dir;if(P.sl>0){if(P.on&&!calm&&Math.random()<dt*46)puff(P.x+P.d*rnd(-8,16),P.y-2,rnd(3,7),'#efe2ccc0',.45,-P.d*rnd(30,110),-rnd(10,40));if(Math.abs(P.vx)<135&&!P.tetto)P.sl=0}P.vy+=((inp.j||P.fling>0||P.mol)&&P.vy<0?1500:P.vy<0?P.salt?5000:2900:1900)*gk*dt;P.vy=Math.min(P.vy,760);
+  if(!P.dash){const q=P.ape>0?P.d*440:L.ride?(dir>0?400:dir<0?255:330):P.sl>0?P.d*(P.tetto?240:90):P.hid?0:P.giu&&P.on?dir*100:dir*vmax,a=(P.sl>0?(Math.abs(P.vx)<240&&P.tetto?1500:620):P.lungo&&!P.on&&dir*P.vx>=0?160:L.skate?dir?dir*P.vx<0?1500:620:330:P.on?2100:1500)*dt;if(!(P.fling>0&&!P.on&&dir*P.vx>=0&&Math.abs(P.vx)>40))P.vx+=clamp(q-P.vx,-a,a);if(L.ride)P.d=1;else if(dir&&!(P.sl>0)&&!(P.ape>0))P.d=dir;if(P.sl>0){if(P.on&&!calm&&Math.random()<dt*46)puff(P.x+P.d*rnd(-8,16),P.y-2,rnd(3,7),'#efe2ccc0',.45,-P.d*rnd(30,110),-rnd(10,40));if(Math.abs(P.vx)<135&&!P.tetto)P.sl=0}P.vy+=((inp.j||P.buco>0||P.fling>0||P.mol)&&P.vy<0?1500:P.vy<0?P.salt?5000:2900:1900)*gk*dt;P.vy=Math.min(P.vy,760);
     P.glide=P.who==='peter'&&inp.j&&P.vy>70&&P.gl>0&&!P.on;if(P.glide){P.vy=70;P.gl-=dt;if(Math.random()<dt*16)puff(P.x-P.d*10,P.y-34,3,'#ffffffa0',.4,-P.d*40,0)}
     if(P.slam)P.vy=Math.max(P.vy,900)}
   jb=Math.max(0,jb-dt);P.co=P.on?.1:Math.max(0,P.co-dt);
   if(jb>0&&P.co>0&&!P.hid&&!(P.h<30&&!L.ride&&L.s.some(s=>!s.one&&solid(s)&&hitBox({x:P.x-12,y:P.y-48,w:24,h:20},s)))){const lun=P.sl>0;P.sl=0;P.vy=P.who==='sid'?-800:P.who==='peter'?-628:-602;P.lungo=0;P.dash=0;if(lun){P.lungo=1;P.vy*=.93;P.vx=P.d*Math.max(Math.abs(P.vx),P.who==='valerio'?430:390);sfx.dash();puff(P.x,P.y,10,'#efe2cc');say('SALTO LUNGO!',P.x,P.y-84,'#c8f04a',13,.6)}if(P.cough)P.vy*=.85;P.on=null;P.co=0;jb=0;P.salt=1;sfx.jump();frase('salto');puff(P.x,P.y,5);salta();saltoATempo()}
-  // Peter: chi tocca salto due volte (una per saltare, una per planare) riprende l'altezza persa lasciando il tasto. Mai più in alto di un salto tenuto, una volta per salto; vicino a terra il tocco resta buono per il salto dopo
-  if(P.who==='peter'&&jb>0&&!P.on&&P.co<=0&&!P.rip&&!P.mu&&!L.ride&&!L.skate&&P.vy>-420&&!(P.vy>0&&L.s.some(s=>solid(s)&&P.x>s.x-10&&P.x<s.x+s.w+10&&s.y>=P.y-4&&s.y<P.y+70))){const su=P.y-(P.sy??P.y)+128;if(su>6&&su<230){P.rip=1;jb=0;P.vy=Math.min(P.vy,-Math.min(430,Math.sqrt(3000*su)));puff(P.x,P.y-30,6);sfx.jump()}}
   P.wall=0;const vx0=P.vx;moveX(P,P.vx*dt,P.w/2,P.h,true);if(L.ride&&P.wall&&vx0>60){hurt(P.x+9);P.vy=-690;P.vx=120}P.x=inStanza()?clamp(P.x,L.st.a+14,L.st.b-14):clamp(P.x,14,L.w*T-14);parete(dt,dir);
   if(!inp.d)P.lk=0;const dn=inp.d&&!P.pd,ndo=P.on&&L.door.find(q=>Math.abs(q.x-P.x)<36&&Math.abs(q.y-P.y)<14);P.nd=!!ndo;
   if(dn&&P.on&&!ndo&&!L.ride&&!L.skate&&!P.hid&&!nh&&!P.giu&&Math.abs(P.vx)>110&&!P.slc&&!P.carry&&!P.ape){P.sl=1;P.slc=.85;P.vx=P.d*Math.min(500,Math.max(430,Math.abs(P.vx)*1.5));sfx.scivola();for(let i=0;i<6;i++)puff(P.x-P.d*i*3,P.y-2,rnd(5,9),'#efe2ccd0',.5,-P.d*rnd(20,90),-20)}
@@ -10884,7 +10890,7 @@ const path1=(f,x,y,w,h)=>poly(f,x+w*.18,y,x+w*.82,y,x+w*.86,y+h*.55,x+w,y+h*.85,
 function drawHide(h){c.save();c.translate(h.x,h.y);if(h.k==='bush'){for(const[x,y,r]of[[-34,-18,24],[0,-26,30],[34,-18,24]])dot(x,y,r,'#1f6a48');for(const[x,y,r]of[[-36,-26,14],[-4,-38,17],[30,-26,14]])dot(x,y,r,'#3f9a5a')}else if(h.k==='divano'){c.translate(-72,0);DECO.divano[2]()}else{box(-40,-50,80,46,'#2f7a5a',5);box(-40,-50,14,46,'#1f5a40',5);box(-44,-58,88,12,'#4ab888',5);for(const x of[-28,28])dot(x,-3,5,INK);text('UMIDO',2,-28,12,'#fff6e6')}c.restore()}
 function drawEnemy(e){
   if(e.held)return;if(e.k==='nano'){if(e.ko>0)return;c.save();c.translate(e.x,e.y);dot(0,1,16,'#00000040',3);c.scale(e.dir,1);nano(e);c.restore();return}
-  if(e.x<cx-80||e.x>cx+VW+80)return;
+  if(e.x<cx-80||e.x>cx+VW+80||e.y<cy-60||e.y>cy+VH+190)return;
   const rev=P.rev>0,hidden=e.k==='borg'&&!e.blown;
   if(!e.ko&&e.k!=='dog'&&e.stun<=0&&(e.k!=='borg'||rev)){const R=(EK[e.k].r&&e.k!=='jbl'?EK[e.k].r:1)*(hard?1.15:1),q=e.al>0?'#ff4d3d':'#ffe27a';const gr=c.createLinearGradient(e.x,0,e.x+e.dir*R,0);gr.addColorStop(0,q+(rev?'90':'55'));gr.addColorStop(1,q+'00');poly(gr,e.x+e.dir*8,e.y-46,e.x+e.dir*R,e.y-82,e.x+e.dir*R,e.y-4)}
   if(e.k==='dog'&&!e.ko&&(rev||Math.abs(e.x-P.x)<340)){c.globalAlpha=.16+.06*Math.sin(clock*5);dot(e.x,e.y0-24,P.smoke?310:175,'#c8f04a',64);c.globalAlpha=1}
@@ -10950,7 +10956,7 @@ function draw(){
   for(const l of L.lev){targaLeva(l);const on=l.time?l.t>0:L.sw[l.id];box(l.x-14,l.y-12,28,12,'#4a5068',3);line('#e6ebf5',5,l.x,l.y-10,l.x+(on?14:-14),l.y-34);dot(l.x+(on?14:-14),l.y-36,7,on?'#c8f04a':'#ff4d3d');if(l.time&&l.t>0){box(l.x-24,l.y-58,48,7,INK,3);box(l.x-23,l.y-57,46*l.t/l.time,5,'#c8f04a',2)}}
   for(const l of L.las){box(l.x-9,l.y-6,18,10,'#2b2f3a',2);if(l.on){box(l.x-6,l.y,12,l.h,'#ff4d3d50');box(l.x-2,l.y,4,l.h,'#ff4d3d');box(l.x-1,l.y,2,l.h,'#fff')}else if(l.pre&&Math.floor(clock*16)%2)box(l.x-1,l.y,2,l.h,'#ff4d3d90')}
   disegnaTelecamere();
-  for(const a of L.i)if(a.x>cx-30&&a.x<cx+VW+30){c.save();c.translate(a.x,a.y+(L.thief?-colpo()*7:Math.sin(clock*3+a.x)*3));if(a.k!=='acc'&&a.k!=='seg'){dot(0,0,21,'#1c0f24a0');c.strokeStyle='#c8f04a';c.lineWidth=2.5;c.beginPath();c.arc(0,0,21,0,TAU);c.stroke()}moneta(a);c.restore()}
+  for(const a of L.i)if(a.x>cx-30&&a.x<cx+VW+30&&a.y>cy-90&&a.y<cy+VH+90){c.save();c.translate(a.x,a.y+(L.thief?-colpo()*7:Math.sin(clock*3+a.x)*3));if(a.k!=='acc'&&a.k!=='seg'){dot(0,0,21,'#1c0f24a0');c.strokeStyle='#c8f04a';c.lineWidth=2.5;c.beginPath();c.arc(0,0,21,0,TAU);c.stroke()}moneta(a);c.restore()}
   if(!P.hid)for(const h of L.hid)drawHide(h);
   drawRegole();for(const e of L.e)drawEnemy(e);disegnaGabbie();disegnaPorta();if(L.thief)drawThief();L.boss?.who==='don'?drawDon():L.boss?.pat?drawMostro():drawBoss();scieFumo();auraFumo();if(IN.on)inDisegna();if(!nelVeicolo())drawPlayer();if(IN.on)inNomi();disegnaFiniture();stanzaVelo();if(state==='talk'&&CS?.live)attori();
   if(P.hid)for(const h of L.hid)drawHide(h);
