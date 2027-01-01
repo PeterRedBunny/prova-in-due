@@ -95,7 +95,7 @@ small{font-size:13px;opacity:.85}
 #bl{left:10px;bottom:12px;width:78px!important;height:78px!important}#br{left:104px;bottom:12px;width:78px!important;height:78px!important}#app:not(.frecce,.ambo) #pad :is(#bl,#br),#app.frecce:not(.ambo) #pad:not(.arc) #bw,#pad.arc :is(#bl,#br){display:none!important}
 #bd{right:130px;bottom:10px;width:84px!important;height:84px!important}#bd svg{width:38px;height:38px}
 #bj{right:12px;bottom:10px;width:104px!important;height:104px!important}#bj svg{width:46px;height:46px}#bb{right:122px;bottom:108px;width:68px!important;height:68px!important}#ba{right:34px;bottom:126px;width:64px!important;height:64px!important}#bc{right:228px;bottom:12px;width:52px!important;height:52px!important}#bg{right:292px;bottom:14px;width:48px!important;height:48px!important}#pad #bg svg{width:22px;height:22px}#pad.arc #bg{display:none}#bs{right:204px;bottom:104px;width:56px!important;height:56px!important;background:#3f7a22!important}
-#bd .dr{display:none}#bd.door{background:#3f7a22;border-color:var(--lime)}#bd.door svg{display:none}#bd.door .dr{display:block;width:32px;height:32px}
+#bd .dr,#bd .sv,#bd.vel .gq{display:none}#bd.vel .sv{display:block}#bd.door{background:#3f7a22;border-color:var(--lime)}#bd.door svg{display:none}#bd.door .dr{display:block;width:32px;height:32px}
 #pad.arc #bd,#pad.arc #bb,#pad.arc #bs{display:none}#pad.arc #ba{right:134px;bottom:14px;width:76px!important;height:76px!important}#pad.arc #bc{right:228px}
 #pad.arc button{opacity:.62}#app:has(#pad.arc:not([hidden])) #crew{display:none}
 @media (max-width:720px){#app:not(.rot) #bc{right:224px;width:46px!important;height:46px!important}#app:not(.rot) #bg{right:280px}}
@@ -152,8 +152,8 @@ small{font-size:13px;opacity:.85}
 .gi .pr{border-color:#ffc63d;background:#5a3a10}.pv{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:0 8px 8px;flex:none}.pv small{grid-column:1/-1;padding:0!important}.pv .k{min-height:44px;padding:4px;font-size:14px;text-align:center}.pv .k:disabled{opacity:.4;cursor:default}
 @media (max-width:600px){.pv{grid-template-columns:1fr;gap:5px;padding-bottom:5px}.pv .k{min-height:36px}.pv small br{display:none}}
 .mini .tocca{touch-action:none;cursor:pointer}.mini .row b{font-size:18px}.mini{display:grid;gap:10px}.mini canvas{width:100%;max-height:calc(var(--ah) - 110px);object-fit:contain;display:block}.mini .row{align-items:center;justify-content:center}.mini output{font-weight:700;font-size:18px;color:var(--lime);font-variant-numeric:tabular-nums}
-/* pvp: per muoversi, salto, pugno e specialità; giù si fa col joypad, con le frecce resta il suo tasto */
-#app.pvp :is(#bc,#bs,#bg,#crew),#app.pvp:not(.frecce) #bd{display:none!important}#app.attesa>:not(canvas,#info,#car){visibility:hidden!important}#app.pvp #bb{right:124px;bottom:10px;width:84px!important;height:84px!important}#app.pvp #ba{right:216px;bottom:10px;width:70px!important;height:70px!important}#app.pvp #bd{right:294px;bottom:10px;width:68px!important;height:68px!important}#pvv{min-height:1.3em;margin:0}
+/* pvp: per muoversi, salto, pugno e specialità; giù e scivolata hanno il loro tasto, sopra al salto */
+#app.pvp :is(#bc,#bs,#bg,#crew){display:none!important}#app.attesa>:not(canvas,#info,#car){visibility:hidden!important}#app.pvp #bb{right:124px;bottom:10px;width:84px!important;height:84px!important}#app.pvp #ba{right:216px;bottom:10px;width:70px!important;height:70px!important}#app.pvp #bd{right:30px;bottom:124px;width:74px!important;height:74px!important}#app.pvp.frecce #bd{right:294px;bottom:10px;width:68px!important;height:68px!important}#pvv{min-height:1.3em;margin:0}
 /* gioca con gli amici */
 .sala{display:grid;grid-template-columns:204px 1fr;gap:9px 12px}.sala h2,.sala>.row{grid-column:1/-1}.sala canvas{display:block}
 .sg{background:var(--plum);border-radius:12px;padding:7px 11px;display:flex;flex-direction:column;gap:5px}.sg>div{display:flex;align-items:baseline;justify-content:space-between}.sg strong{font:400 23px/1 "Dela Gothic One",Impact,sans-serif;letter-spacing:.08em;color:var(--hot)}.sg ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:2px;align-content:start}.sg li{display:flex;align-items:center;gap:8px;min-width:0}.sg li canvas{width:29px;height:29px;border-radius:50%;background:#1c0f24;flex:none}.sg li i{width:10px;height:10px;border-radius:50%;flex:none}.sg li span{display:grid;line-height:1.1;min-width:0}.sg li b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li small{font-size:12px;opacity:.75}.sg li .si{color:var(--lime);opacity:1;font-weight:700}.sg .k{min-height:44px;text-align:center}
@@ -193,7 +193,7 @@ small{font-size:13px;opacity:.85}
 <button id="bw" aria-label="Joypad: muoviti"><span><i></i><svg viewBox="0 0 100 100"><path class="u" d="M50 6l9 11H41z"/><path class="d" d="M50 94l9-11H41z"/><path class="l" d="M6 50l11-9v18z"/><path class="r" d="M94 50l-11-9v18z"/></svg></span></button>
 <button id="bl" aria-label="Sinistra"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg></button>
 <button id="br" aria-label="Destra"><svg viewBox="0 0 24 24"><path d="M8 4v16l11-8z"/></svg></button>
-<button id="bd" aria-label="Nasconditi o scendi"><svg viewBox="0 0 24 24"><path d="M4 8h16l-8 11z"/></svg><svg class="dr" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 5v14h8V5zM13 11h2v3h-2z" fill-rule="evenodd"/></svg></button>
+<button id="bd" aria-label="Nasconditi o scendi"><svg class="gq" viewBox="0 0 24 24"><path d="M4 5h16l-8 11zM4 19h16v2.500H4z"/></svg><svg class="sv" viewBox="0 0 24 24"><circle cx="6.500" cy="6.500" r="3.200"/><path d="M5.500 11.500l5 5.500h10.500M10 12.500l5-2.500M1 21h21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="dr" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 5v14h8V5zM13 11h2v3h-2z" fill-rule="evenodd"/></svg></button>
 <button id="bj" aria-label="Salta"><svg viewBox="0 0 24 24"><path d="M12 3l9 10h-5v8H8v-8H3z"/></svg></button>
 <button id="bb" aria-label="Colpisci"><canvas width="92" height="92"></canvas><em hidden></em></button>
 <button id="ba" aria-label="Abilità"><svg viewBox="0 0 24 24"><path d="M14 1L4 14h6l-2 9 11-14h-7z"/></svg></button>
@@ -599,7 +599,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='452942724';
+const VERSIONE='3809080750';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -4042,7 +4042,7 @@ function person(o,p={}){if(o.gesso)return nano({sto:1,t:0});if(o.rig)return corp
 }
 // il gesto del pugno, con u da 0 a 1: negativo = carica indietro, 1 = braccio tutto teso
 function tiraPugno(u){return u<.18?-u/.18*.45:u<.36?-.45+(u-.18)/.18*1.45:u<.66?1:Math.max(0,1-(u-.66)/.34)}
-function pugnoChiuso(x,y,f){dot(x+1,y,6.6,INK);dot(x+1,y,5.2,f);for(const d of[-2.4,0,2.4])line(dark(f,.65),1.2,x+2.5,y+d,x+5,y+d)}
+function pugnoChiuso(x,y,f,g=1){dot(x+1,y,6.6*g,INK);dot(x+1,y,5.2*g,f);for(const d of[-2.4,0,2.4])line(dark(f,.65),1.2*g,x+2.5*g,y+d*g,x+5*g,y+d*g)}
 function weapon(k){
   if(k==='knife'){box(-2,-2,8,4,'#7d2a1c',1);poly('#e6ebf5',6,-2.5,18,-1,20,2,6,2)}
   if(k==='gun'){box(-2,-5,15,6,'#2b2f3a',1);box(13,-4.5,14,5,'#555c6b',2);poly('#2b2f3a',-1,0,5,0,3,9,-3,9);mimetica(S_GUN,'gun',skin('gun'),.6)}
@@ -4501,10 +4501,13 @@ function corpo(o,p){
   const tiro=calm?.6:clamp(Math.sin(t*1.100)*2.200,0,1);if(posa==='fuma')bl=[S,17-tiro*2,sh+7-tiro*16,1];if(posa==='chiavi')bl=[S,18,sh+6,1];
   if(p.wep||p.cup||p.mic&&posa!=='mic')if(!p.lift&&!p.x&&!p.dance&&!ar&&!p.gira)bv=[-S+2,12+D*.5+(run?s*-2:0),sh+11,-1];
   if(p.hit)bv=[-S+2,20+D*.6,sh+1,-1];
-  if(p.pugno){const e=tiraPugno(p.pugno),cx=Math.max(0,-e),av=Math.max(0,e);bv=[-S+2+av*5,12+D*.5-cx*30+av*(21+D*.3),sh+11-cx*16-av*(p.alto?17:10),-1];if(p.verso===1)bv=[-S+5+av*4,14+D*.5-cx*12+av*7,sh+15+cx*6-av*44,-1];if(p.verso===2)bv=[-S+2+av*4,13+D*.5-cx*8+av*8,sh+8-cx*26+av*20,-1];bl=[S,9+D*.5,sh+4,1]}
+  // il pugno: la spalla gira in avanti e il braccio si stende quanto è lungo il suo, non di più. verso: 1 in alto, 2 in basso
+  const lungo=9.300+sa,pug=p.pugno?tiraPugno(p.pugno):0;
+  if(p.pugno){const cx=Math.max(0,-pug),av=Math.max(0,pug),vs=p.verso===1?1:p.verso===2?2:0,x=-S+2+av*(vs===1?S*2-1:vs?S*.8:S+1.5),a=vs===1?-.9:vs===2?.86:p.alto?-.2:-.04,R=lungo*2.160,gx=12+D*.4-cx*(vs?10:24),gy=sh+11+cx*(vs===1?5:vs===2?-20:-13);
+    bv=[x,gx+(x+Math.cos(a)*R-gx)*av,gy+(sh+Math.sin(a)*R-gy)*av,-1];bl=[S-av*3,8+D*.4-av*3,sh+5,1]}
   if(p.sb)bv=[-S+2,...schiaffo(p.sb,sh),-1];
   const ge=p.gesto&&fermo&&g1<.6&&!p.hit&&!p.sb&&!p.lift&&!p.dance&&!p.x&&!p.kick&&!p.wep&&!p.cup?p.gesto:'';if(ge){const q=mani(ge,p.ga||0,S,D,sh);if(q){if(q[0])bl=q[0];bv=q[1]}}
-  const aw=5.800*Math.min(1.500,b),la=(9.300+sa)*(p.lift?1.480:1),lb=p.pugno?16.500+sa:p.hit||p.sb?13.600+sa:la;
+  const aw=5.800*Math.min(1.500,b)*(p.pugno&&b<1?.55+b*.45:1),la=lungo*(p.lift?1.480:1),lb=p.pugno?lungo*1.085:p.hit||p.sb?13.600+sa:la;
   const braccio=(q,f,ombra,senza)=>{const[x,hx,hy2,v]=q,[ex,ey]=giunto(x,sh,hx,hy2,ombra?lb:la,v);if(ombra)line(ombra,aw+1.700,x,sh,ex,ey,hx,hy2);line(f,aw,x,sh,ex,ey,hx,hy2);
     if(o.tat&&ombra){line(dark(skin,.7),aw+1.700,ex,ey,hx,hy2);line(skin,aw+.2,ex,ey,hx,hy2);for(const u of[.25,.55,.85])dot(ex+(hx-ex)*u,ey+(hy2-ey)*u,1.500,'#2b4a5c')}
     if(ombra){const nx=(x+hx)/2-ex,ny=(sh+hy2)/2-ey,n=Math.hypot(nx,ny);if(n>1.500)line(ombra,1.100,ex+nx/n*.6,ey+ny/n*.6,ex+nx/n*2.700,ey+ny/n*2.700)} // piega del gomito
@@ -4524,10 +4527,10 @@ function corpo(o,p){
     if(posa==='conserte'){const y=sh+10,av=(f,om,...q)=>{line(om,aw+1.700,...q);line(f,aw,...q)};av(dark(sl,.76),dark(sl,.55),S,sh+1,S+2.500,y,-S+5,y-1);dot(-S+4,y-1,3.800,o.glv||skin);
       av(dark(sl,.88),dark(sl,.6),-S,sh,-S-2,y+1,S-3,y+3);if(o.tat){line(skin,aw-1,-S+1,y+1.300,S-3,y+3);for(const u of[.2,.5,.8])dot(-S+1+u*(2*S-4),y+1.500+u*1.500,1.500,'#2b4a5c')}dot(S-2,y+3,4.100,dark(o.glv||skin,.72));dot(S-2,y+3,3.600,o.glv||skin);return}
     if(posa==='fuma')for(let i=0;i<3;i++){const u=(t*.35+i/3)%1;dot(16+Math.sin(u*5+i)*3,sh-14-u*24,1.600+u*3.200,`rgba(235,235,240,${(.5*(1-u)).toFixed(2)})`)}
-    if(p.pugno&&tiraPugno(p.pugno)>.25){const[x,hx,hy2,v]=bv,[ex,ey]=giunto(x,sh,hx,hy2,lb,v);line(INK,aw+4,x,sh,ex,ey,hx,hy2)}
+    if(p.pugno&&tiraPugno(p.pugno)>.25){const[x,hx,hy2,v]=bv,[ex,ey]=giunto(x,sh,hx,hy2,lb,v);line(INK,aw+2.800,x,sh,ex,ey,hx,hy2)}
     const H=braccio(bv,p.pugno?sl:dark(sl,.84),dark(sl,.6),posa==='tasche');
     if(!p.mic){if(ge==='borsa')manoABorsa(H[0],H[1],o.glv||skin);if(ge==='dito')manoDito(H[0],H[1],o.glv||skin)}
-    if(p.pugno&&!p.wep&&tiraPugno(p.pugno)>.25)pugnoChiuso(H[0],H[1],o.glv||skin);
+    if(p.pugno&&!p.wep&&tiraPugno(p.pugno)>.25)pugnoChiuso(H[0],H[1],o.glv||skin,clamp(aw/5.800,.84,1.2)*.92);
     if(p.sb)manoAperta(p.sb,sh,H,o.glv||skin);
     if(p.wep){c.save();c.translate(H[0],H[1]);weapon(p.wep);c.restore()}
     if(p.cup){box(H[0]-2,H[1]-9,7,9,'#ff7a2f',2);line('#fff',1.200,H[0]+2,H[1]-8,H[0]+6,H[1]-15)}
@@ -7810,7 +7813,8 @@ function step(dt){
   if(jb>0&&P.co>0&&!P.hid&&!(P.h<30&&!L.ride&&L.s.some(s=>!s.one&&solid(s)&&hitBox({x:P.x-12,y:P.y-48,w:24,h:20},s)))){const lun=P.sl>0;P.sl=0;P.vy=P.who==='sid'?-800:P.who==='peter'?-628:-602;P.lungo=0;P.dash=0;if(lun){P.lungo=1;P.vy*=.93;P.vx=P.d*Math.max(Math.abs(P.vx),P.who==='valerio'?430:390);sfx.dash();puff(P.x,P.y,10,'#efe2cc');say('SALTO LUNGO!',P.x,P.y-84,'#c8f04a',13,.6)}if(P.cough)P.vy*=.85;P.on=null;P.co=0;jb=0;P.salt=1;sfx.jump();frase('salto');puff(P.x,P.y,5);salta();saltoATempo()}
   P.wall=0;const vx0=P.vx;moveX(P,P.vx*dt,P.w/2,P.h,true);if(L.ride&&P.wall&&vx0>60){hurt(P.x+9);P.vy=-690;P.vx=120}P.x=inStanza()?clamp(P.x,L.st.a+14,L.st.b-14):clamp(P.x,14,L.w*T-14);parete(dt,dir);
   if(!inp.d)P.lk=0;const dn=inp.d&&!P.pd,ndo=P.on&&L.door.find(q=>Math.abs(q.x-P.x)<36&&Math.abs(q.y-P.y)<14);P.nd=!!ndo;
-  if(dn&&P.on&&!ndo&&!L.ride&&!L.skate&&!P.hid&&!nh&&!P.giu&&Math.abs(P.vx)>110&&!P.slc&&!P.carry&&!P.ape){P.sl=1;P.slc=.85;P.vx=P.d*Math.min(500,Math.max(430,Math.abs(P.vx)*1.5));sfx.scivola();for(let i=0;i<6;i++)puff(P.x-P.d*i*3,P.y-2,rnd(5,9),'#efe2ccd0',.5,-P.d*rnd(20,90),-20)}
+  P.gb=dn&&!P.on?.14:Math.max(0,(P.gb||0)-dt);
+  if((dn||P.gb>0&&inp.d)&&P.on&&!ndo&&!L.ride&&!L.skate&&!P.hid&&!nh&&!P.giu&&Math.abs(P.vx)>110&&!P.slc&&!P.carry&&!P.ape){P.sl=1;P.slc=.85;P.gb=0;P.vx=P.d*Math.min(500,Math.max(430,Math.abs(P.vx)*1.5));sfx.scivola();for(let i=0;i<6;i++)puff(P.x-P.d*i*3,P.y-2,rnd(5,9),'#efe2ccd0',.5,-P.d*rnd(20,90),-20)}
   if(dn){const q=ndo;if(q){drop();puff(P.x,P.y-30,16);P.x=q.x2;P.y=q.y2;P.vx=P.vy=0;P.on=null;P.tele=.35;P.inv=Math.max(P.inv,.6);P.drop=0;P.pd=1;P.lk=1;sfx.lever();say(q.n,P.x,P.y-90,'#c8f04a',16);return}}P.pd=inp.d;
   for(const s of L.s)if(s.fx&&P.x>s.x&&P.x<s.x+s.w&&P.y>s.y-4&&P.y<s.y+26&&P.vy>=0&&dir>0){P.vy=-s.v;P.vx=s.fx;P.fling=1.3;P.d=1;P.on=null;P.co=0;P.y=s.y-3;s.sq=1;sfx.boing();say(pick(['VOLOOO!','PORCA TROIAAA!','MAMMAAA!']),P.x,P.y-80,'#c8f04a',20)}
   const py=P.y,was=P.on;P.y+=P.vy*dt;P.on=null;
@@ -9100,7 +9104,7 @@ function pvMuovi(b,dt){const A=PV.A,T=pvT(salaIo()),fermo=PV.s.ph==='via'||b.st>
   // se il su arriva un attimo dopo il pugno, prima che il braccio parta, il colpo va in alto lo stesso
   if(b.mod===0&&b.pu>PUGNO*.75&&inp.u)b.mod=1;
   // il pugno conta quando il braccio è steso
-  if(b.pu>0&&b.pu<PUGNO*.75&&b.pu>PUGNO*.2&&b.st<=0)b.mod===1?pvCerca(b.presi,(dx,dy)=>dx>-24&&dx<50&&dy<16&&dy>-92,3):b.mod===2?pvCerca(b.presi,(dx,dy)=>dx>-26&&dx<46&&dy>-16&&dy<78,4):pvCerca(b.presi,(dx,dy)=>dx>-8&&dx<62&&Math.abs(dy)<46,b.on<0?1:0);
+  if(b.pu>0&&b.pu<PUGNO*.75&&b.pu>PUGNO*.2&&b.st<=0&&(b.mod===1?pvCerca(b.presi,(dx,dy)=>dx>-24&&dx<50&&dy<16&&dy>-92,3):b.mod===2?pvCerca(b.presi,(dx,dy)=>dx>-26&&dx<46&&dy>-16&&dy<78,4):pvCerca(b.presi,(dx,dy)=>dx>-8&&dx<62&&Math.abs(dy)<46,b.on<0?1:0))&&PV_SCHIAFFO.includes(salaIo()))sfx.schiaffo();
   if(b.sl>0)pvCerca(b.presS,(dx,dy)=>Math.abs(dx)<=34&&Math.abs(dy)<=28,2);
   A.corpo?.(b,dt);
   if(A.fuori?A.fuori(b):b.y>=A.fondo||b.x<-PV_FUORI||b.x>A.w+PV_FUORI){const y=b.y;if(b.y>=A.fondo)b.y=A.fondo+8;b.out=1;b.vx=b.vy=0;if(b.arm)pvPosa1(b);pvTonfo(b.x,y,salaIo());vib([50,40,90]);inBattiSubito()}}
@@ -9121,8 +9125,8 @@ function pvDisegna(){if(pvAttesa())return pvAttesaDisegna();const A=PV.A,s=PV.s,
   if(!PV.bg||PV.bg.width!==cv.width||PV.bg.height!==cv.height){PV.bg=document.createElement('canvas');PV.bg.width=cv.width;PV.bg.height=cv.height;const o=c;c=PV.bg.getContext('2d');try{c.setTransform(q*V.k,0,0,q*V.k,q*V.x,q*V.y);A.sfondo(-V.x/V.k-2,-V.y/V.k-2,A.w+V.x/V.k+2)}finally{c=o}}
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(PV.bg,0,0);c.setTransform(q*V.k,0,0,q*V.k,q*(V.x+rnd(-j,j)),q*(V.y+rnd(-j,j)));A.sopra();
   const omo=(id,b,w,io)=>{if(b.out&&(pvLato(b.xv??b.x)||A.steso?.(b,w)))return;c.save();c.translate(b.x,b.y);if(b.out){c.translate(-b.d*20,0);c.rotate(-b.d*1.45);c.scale(b.d,1);person(LOOK[w],{t:clock,x:1});c.restore();for(let i=0;i<3;i++){const a=clock*4+i*2.1;star(b.x+b.d*22+Math.cos(a)*18,b.y-30+Math.sin(a)*5,5,'#ffc63d',a)}return}
-    dot(0,b.on||b.on===0?1:3,15,'#00000045',b.on>=0&&b.on!==false?3.5:2);c.scale(b.d,1);if(b.st)c.rotate(-.28);if(b.sl){c.rotate(-.5);c.translate(-3,1)}const su=io?b.on>=0:b.on,PU=b.pu>0?1-b.pu/PUGNO:0;if(PU){const e=tiraPugno(PU);b.mod===1?c.translate(e*2,-Math.max(0,e)*5):c.translate(e*6,0)}const sk=b.arm?.k==='skate'&&!b.st&&!(b.ape>0);if(sk){skate(0,-3,.9);c.translate(0,-12)}if(pvPosa(b,w)){c.restore();return pvSopraTesta(b,w)}
-    person(LOOK[w],{pugno:PU,verso:b.mod,alto:b.alt,ph:b.ph,run:Math.abs(b.vx)>25&&su&&!b.duck&&!b.sl&&!sk?1:0,sk,wep:b.arm?.k==='gun'&&!PU&&!b.duck?'gun':0,sci:!!b.sl,air:!su,duck:b.duck,vola:su?0:clamp(b.vy/520,-1,1)||.01,t:clock,x:b.st||b.fr>0?1:0,...pvFaccia(b,w)});c.restore();pvSopraTesta(b,w)};
+    dot(0,b.on||b.on===0?1:3,15,'#00000045',b.on>=0&&b.on!==false?3.5:2);c.scale(b.d,1);if(b.st)c.rotate(-.28);if(b.sl){c.rotate(-.5);c.translate(-3,1)}const su=io?b.on>=0:b.on,PU=b.pu>0?1-b.pu/PUGNO:0;const SB=pvSberla(b,w,PU);if(PU){const e=tiraPugno(PU);b.mod===1?c.translate(e*3,-Math.max(0,e)*6):c.translate(e*(SB?4:10),0)}const sk=b.arm?.k==='skate'&&!b.st&&!(b.ape>0);if(sk){skate(0,-3,.9);c.translate(0,-12)}if(pvPosa(b,w)){c.restore();return pvSopraTesta(b,w)}
+    person(LOOK[w],{pugno:SB?0:PU,verso:b.mod,sb:SB,alto:b.alt,ph:b.ph,run:Math.abs(b.vx)>25&&su&&!b.duck&&!b.sl&&!sk?1:0,sk,wep:b.arm?.k==='gun'&&!PU&&!b.duck?'gun':0,sci:!!b.sl,air:!su,duck:b.duck,vola:su?0:clamp(b.vy/520,-1,1)||.01,t:clock,x:b.st||b.fr>0?1:0,...pvFaccia(b,w)});c.restore();pvSopraTesta(b,w)};
   for(const[id,q]of PV.scie||[])if(q.length>2){const n=q.length,L=[],R=[];q.forEach(([x,y],i)=>{const p=q[Math.max(0,i-1)],z=q[Math.min(n-1,i+1)],dx=p[0]-z[0],dy=p[1]-z[1],m=Math.hypot(dx,dy)||1,r=11*(1-i/(n-1));L.push(x-dy/m*r,y+dx/m*r);R.unshift(x+dy/m*r,y-dx/m*r)});c.globalAlpha=.6;poly(id===IN.id?'#c8f04a':pvCol(id),...L,...R);c.globalAlpha=1}
   const N=[];for(const id of s.gi){if(id===IN.id)continue;const g=IN.G.get(id),o=g?.pvp;if(!o?.r)continue;const w=g.io||'valerio',r=inVesti(g,w),b={...o.r,xv:o.q.x,x:o.x,y:o.y,pu:o.pu,ot:o.ot};try{omo(id,b,w,0)}finally{r()}if(!b.out)N.push([id,o.x,o.y-(b.duck?48:hgt(w)+26)])}
   if(PV.b){const w=salaIo(),b=PV.b;if(!(b.inv>0&&Math.floor(clock*16)%2)||b.out)omo(IN.id,b,w,1);if(!b.out){const y=b.y-(b.duck?48:hgt(w)+26);N.push([IN.id,b.x,y]);if(s.ph==='via')poly('#c8f04a',b.x-9,y-24,b.x+9,y-24,b.x,y-12)}}
@@ -9448,6 +9452,8 @@ const PV_TIPI={
 // gli amici che si incontrano andando avanti nella storia: si possono scegliere solo qui, da quando si gioca il primo livello con loro
 const PV_AMICI=['franzo','anna','ale','flori','gaia'],PV_TUTTI=[...CREW,...PV_AMICI];
 const pvSbloccati=()=>[...sbloccati(),...PV_AMICI.filter(w=>{const i=LEVELS.findIndex(l=>l.crew.includes(w));return i>=0&&i<=Math.max(best,prog)})];
+// le ragazze tirano schiaffi, come Arianna nella storia: in su di dorso, in giù di palmo, dritto un po' e un po'. Il colpo è lo stesso
+const PV_SCHIAFFO=['arianna','anna','gaia'],pvSberla=(b,w,u)=>u&&PV_SCHIAFFO.includes(w)&&!(b.arm?.k==='skate')?(b.mod===1?-1:b.mod===2?1:b.alt===false?-1:1)*Math.max(.01,u):0;
 const pvT=w=>PV_TIPI[w]||PV_TIPI.valerio;
 // che cosa fa ogni colpo a chi lo prende: x e y della spinta, stordimento, quanto conta per volare di più dopo. Il numero viaggia tra i telefoni
 const PV_BOTTE=[
@@ -9529,7 +9535,7 @@ function pvPosa(b,w){if(b.ape>0){c.translate(0,-20);c.rotate(calm?0:Math.sin(clo
   if(b.sca>0)for(let i=1;i<4;i++)line('#ffffff90',3,-14-i*10,-14*i,-44-i*14,-14*i);
   if(b.eli>0){c.strokeStyle='#ffffffb0';c.lineWidth=3;c.beginPath();c.ellipse(0,-22,52,11,0,0,TAU);c.stroke();if(!calm)c.scale(Math.cos(clock*26)<0?-1:1,1)}
   if(b.cal>0){for(let i=0;i<3;i++){c.strokeStyle='#ffffff'+['d0','90','50'][i];c.lineWidth=4-i;c.beginPath();c.arc(8,-30,50+i*13,-.4,.32);c.stroke()}c.rotate(-.14)}
-  if(b.pu>0&&b.mod){const u=1-b.pu/PUGNO;c.strokeStyle='#ffffffc0';c.lineWidth=5*(1-u)+1;c.beginPath();b.mod===1?c.arc(6,-34,44,.5,.5-2.5*Math.min(1,u*2),true):c.arc(4,-22,44,-.9,-.9+2.5*Math.min(1,u*2));c.stroke()}
+  if(b.pu>0&&b.mod&&!PV_SCHIAFFO.includes(w)){const u=1-b.pu/PUGNO;c.strokeStyle='#ffffffc0';c.lineWidth=5*(1-u)+1;c.beginPath();b.mod===1?c.arc(6,-34,44,.5,.5-2.5*Math.min(1,u*2),true):c.arc(4,-22,44,-.9,-.9+2.5*Math.min(1,u*2));c.stroke()}
   return 0}
 const pvFaccia=(b,w)=>({kick:b.cal>0||b.eli>0||b.sca>0&&w==='anna'?1:0,lift:b.gli||b.url>0,talk:b.url>0,mad:b.url>0,mic:w==='luca'&&!PV.fx.some(q=>q.k==='mic')&&!(b.mic>0),gira:b.cul?1:0});
 // addosso a chi è bloccato o rallentato
@@ -9583,7 +9589,7 @@ function pvPassoDoni(dt){const b=PV.b,A=PV.A,T=PV.T;for(const q of PV.ko)q.t+=dt
 // quel che muove l'arena trascina anche le cose per terra
 function pvDoniTrascina(){for(const q of PV.doni)if(q.on>=0&&!q.p)q.x+=PV.A.linee[q.on].dx||0}
 function pvPosa1(b){b.arm=null;pvMano()}
-function pvMano(){const a=PV?.b?.arm,g=a?.k==='gun',e=$('bb').querySelector('em');icon($('bb').querySelector('canvas'),g?'gun':salaIo()==='arianna'?'sberla':'pugno');e.hidden=!g;if(g)e.textContent=a.n}
+function pvMano(){const a=PV?.b?.arm,g=a?.k==='gun',e=$('bb').querySelector('em');icon($('bb').querySelector('canvas'),g?'gun':PV_SCHIAFFO.includes(salaIo())?'sberla':'pugno');e.hidden=!g;if(g)e.textContent=a.n}
 // lo sparo: tre colpi, vanno dritti. Ci si abbassa e passano sopra
 function pvSpara(b){b.cd=.4;b.vx-=b.d*70;pvScena('colpo',b.x+b.d*30,b.y-34,b.d);sfx.shot();puff(b.x+b.d*36,b.y-34,6);if(--b.arm.n<=0)pvPosa1(b);else pvMano();inBattiSubito()}
 // chi l'ha presa per primo se la tiene
@@ -11125,7 +11131,7 @@ function drawPlayer(){
   if(P.glide){path('M-26-58Q0-92 26-58Q13-66 0-58Q-13-66-26-58','#2f8f6a',INK,2.5);line(INK,1.6,-22,-60,-6,-42);line(INK,1.6,22,-60,8,-42)}
   if(P.slam)for(const x of[-16,0,16])line('#ffffff90',3,x,-70,x,-96);
   const PU=P.pu>0&&P.wep!=='skate'&&P.wep!=='gun'?1-P.pu/PUGNO:0,slancioPu=PU?tiraPugno(PU):0; // il corpo accompagna il colpo
-  if(PU){c.translate(slancioPu*6,0);c.rotate(slancioPu*.11)}
+  if(PU){c.translate(slancioPu*10,0);c.rotate(slancioPu*.11)}
   if(PU>.2&&PU<.72){const q=(PU-.2)/.52;for(let i=0;i<3;i++)line(`rgba(255,255,255,${(.85*(1-q)).toFixed(2)})`,3-i*.6,4,-40+i*8,26+q*16,-38+i*5)}
   person(LOOK[P.who],{pugno:PU,alto:P.alt,wig:L.velo,ph:P.ph,sk,run:P.sl>0||P.kick>0?0:r,sci:P.sl>0,kick:P.kick>0?Math.min(1,Math.sin(P.kick/.28*Math.PI)*1.5):0,air:tr>0||!P.on&&!sk&&!(P.sl>0),duck:P.hid,giu:sk||P.sl>0||P.hid?0:P.cr||0,vola:!P.on&&!sk&&!P.glide&&!P.carry&&!L.ride&&!P.slam&&!(P.ape>0)&&state==='play'?clamp(P.vy/520,-1,1)||.01:0,gira:P.fl>0,t:clock,hit:P.hit>0||P.push>0,sb:P.sch>0&&P.who==='arianna'?(P.rov?1:-1)*Math.max(.01,1-P.sch/SCH):0,mask:P.mask>0,joint:P.smoke>0,bag:P.bag,x:state==='dead',wep:P.wep==='skate'&&(sk||tr)||P.wep==='pugno'?0:P.wep,mic:P.who==='luca'&&!shots.some(q=>q.k==='mic'),dance:P.sing>0&&!P.urla,lift:!!P.carry||P.glide||P.sing>0&&P.urla,talk:P.sing>0,...recita(P.who)});
   if(P.ab>0&&P.who==='pergia'){star(40,-34,22,'#ffc63d',clock*9,8);star(40,-34,13,'#fff',clock*9,8)}
@@ -11354,7 +11360,7 @@ function resize(){
 }
 let last=0,cdv=0,ndv=false;
 function tick(dt){
-  clock+=dt;if(IN.on&&!PV)inPasso(dt);musica();passoSuoni(dt);if(PV)return pvPasso(dt);passoFumo(dt);passoMask(dt);fumoT=Math.max(0,fumoT-dt);if(state==='play'){const n=!!P.nd;if(n!==ndv){ndv=n;$('bd').classList.toggle('door',n)}}
+  clock+=dt;if(IN.on&&!PV)inPasso(dt);musica();passoSuoni(dt);tastoGiu();if(PV)return pvPasso(dt);passoFumo(dt);passoMask(dt);fumoT=Math.max(0,fumoT-dt);if(state==='play'){const n=!!P.nd;if(n!==ndv){ndv=n;$('bd').classList.toggle('door',n)}}
   if(state==='play'){if(stop>0)stop-=dt;else{step(dt/2);if(state==='play')step(dt/2)}if(state==='play'){conta(dt);autosalva(dt)}
     if(L.arc){fx(dt);return}
     // se il livello è appena finito la scena ha già la sua inquadratura: la telecamera del gioco non la tocca
@@ -11364,6 +11370,9 @@ function tick(dt){
   if(state==='dead'){P.deadT+=dt;if(!L.arc)P.vy+=1500*dt;const y=P.y+P.vy*dt;P.y=P.safe&&P.y<=P.safe.y?Math.min(P.safe.y,y):P.y;if(P.deadT>1.1&&IN.on&&IN.giro)return inRinasci();if(P.deadT>1.1){state='over';pan(`<h2>${P.lost?'L’avete perso':MAR[L.e[0]?.k]||lvl>4?'Vi hanno asfaltati':'Ti hanno bevuto'}</h2><p style="font-size:18px">${sfotto()}</p><div class="row"><button class="k hot" data-a="retry">Riprova dal checkpoint</button><button class="k" data-a="menu">Menu</button></div>`);show()}}
   fx(dt);
 }
+// il tasto giù fa vedere che cosa farà: in corsa scivola, da fermi ci si accuccia
+let giuV=null;
+function tastoGiu(){if(state!=='play')return;const q=PV?PV.b:P,v=!!q&&Math.abs(q.vx)>110&&(PV||!P.nd&&!L.ride&&!L.skate&&!P.hid);if(v!==giuV)$('bd').classList.toggle('vel',giuV=v)}
 let BW=0;
 function drawMenu(){const G=P.crew,N=G.length;const q=S*DPR;c.setTransform(q,0,0,q,0,0);c.translate(-cx,-cy);
   const r=document.querySelector('.col').offsetWidth;if(r)BW=r+22;const a=cx+(BW||VW*S*.4)/S+20,lar=cx+VW-14-a,z=Math.min(N<3?2.5:2.1,lar/(N+.4)/39),sp=Math.min(lar/(N+.4),z*52),x0=a+(lar-sp*N)/2,y=11*T+Math.min(46,VH*.12);luciTrap(y);c.globalAlpha=1;
