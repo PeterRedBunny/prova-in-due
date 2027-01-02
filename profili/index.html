@@ -144,7 +144,8 @@ small{font-size:13px;opacity:.85}
 #lift button.qui{background:var(--lime)}#lift button.no{background:#3a3f4e;color:#98a0b4}
 #lift button svg{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;color:#ff8a7a;background:#1c0f24;border-radius:50%;padding:4px}
 @media (max-width:760px) and (orientation:landscape){.sc{flex-wrap:nowrap;gap:14px}.sc .gr{font-size:50px}.sc table{font-size:15px;flex:none}.sc .tot>b{font-size:34px}.sc .tot span{font-size:16px}.sc .tot small{font-size:14px}}
-#snd.off{background:#ff4d3d;position:relative}#snd.off::after{content:'Audio spento';position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:700;font-size:15px;background:#ff4d3d;border-radius:8px;padding:4px 10px}#app.scena #snd.off::after{display:none}
+/* nel menu il volume sta in alto a sinistra, accanto al logo: solo il simbolo, barrato quando è spento */
+#app.nelmenu #top{right:auto;left:max(12px,env(safe-area-inset-left))}
 .mg{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:16px}.mg canvas{width:44px;height:44px;border-radius:10px;flex:none}.mg b{color:#ff8ab4}
 .vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}.vol{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:6px 12px;background:var(--plum);border-radius:12px;padding:8px 12px;}.vol>b{font-size:17px;grid-column:1/3}.vol .k{width:52px;flex:none;padding:0;text-align:center;font-size:26px;line-height:1}.vol .k:disabled{opacity:.4;cursor:default}
 .vol i{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;height:26px}.vol u{border-radius:3px;background:#1c0f24}.vol u.on{background:var(--lime)}.vol output{grid-row:1;grid-column:3;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -161,10 +162,11 @@ small{font-size:13px;opacity:.85}
 .basso .sm:not(:only-child) canvas{width:92px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
 .tb{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;text-align:left;background:var(--plum);color:var(--paper);border:3px solid var(--lime);border-radius:12px;padding:5px 12px;min-height:56px;line-height:1.15}.sd .tb{flex-direction:row;justify-content:flex-start;text-align:left}.tb canvas{width:44px;height:44px;flex:none}.tb span{display:grid;flex:1;min-width:0}.tb b{font-size:17px}.tb small{font-size:13px;opacity:.85}.tb em{font-style:normal;font-weight:700;color:var(--lime);font-size:15px}
 /* profilo */
-#mpa{position:absolute;display:flex;gap:9px;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 168px);}#mpa .k{min-height:44px;padding:4px 16px;box-shadow:0 0 0 3px var(--ink)}
+#mpa{position:absolute;display:flex;gap:9px;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));}#mpa .k{min-height:44px;padding:4px 16px;box-shadow:0 0 0 3px var(--ink)}
 .prf{display:grid;gap:10px;max-width:430px;margin:0}.prf.due{grid-template-columns:1fr 1fr;gap:10px 22px;max-width:none;align-items:start}.prf h2{grid-column:1/-1;margin:0}.prc,.prx{display:grid;gap:9px;min-width:0}.prx p,.prx .row{margin:0}.prc>input{width:100%;box-sizing:border-box;min-height:50px;padding:6px 14px;border:2px solid #fff6e660;border-radius:10px;background:#1c0f24;color:var(--paper);font:700 20px/1.2 Barlow,system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto}.prc>input:focus{outline:3px solid var(--lime);outline-offset:1px}.prc label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}.prc label input{width:26px;height:26px;accent-color:var(--lime);margin:0}.pra{background:#ffc63d;color:#1c0f24;border-radius:10px;padding:9px 14px;font-size:16px;line-height:1.25;font-weight:600}.pra b{display:block;font:400 19px/1.2 "Dela Gothic One",Impact,sans-serif}#prm{font-weight:700;color:#ffc63d;min-height:1.3em}
 .prd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.prd>div{display:grid;gap:5px;align-content:center;background:var(--plum);border-radius:12px;padding:12px 16px}.prd b{font-size:22px}.prd.uno{grid-template-columns:auto 1fr;background:var(--plum);border-radius:12px}.prd canvas{width:96px;height:96px}
 /* amici */
+#mav{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;min-height:36px;padding:4px 14px;border-radius:10px;background:#1c0f24d0;color:var(--paper);font-weight:600;font-size:15px;animation:mav .5s ease-out}@keyframes mav{from{opacity:0;transform:translateY(-6px)}}
 .amw{display:grid;gap:9px}.amw h2,.amw p,.amw .row{margin:0}.amt{display:flex;align-items:center;justify-content:space-between;gap:12px}.amm{font-weight:700;color:#ffc63d}.fr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:3px 16px 3px 8px;min-height:64px}.fr canvas{width:50px;height:60px;flex:none}.fr span{flex:1;min-width:0}.fr b{display:block;font-size:19px;line-height:1.15}.fr small{display:flex;align-items:center;gap:6px;font-size:15px}.fr i{width:10px;height:10px;border-radius:50%;background:#9a8fa0}.fr .s0{background:#3fae4a}.fr .s1{background:#ff9a2e}.fr em{font-style:normal;font-weight:700;font-size:17px}.rq{display:flex;align-items:center;gap:9px;border:2px solid #fff6e660;border-radius:12px;padding:6px 8px 6px 14px}.rq span{flex:1;min-width:0}.rq.at{opacity:.8}
 .fila{display:flex;justify-content:space-between;border-bottom:9px solid #6b5168;border-radius:0 0 5px 5px;padding:0 4px}.fila canvas{flex:1 1 0;min-width:0;max-width:75px;height:auto;aspect-ratio:75/124}.fila .no{filter:brightness(0) opacity(.45)}.aml{display:flex;justify-content:space-between;font-weight:700;font-size:17px}.ambr{height:12px;border-radius:6px;background:#4a3350;overflow:hidden}.ambr i{display:block;height:100%;background:var(--lime);border-radius:6px}
 /* joypad o frecce */
@@ -223,7 +225,7 @@ small{font-size:13px;opacity:.85}
 <small>Personaggi e fatti inventati, linguaggio da adulti.</small>
 </div>
 <button id="beta" aria-label="Beta: segnala un bug o manda un’idea">BETA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12h-9l-5 5v-5H3z" fill="currentColor"/><path d="M7.500 8.500h9M7.500 12h6" stroke="#b6f03c" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div id="mpa"><button id="mam" class="k lime" hidden>Amici</button><button id="mpr" class="k" hidden>Profilo</button></div>
+<div id="mpa"><button id="mam" class="k lime" hidden>Amici</button><button id="mpr" class="k" hidden>Profilo</button><button id="mav" hidden role="status"></button></div>
 <button id="mapp" class="k" hidden>Installa l’app</button>
 </section>
 <section id="info" class="scr dim" hidden><div class="pan"></div></section>
@@ -607,7 +609,7 @@ const AUDIO={"musica":{"casa-di-sid":"../suoni/7a40bda2a1413668.mp3","mucho-mach
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='3904580949';
+const VERSIONE='1279204872';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -3161,6 +3163,8 @@ const EN={
 "Mondo 2":"World 2",
 "Punti":"Points",
 "{} su 25":"{} of 25",
+"{} vuole essere tuo amico":"{} wants to be your friend",
+"{} richieste di amicizia":"{} friend requests",
 };
 // ---------- Secondo capitolo: traduzioni (stesso formato di inglese.js) ----------
 Object.assign(EN,{
@@ -7693,6 +7697,8 @@ const duro=c=>duri.has(c)&&capFinito(c);
 function setDuro(c,v){v?duri.add(c):duri.delete(c);store.set('duro',[...duri].join())}
 // il menu segue la storia: con Difficile acceso sull'ultimo capitolo finito, si riparte dal primo livello non ancora battuto così. -1 = si va avanti normali
 function puntoDuro(){const c=ultimoCap();if(!duro(c))return-1;const q=leggiCorsa();if(q?.hard&&capDi(q.lvl)===c)return q.lvl;for(let i=c*5;i<c*5+5;i++)if(!mon[i+'m'])return i;return c*5}
+// quale personaggio serve lo deve capire chi gioca: restano solo le scritte che spiegano un colpo nuovo
+const diceChi=t=>/^Tocca la faccia|^Laser fitti/.test(t)||/\b(Sid|Pergia|Peter|Valerio|Luca|Furly|Zanin|Arianna)\b/.test(t)&&!/fulmine|^Luca è qui/.test(t);
 let P,cx=0,cy=0,parts=[],floats=[],shots=[],shake=0,stop=0,slow=0,banner=null,keep=null,run={},afterTalk=null;
 const inp={l:0,r:0,d:0,j:0,b:0,a:0,c:0,s:0};let jb=0;
 const CUORI=4; // cuori di partenza, in ogni livello e in ogni modalità
@@ -7990,7 +7996,7 @@ function step(dt){
       if(h.x+76>P.x-10&&Math.abs(P.y-h.y)<2*T&&!P.hid){P.inv=0;P.mask=0;P.dash=0;hurt(h.x);h.x=P.x-560}}}
   if(L.boss){const f=L.boss.who==='don'?don:L.boss.pat?mostro:boss;IN.on?inBoss(f,ed,dt):f(ed,dt)}if(state!=='play')return;
   if(L.exit&&!L.thief&&P.x>L.exit.x-34&&P.y<L.exit.y+40&&(!L.exit.top||P.on&&P.y<L.exit.y+5)&&(!L.exit.fumo||P.x<L.exit.x+34&&L.boss.t>1.6)&&(!L.boss||L.boss.st==='ko')&&!L.boss?.pat)finish();
-  banner=null;for(const q of L.tips)if(Math.abs(q.x-P.x)<150&&(q.y===undefined||Math.abs(q.y*T-P.y)<100))banner=q.t;
+  banner=null;for(const q of L.tips)if(!diceChi(q.t)&&Math.abs(q.x-P.x)<150&&(q.y===undefined||Math.abs(q.y*T-P.y)<100))banner=q.t;
 }
 // saltargli in testa lo stende, sbatterci contro costa un cuore
 function contatto(e){
@@ -11295,7 +11301,7 @@ function guardaClick(g){let[k,v]=g.split(':');if(k==='w')gw=v;if(k==='s')gs=v;if
     if(apriOro(gw)){gs='oro';sfx.win();setTimeout(()=>sfx.win(),350)}dressAll();dripSave()}
   guardaroba()}
 function show(){
-  $('menu').hidden=state!=='menu';$('top').style.zIndex=state==='menu'?3:'';$('info').classList.toggle('mappa',state==='info'&&schermo==='map');$('info').hidden=!['info','pause','over','win','rule','mini'].includes(state);$('pad').hidden=!(state==='play'&&(touch||joy));$('pad').classList.toggle('arc',!!L?.arc);$('pau').hidden=state!=='play';
+  $('menu').hidden=state!=='menu';app.classList.toggle('nelmenu',state==='menu');$('top').style.zIndex=state==='menu'?3:'';$('info').classList.toggle('mappa',state==='info'&&schermo==='map');$('info').hidden=!['info','pause','over','win','rule','mini'].includes(state);$('pad').hidden=!(state==='play'&&(touch||joy));$('pad').classList.toggle('arc',!!L?.arc);$('pau').hidden=state!=='play';
   $('crew').hidden=state!=='play'||P.crew.length<2;$('talk').hidden=$('skip').hidden=state!=='talk';app.classList.toggle('scena',state==='talk');$('car').hidden=state!=='carica';$('keys').hidden=!(state==='play'&&!touch&&!joy&&!Object.keys(CMD.tasti).length);if(!app.classList.contains('edit'))touchApplica();if(state!=='play'){$('lift').hidden=true;$('lift').dataset.k='';for(const k in inp)inp[k]=0;for(const[i]of PB0)$(i).classList.remove('on');FG0()}
   if(state==='menu'){const u=ultimoCap(),f=duro(u);$('mod').hidden=u<0;const n=store.get('fin')==='1'?Math.max(25,best):best;$('mdc').textContent=(u<5?'Capitolo ':'Mondo 2, cap. ')+(u%5+1);$('mnc').textContent=n<25?'Livello '+(n+1):'Mondo 2, liv. '+(n-24);$('mno').setAttribute('aria-checked',!f);$('mdi').setAttribute('aria-checked',f);const[a,b]=puntoStoria();$('qui').textContent=a;$('qn').textContent=b;inTasto();queueMicrotask(menuSta)}
 }
@@ -12863,22 +12869,31 @@ const amScrivi=(W,altro)=>amChiedi(':commit',{writes:W},altro),amMetti=(dove,o,s
 // ---- la mia scheda ----
 const amMia=()=>JSON.stringify({l:Math.max(best,prog),p:drip.pt,w:inMieiAbiti(),mi:IN_MIM.map(k=>skin(k)),b:sbloccati(),t:salaIo()}),amDove=()=>document.hidden?2:IN.on&&(PV||IN.mondo===L)||['play','pause','talk','dead','rule','mini'].includes(state)?1:0;
 async function amBatti(via){
-  if(!prIo||amSpento||!via&&document.hidden)return;const s=amMia(),g=amDove(),k=s+g+prIo.u,ora=performance.now();if(!via&&ora-amUlt<(k===amDetto?11e4:2e4))return;
+  if(!prIo||amSpento||!via&&document.hidden)return;const s=amMia(),g=amDove(),k=s+g+prIo.u,ora=performance.now();if(!via&&ora-amUlt<(k===amDetto?11e4:5e3))return;
   amUlt=ora;const u=prIo.u;try{const j=await amScrivi([amMetti('nomi/'+prIo.n.toLowerCase(),{u}),amMetti('schede/'+u,{n:prIo.n,s,g})],{keepalive:!!via});amDetto=k;if(j.commitTime)amOra=Date.parse(j.commitTime)-Date.now()}catch(e){if(e.st===403)amSpento=1}}
 // ---- i miei amici ----
-async function amCarica(){
-  if(!prIo||amOcc)return;amOcc=1;amVisto=performance.now();const u=prIo.u;
+async function amCarica(schede=1){
+  for(let k=0;schede&&amOcc&&k<80;k++)await new Promise(r=>setTimeout(r,100));if(!prIo||amOcc)return;amOcc=1;amVisto=performance.now();const u=prIo.u;
   try{const R=await amChiedi(':runQuery',{structuredQuery:{from:[{collectionId:'amici'}],where:{fieldFilter:{field:{fieldPath:'m'},op:'ARRAY_CONTAINS',value:{stringValue:u}}},limit:60}});if(prIo?.u!==u)return;
     const L=[];for(const r of Array.isArray(R)?R:[])if(r.document){const d=amV(r.document.fields),io=d.da===u,x=d.m?.find(q=>q!==u),n=io?d.np:d.nd;if(x&&AM_NICK.test(n))L.push({u:x,n,ok:d.ok===true,io})}
-    await Promise.all(L.filter(a=>a.ok).slice(0,AM_MAX).map(async a=>{try{const j=await amChiedi('/schede/'+a.u),f=amV(j.fields),s=JSON.parse(f.s),q=amS.get(a.u)||{};q.t=Date.parse(j.updateTime);q.g=inN(f.g,0,2)|0;q.l=inN(s.l,0,ULTIMO)|0;q.p=inN(s.p,0,1e9)|0;q.b=inL(s.b,20).filter(w=>CREW.includes(w));q.w=CREW.includes(s.t)?s.t:'valerio';if(s.w&&typeof s.w==='object')inPrendiAbiti(q,s.w,inL(s.mi,4));if(AM_NICK.test(f.n))a.n=f.n;amS.set(a.u,q)}catch{}}));
+    if(schede)await Promise.all(L.filter(a=>a.ok).slice(0,AM_MAX).map(a=>amScheda(a).catch(()=>{})));
     if(prIo?.u!==u)return;const st=a=>a.ok?amStato(a.u):9;amL=L.sort((a,b)=>st(a)-st(b)||a.n.localeCompare(b.n));amErr=''}
   catch(e){amErr=e.st===403?'Gli amici non sono ancora accesi.':prDice(e)}
-  finally{amOcc=0;amBottone();if(amQui()&&amPag!=='metti')amUI()}}
-let amErr='';
+  finally{amOcc=0;amBottone();amAvviso();amRidisegna()}}
+let amErr='',amFir='',amUnaT=0;
+// la scheda di un amico: a che punto è e com'è vestito adesso
+async function amScheda(a){const j=await amChiedi('/schede/'+a.u,null,{cache:'no-store'}),f=amV(j.fields),s=JSON.parse(f.s),q=amS.get(a.u)||{};q.t=Date.parse(j.updateTime);q.g=inN(f.g,0,2)|0;q.l=inN(s.l,0,ULTIMO)|0;q.p=inN(s.p,0,1e9)|0;q.b=inL(s.b,20).filter(w=>CREW.includes(w));q.w=CREW.includes(s.t)?s.t:'valerio';if(s.w&&typeof s.w==='object')inPrendiAbiti(q,s.w,inL(s.mi,4));if(AM_NICK.test(f.n))a.n=f.n;amS.set(a.u,q)}
+// si ridisegna solo se è cambiato qualcosa
+const amRidisegna=()=>{const k=JSON.stringify([amErr,(amL||[]).map(a=>{const q=amS.get(a.u);return[a.u,a.n,a.ok,q&&[amStato(a.u),q.l,q.p,q.b,q.w,q.abk]]})]);if(amQui()&&amPag!=='metti'&&k!==amFir)amUI();amFir=k};
+// col profilo di un amico aperto si guarda solo lui, spesso: se si cambia, lo vedi
+async function amUna(){const a=amL?.find(a=>a.u===amChi&&a.ok),u=prIo.u;amUnaT=performance.now();if(a)try{await amScheda(a);if(prIo?.u===u)amRidisegna()}catch{}}
+// richiesta nuova: una riga sotto il tasto Amici, una volta sola, e se ne va da sé
+function amAvviso(){if(state!=='menu')return;let v=[];try{v=JSON.parse(store.get('amvisti')||'[]')}catch{}const R=amRic(),N=R.filter(a=>!v.includes(a.u));if(!N.length)return;store.set('amvisti',JSON.stringify(R.map(a=>a.u)));
+  const e=$('mav');e.textContent=N.length>1?N.length+' richieste di amicizia':N[0].n+' vuole essere tuo amico';e.hidden=false;clearTimeout(amAvviso.t);amAvviso.t=setTimeout(()=>e.hidden=true,7e3)}
 // 0 online, 1 in partita, 2 offline
 const amStato=u=>{const q=amS.get(u);return!q||q.g===2||Date.now()+amOra-q.t>24e4?2:q.g},AM_DI=['Online','In partita','Offline'];
 const amRic=()=>(amL||[]).filter(a=>!a.ok&&!a.io);
-async function amFai(W){amMsg='Un attimo…';amUI();try{await amScrivi(W);amMsg='';await amCarica();return 1}catch(e){amMsg=e.st===403?'Non si può fare.':prDice(e);amUI();return 0}}
+async function amFai(W){amMsg='Un attimo…';amUI();try{await amScrivi(W);amMsg=amFir='';await amCarica();return 1}catch(e){amMsg=e.st===403?'Non si può fare.':prDice(e);amUI();return 0}}
 async function amAggiungi(){
   const n=$('amn').value.trim(),no=t=>{$('prm').textContent=t};if(!AM_NICK.test(n))return no('Il nickname va da 3 a 14 lettere o numeri, senza spazi.');
   if(n.toLowerCase()===prIo.n.toLowerCase())return no('Questo sei tu. Amico di te stesso, che tristezza.');no('Un attimo…');
@@ -12902,15 +12917,15 @@ function amUI(){
     for(const m of $('info').querySelectorAll('[data-u]')){const q=amS.get(m.dataset.u);if(q)amOmo(m,q,q.w)}amMsg=''}
   show();if(su)$('info').scrollTop=su}
 function amClick(a){const u=a.replace(/^(chi|via|si|no)/,'');if(a==='menu')return menu();if(['lista','metti','togli'].includes(a)){amMsg='';amPag=a;return amUI()}
-  if(a.startsWith('chi')){amPag='chi';amChi=u;return amUI()}if(a.startsWith('via')||a.startsWith('no'))return amVia(u);if(a.startsWith('si'))return amSi(u)}
+  if(a.startsWith('chi')){amPag='chi';amChi=u;amUI();return void amUna()}if(a.startsWith('via')||a.startsWith('no'))return amVia(u);if(a.startsWith('si'))return amSi(u)}
 $('info').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;e.stopImmediatePropagation();wake();amClick(b.dataset.am)},true);
 const amBottone=()=>{const b=$('mam'),n=amRic().length;b.hidden=!prSi()||!prIo;b.textContent=n?'Amici ('+n+')':'Amici'};
-on('mam',()=>{amPag='lista';amUI();amCarica();amBatti()});
+for(const b of['mam','mav'])on(b,()=>{$('mav').hidden=true;amPag='lista';amUI();amCarica();amBatti()});
 // chi cambia profilo non si porta dietro gli amici dell'altro
 let amDi=prIo?.u;
 if(prSi()){amBottone();
   setInterval(()=>{if(prIo?.u!==amDi){amDi=prIo?.u;amL=null;amS.clear();amDetto='';amUlt=amVisto=-1e9;amSpento=0;amErr='';amBottone()}if(!prIo||document.hidden)return;amBatti();
-    const da=performance.now()-amVisto;if(!amOcc&&(amQui()&&da>3e4||state==='menu'&&da>18e4))amCarica()},2e3);
+    const da=performance.now()-amVisto;if(amQui()&&amPag==='chi'){if(performance.now()-amUnaT>4500)amUna()}else if(!amOcc&&(amQui()&&da>15e3||state==='menu'&&da>25e3))amCarica(amQui()?1:0)},2e3);
   document.addEventListener('visibilitychange',()=>{if(prIo){amUlt=-1e9;amBatti(document.hidden)}})}
 }
 </script>
