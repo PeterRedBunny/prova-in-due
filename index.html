@@ -13326,6 +13326,25 @@ if(prSi()){amBottone();
   setInterval(()=>{if(prIo?.u!==amDi){amDi=prIo?.u;amL=null;amS.clear();amDetto='';amUlt=amVisto=-1e9;amSpento=0;amErr='';amBottone()}if(!prIo||document.hidden)return;amBatti();
     const da=performance.now()-amVisto;if(amQui()&&amPag==='chi'){if(performance.now()-amUnaT>4500)amUna()}else if(!amOcc&&(amQui()&&da>15e3||state==='menu'&&da>25e3))amCarica(amQui()?1:0)},2e3);
   document.addEventListener('visibilitychange',()=>{if(prIo){amUlt=-1e9;amBatti(document.hidden)}})}
+/*VECCHIO-LINK*/
+// ---------- Link vecchio (prova-in-due): all'apertura, prima del menu, si dice come passare al gioco nuovo ----------
+{const NUOVO='https://peterredbunny.github.io/La-Panetta/';let visto=false,da=false,firma='';
+for(const[i,e]of Object.entries({'Ci spostiamo!':'We’re moving!','Questo è il link vecchio, tra un po’ non ci sarà più.':'This is the old link, soon it will be gone.','Non perdi niente: bastano tre passi.':'You won’t lose anything: it takes three steps.','Crea il profilo':'Create your profile','Salva tutti i tuoi progressi.':'It saves all your progress.','Il tuo profilo':'Your profile','Progressi salvati':'Progress saved','Sto salvando…':'Saving…','Chiedi il link a Peter':'Ask Peter for the link','È quello del gioco nuovo.':'It’s the one for the new game.','Entra col profilo':'Log in with your profile','Stesso nickname e password: ritrovi tutto.':'Same nickname and password: everything is there.','Ce l’ho già':'I already have one','Lo faccio dopo':'I’ll do it later','Sei a posto!':'You’re all set!','I tuoi progressi sono al sicuro. Mancano solo due passi.':'Your progress is safe. Just two steps left.','Apri il gioco nuovo':'Open the new game','Gioca ancora qui':'Keep playing here'}))TRAD.set(i,e);
+document.head.insertAdjacentHTML('beforeend','<style>#info:has(.vl){background:#1c0f24}.vl{max-width:700px}.vl h2{margin:0 0 8px}.vl>p{margin:0 0 16px;line-height:1.4}.vl ol{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vl li{background:var(--plum);border:3px solid #0000;border-radius:14px;padding:12px 14px;line-height:1.3}.vl i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff6e6;color:#1c0f24;font:400 16px/1 "Dela Gothic One",Impact,sans-serif;margin-bottom:8px}.vl li b{display:block;font-size:18px;margin-bottom:2px}.vl li span{font-size:15px;opacity:.85;overflow-wrap:anywhere}.vl .ok{border-color:var(--lime)}.vl .ok i{background:var(--lime)}.vl .row{margin:0}@media(max-height:345px),(max-width:345px){.vl h2{margin:0}.vl>p{margin:0 0 8px;font-size:15px}.vl ol{margin:0 0 10px}.vl li{padding:8px 12px}.vl i{margin-bottom:4px;width:24px;height:24px}.vl li b{font-size:16px}.vl li span{font-size:14px}}</style>');
+const salvo=()=>!!prIo&&!!prIo.t&&!prSporco()&&!prScelta;
+function disegna(){const ok=salvo(),f=[ok,!!prIo,prStato].join();if(f===firma)return;firma=f;
+  const passo=(n,t,d,c='')=>`<li class="${c}"><i>${n}</i><b>${t}</b><span>${d}</span></li>`,guaio=/^(Senza rete|Non sono)/.test(prStato);
+  pan(`<div class="vl"><h2>${ok?'Sei a posto!':'Ci spostiamo!'}</h2><p>${ok?'I tuoi progressi sono al sicuro. Mancano solo due passi.':'<span>Questo è il link vecchio, tra un po’ non ci sarà più.</span><br><b>Non perdi niente: bastano tre passi.</b>'}</p><ol>${ok?passo(1,'Progressi salvati',prIo.n,'ok'):prIo?passo(1,'Il tuo profilo',guaio?prStato:'Sto salvando…'):passo(1,'Crea il profilo','Salva tutti i tuoi progressi.')}${passo(2,'Chiedi il link a Peter','È quello del gioco nuovo.')}${passo(3,'Entra col profilo','Stesso nickname e password: ritrovi tutto.')}</ol><div class="row">${prIo?(ok&&!appAperta()?'<button type="button" class="k hot" data-vl="nuovo">Apri il gioco nuovo</button>':'')+`<button type="button" class="k ${ok&&appAperta()?'hot':''}" data-vl="via">Gioca ancora qui</button>`:'<button type="button" class="k hot" data-vl="crea">Crea il profilo</button><button type="button" class="k" data-vl="entra">Ce l’ho già</button><button type="button" class="k" data-vl="via">Lo faccio dopo</button>'}</div></div>`)}
+const qui=()=>state==='info'&&schermo==='vecchio';
+function apri(){visto=true;da=false;if(state!=='info')attract();state='info';schermo='vecchio';$('info').classList.remove('pieno');firma='';disegna();show();if(prIo&&!salvo())prGiro(1)}
+// un telefono vuoto aspetta che il gioco abbia provato a riprendersi i progressi da solo
+const posso=()=>!visto&&state==='menu'&&!IN.on&&!AT&&prSi()&&(!cpVuoto()||cpPronto);
+const prima=inAvvio;inAvvio=function(){prima();if(posso())apri()};
+setInterval(()=>{if(qui()){if(prScelta)prUI();else disegna()}else if(posso())apri()},500);
+const via=PR_ACT.via;PR_ACT.via=()=>{if(da)apri();else via()};
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-vl]');if(!b)return;e.stopImmediatePropagation();wake();const a=b.dataset.vl;
+  if(a==='nuovo')location.href=NUOVO;else if(a==='via'){if(prScelta)prUI();else menu()}else{da=true;prVista=a;prMsg='';prUI()}},true)}
+/*FINE-VECCHIO-LINK*/
 }
 </script>
 </body>
