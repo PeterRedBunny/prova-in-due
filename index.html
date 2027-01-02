@@ -160,6 +160,10 @@ small{font-size:13px;opacity:.85}
 .sd{display:grid;gap:8px;align-content:start;min-width:0}.sm,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{grid-template-columns:repeat(5,1fr);gap:6px}.sd button{min-width:0;background:var(--plum);color:var(--paper);border:3px solid #0000;border-radius:12px;padding:5px;text-align:center;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.sd button:disabled{opacity:1;cursor:default}.sd .su{border-color:var(--lime)}.sd b{font-size:15px}.sm canvas{width:130px;max-width:100%;height:auto}.sm span{display:flex;align-items:center;gap:6px;white-space:nowrap}.sm small{background:#ffc63d;color:var(--ink);font-weight:700;font-size:12px;padding:1px 7px;border-radius:7px}
 .basso .sm:not(:only-child) canvas{width:92px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
 .tb{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;text-align:left;background:var(--plum);color:var(--paper);border:3px solid var(--lime);border-radius:12px;padding:5px 12px;min-height:56px;line-height:1.15}.sd .tb{flex-direction:row;justify-content:flex-start;text-align:left}.tb canvas{width:44px;height:44px;flex:none}.tb span{display:grid;flex:1;min-width:0}.tb b{font-size:17px}.tb small{font-size:13px;opacity:.85}.tb em{font-style:normal;font-weight:700;color:var(--lime);font-size:15px}
+/* profilo */
+#mpr{position:absolute;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 168px);min-height:44px;padding:4px 16px;box-shadow:0 0 0 3px var(--ink)}
+.prf{display:grid;gap:10px;max-width:430px;margin:0}.prf.due{grid-template-columns:1fr 1fr;gap:10px 22px;max-width:none;align-items:start}.prf h2{grid-column:1/-1;margin:0}.prc,.prx{display:grid;gap:9px;min-width:0}.prx p,.prx .row{margin:0}.prc>input{width:100%;box-sizing:border-box;min-height:50px;padding:6px 14px;border:2px solid #fff6e660;border-radius:10px;background:#1c0f24;color:var(--paper);font:700 20px/1.2 Barlow,system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto}.prc>input:focus{outline:3px solid var(--lime);outline-offset:1px}.prc label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}.prc label input{width:26px;height:26px;accent-color:var(--lime);margin:0}.pra{background:#ffc63d;color:#1c0f24;border-radius:10px;padding:9px 14px;font-size:16px;line-height:1.25;font-weight:600}.pra b{display:block;font:400 19px/1.2 "Dela Gothic One",Impact,sans-serif}#prm{font-weight:700;color:#ffc63d;min-height:1.3em}
+.prd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.prd>div{display:grid;gap:5px;align-content:center;background:var(--plum);border-radius:12px;padding:12px 16px}.prd b{font-size:22px}.prd.uno{grid-template-columns:auto 1fr;background:var(--plum);border-radius:12px}.prd canvas{width:96px;height:96px}
 /* joypad o frecce */
 .cmv{display:flex;gap:10px;margin:0 0 12px}.cmv button{display:flex;align-items:center;gap:12px;min-width:170px;min-height:64px;padding:6px 16px 6px 10px;border:3px solid #0000;border-radius:12px;background:var(--plum);color:var(--paper);font-size:17px;font-weight:700}.cmv [aria-pressed=true]{border-color:var(--lime);background:#3f7a22}.cmv svg{width:56px;height:48px;flex:none}
 /* scelta del personaggio */
@@ -216,6 +220,7 @@ small{font-size:13px;opacity:.85}
 <small>Personaggi e fatti inventati, linguaggio da adulti.</small>
 </div>
 <button id="beta" aria-label="Beta: segnala un bug o manda un’idea">BETA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12h-9l-5 5v-5H3z" fill="currentColor"/><path d="M7.500 8.500h9M7.500 12h6" stroke="#b6f03c" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button id="mpr" class="k" hidden>Profilo</button>
 <button id="mapp" class="k" hidden>Installa l’app</button>
 </section>
 <section id="info" class="scr dim" hidden><div class="pan"></div></section>
@@ -599,7 +604,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='1388296536';
+const VERSIONE='813228796';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -3080,6 +3085,46 @@ const EN={
 "1 volta primo":"first once",
 "{} volte primo":"first {} times",
 "1 livello":"1 level",
+"Profilo":"Profile",
+"Entra col tuo profilo":"Sign in",
+"Crea il tuo profilo":"Create your profile",
+"Crea profilo":"Create profile",
+"Ho già un profilo":"I have a profile",
+"Gioca senza profilo":"Play without a profile",
+"Nickname":"Nickname",
+"Password":"Password",
+"Ripeti la password":"Repeat the password",
+"Mostra la password":"Show password",
+"Attenzione":"Careful",
+"Segnati la password nelle note. Se la perdi non c’è modo di recuperarla.":"Write your password down in your notes. If you lose it, there’s no way to get it back.",
+"Non riesco a collegarmi. Controlla internet e riprova.":"I can’t connect. Check your internet and try again.",
+"Questo nickname è già preso.":"This nickname is already taken.",
+"Nickname o password sbagliati.":"Wrong nickname or password.",
+"Troppi tentativi. Aspetta qualche minuto e riprova.":"Too many attempts. Wait a few minutes and try again.",
+"La password è troppo corta.":"The password is too short.",
+"Qualcosa non ha funzionato. Riprova tra poco.":"Something went wrong. Try again shortly.",
+"Devi rientrare nel profilo.":"You need to sign in again.",
+"Senza rete: salvo appena torna.":"No connection: I’ll save as soon as it’s back.",
+"Non sono riuscito a salvare online. Riprovo tra poco.":"I couldn’t save online. I’ll try again shortly.",
+"Salvato.":"Saved.",
+"Non sono riuscito a caricare i progressi del profilo.":"I couldn’t load the profile’s progress.",
+"Il nickname va da 3 a 14 lettere o numeri, senza spazi.":"The nickname must be 3 to 14 letters or numbers, no spaces.",
+"La password deve avere almeno 8 caratteri.":"The password must be at least 8 characters long.",
+"Scrivi la password.":"Enter your password.",
+"Le due password non sono uguali.":"The two passwords don’t match.",
+"Non ho ancora salvato online: ci vuole internet.":"Not saved online yet: you need internet.",
+"Di chi sono?":"Whose are these?",
+"Su questo telefono ci sono i progressi del profilo":"This phone has the progress of the profile",
+"Sono miei, portali qui":"They’re mine, bring them here",
+"Parto da zero":"Start from zero",
+"Quale partita tieni?":"Which game do you keep?",
+"L’altra resta da parte su questo telefono.":"The other one stays set aside on this phone.",
+"Nel profilo":"In the profile",
+"Su questo telefono":"On this phone",
+"Tieni questa":"Keep this one",
+"Ciao {}":"Hi {}",
+"Riprendi la partita di prima":"Go back to the previous game",
+"Esci dal profilo":"Sign out",
 };
 // ---------- Secondo capitolo: traduzioni (stesso formato di inglese.js) ----------
 Object.assign(EN,{
@@ -12676,6 +12721,99 @@ Object.assign(STANZE,{
 'Re Camino':{n:'LA CANNA FUMARIA',t:'L’aria calda vi porta su: tenete premuto salto sopra le grate',
   f(coin){for(const x of[4.6,12,19.4])vento(x,3.4);pl(7.8,5.2,3.4);pl(15.2,4.6,3.4);pl(22.6,4,6);co(8.2,4,3);co(15.6,3.4,3);coin(27.4,2.800)},p(){s2_guardieSt('s2_brace',[[7.8,11],[15.2,18.4]])}},
 });
+// ---------- Profilo: nickname e password, per ritrovare i progressi su ogni telefono ----------
+// Accesso e dati stanno su Firebase (piano gratuito), chiamato direttamente senza la sua libreria. Le password non passano mai da qui dentro se non per entrare: non si salvano.
+// Chi può leggere e scrivere lo decide il servizio con le regole di firebase/regole.txt, non il gioco: la chiave qui sotto è pubblica per natura.
+// Il salvataggio vero resta quello del telefono (store): senza profilo, o senza rete, si gioca come sempre.
+// Niente email: il nickname diventa un indirizzo finto, che serve solo al servizio per tenerlo unico. Una password persa non si recupera.
+const PR=window.PRPROVA||{key:'AIzaSyDyATqOWOY8J33oy8uAs9wgh0x7KMvpfas',prog:'la-panetta-2e2e1'},PR_ID=PR.id||'https://identitytoolkit.googleapis.com',PR_TK=PR.tk||'https://securetoken.googleapis.com',PR_FS=PR.fs||'https://firestore.googleapis.com';
+const PR_CASA='@giocatori.panetta.example',PR_MIN=8,prSi=()=>IN_SITO&&!!PR.key;
+// prIo = {u:utente, n:nickname, r:gettone per rientrare, t:versione vista online, i:impronta di quello che c'è online}
+let prIo=leggi('prof',null),prTok='',prScade=0,prOcc=0,prStato='',prScelta=null,prVista='entra',prMsg='',prDopo=-1e9;
+const prSalva=()=>{if(prIo)store.set('prof',JSON.stringify(prIo));else try{localStorage.removeItem('panetta_prof')}catch{}};
+class PrErr extends Error{}
+async function prChiama(url,corpo,altro={}){let r;
+  try{r=await fetch(url,{method:corpo?'POST':'GET',...corpo?{body:JSON.stringify(corpo)}:{},...altro,headers:{...corpo||altro.body?{'content-type':'application/json'}:{},...altro.headers},signal:AbortSignal.timeout?.(15e3)})}catch{throw new PrErr('rete')}
+  let j={};try{j=await r.json()}catch{}if(!r.ok){const e=new PrErr(String(j.error?.status==='FAILED_PRECONDITION'||j.error?.status==='ALREADY_EXISTS'||j.error?.status==='NOT_FOUND'?j.error.status:j.error?.message||'HTTP '+r.status).split(' ')[0]);e.st=r.status;throw e}return j}
+const PR_DETTO={rete:'Non riesco a collegarmi. Controlla internet e riprova.',EMAIL_EXISTS:'Questo nickname è già preso.',INVALID_LOGIN_CREDENTIALS:'Nickname o password sbagliati.',EMAIL_NOT_FOUND:'Nickname o password sbagliati.',INVALID_PASSWORD:'Nickname o password sbagliati.',TOO_MANY_ATTEMPTS_TRY_LATER:'Troppi tentativi. Aspetta qualche minuto e riprova.',WEAK_PASSWORD:'La password è troppo corta.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'La password è troppo corta.'};
+const prDice=e=>PR_DETTO[e.message]||'Qualcosa non ha funzionato. Riprova tra poco.';
+async function prGettone(){if(prTok&&Date.now()<prScade)return prTok;
+  try{const j=await prChiama(PR_TK+'/v1/token?key='+PR.key,null,{method:'POST',body:JSON.stringify({grant_type:'refresh_token',refresh_token:prIo.r})});prTok=j.id_token;prScade=Date.now()+(+j.expires_in-120)*1e3;if(prIo&&j.refresh_token){prIo.r=j.refresh_token;prSalva()}return prTok}
+  catch(e){if(e.st===400||e.st===403){prIo=null;prTok='';prSalva();prMsg='Devi rientrare nel profilo.';prBottone();prQui()&&prUI()}throw e}}
+// ---- quello che viaggia: il codice del salvataggio, senza la partita a metà ----
+const prMio=()=>cpVuoto()?'':codiceSalva(['corsa']);
+// dove guarda la mappa cambia di continuo e non è un progresso
+const prImp=()=>cpVuoto()?'':impronta(codiceSalva(['corsa','mappa','mapsu'])),prSporco=()=>!!prIo&&prImp()!==prIo.i;
+const PR_DOC='projects/'+PR.prog+'/databases/(default)/documents',prNome=()=>PR_DOC+'/salvataggi/'+prIo.u,prUrl=()=>PR_FS+'/v1/'+prNome();
+async function prLeggi(){const k=await prGettone();try{const j=await prChiama(prUrl(),null,{headers:{authorization:'Bearer '+k}});return{t:j.updateTime,c:j.fields?.c?.stringValue||'',n:j.fields?.n?.stringValue||''}}catch(e){if(e.st===404)return null;throw e}}
+// si scrive solo sopra alla versione già vista: se un altro telefono è andato avanti, il servizio rifiuta e si guarda meglio
+async function prScrivi(t,via){const k=await prGettone(),c=prMio(),i=prImp(),corpo=JSON.stringify({writes:[{update:{name:prNome(),fields:{n:{stringValue:prIo.n},c:{stringValue:c}}},currentDocument:t?{updateTime:t}:{exists:false}}]}),u=prIo.u;
+  const j=await prChiama(PR_FS+'/v1/'+PR_DOC+':commit',null,{method:'POST',body:corpo,keepalive:!!via&&corpo.length<6e4,headers:{authorization:'Bearer '+k}});if(prIo?.u!==u)return;prIo.t=j.writeResults?.[0]?.updateTime||j.commitTime;prIo.i=i;prSalva()}
+const prDopoScritto=new Set(['FAILED_PRECONDITION','ALREADY_EXISTS','NOT_FOUND']);
+// tutto=1: prima si guarda cosa c'è online. Se no si manda e basta, quando c'è qualcosa di nuovo
+async function prGiro(tutto,via){
+  if(!prIo||prOcc||prScelta)return;if(!tutto&&!prSporco())return;prOcc=1;prDopo=performance.now();const u=prIo.u;
+  try{if(!tutto)try{await prScrivi(prIo.t,via)}catch(e){if(!prDopoScritto.has(e.message))throw e;tutto=1}
+    if(tutto){const d=await prLeggi();if(prIo?.u!==u)return;
+      // il nickname resta scritto come quando è stato creato
+      if(d&&d.n!==prIo.n&&d.n.toLowerCase()===prIo.n.toLowerCase()&&/^\w+$/.test(d.n)){prIo.n=d.n;prSalva();prBottone()}
+      if(!d)await prScrivi('');
+      else if(d.t===prIo.t){if(prSporco())await prScrivi(d.t)}
+      else if(d.c===prMio()){prIo.t=d.t;prIo.i=prImp();prSalva()}
+      else{const o=leggiCodice(d.c);if(!o)await prScrivi(d.t);else if(!['menu','info'].includes(state)||IN.on){prDopo=-1e9;prStato='';return} // a metà partita non si tocca niente: si guarda appena si torna al menu
+        else if(!prSporco()||cpMio()<=0)prPrendi(o,d.t);else prScelta={o,t:d.t}}}
+    prStato='Salvato.'}
+  catch(e){prStato=e.message==='rete'?'Senza rete: salvo appena torna.':'Non sono riuscito a salvare online. Riprovo tra poco.'}
+  finally{prOcc=0;if(prScelta&&state==='menu'||prQui())prUI()}}
+// mette qui i progressi del profilo. Quelli che c'erano restano da parte
+function prPrendi(o,t){const qui=prQui(),c=prMio(),pieno=cpMio()>0;if(!usaSalvataggio(o))return prStato='Non sono riuscito a caricare i progressi del profilo.';
+  if(pieno)store.set('profprima',c);prIo.t=t;prIo.i=prImp();prSalva();store.set('profdi',prIo.n);if(qui)prApri()}
+function prTieni(k){const q=prScelta;prScelta=null;if(!q||!prIo)return;
+  if(k){prPrendi(q.o,q.t);prStato='Salvato.'}else{const vecchio=q.o;store.set('profprima',prCodice(vecchio));prIo.t=q.t;prIo.i='';prSalva();prGiro()}
+  sfx.lever();prUI()}
+const prCodice=o=>{let b='';for(const x of new TextEncoder().encode(JSON.stringify(o)))b+=String.fromCharCode(x);b=btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'PANETTA1.'+b+'.'+impronta(b)};
+// ---- entrare, creare, uscire ----
+async function prEntra(crea){
+  const n=$('prn').value.trim(),p=$('prp').value,no=t=>{prMsg=t;$('prm').textContent=t};if(prOcc)return;
+  if(!/^[A-Za-z0-9_]{3,14}$/.test(n))return no('Il nickname va da 3 a 14 lettere o numeri, senza spazi.');
+  if(crea&&p.length<PR_MIN)return no('La password deve avere almeno '+PR_MIN+' caratteri.');if(!p)return no('Scrivi la password.');
+  if(crea&&p!==$('prq').value)return no('Le due password non sono uguali.');
+  prOcc=1;no('Un attimo…');let j;
+  try{j=await prChiama(PR_ID+'/v1/accounts:'+(crea?'signUp':'signInWithPassword')+'?key='+PR.key,{email:n.toLowerCase()+PR_CASA,password:p,returnSecureToken:true})}catch(e){prOcc=0;return no(prDice(e))}
+  const di=store.get('profdi');prIo={u:j.localId,n,r:j.refreshToken,t:'',i:'-'};prTok=j.idToken;prScade=Date.now()+(+j.expiresIn-120)*1e3;prOcc=0;prMsg=prStato='';prSalva();prBottone();document.activeElement?.blur();
+  if(!inNome(sfida.n)){sfida.n=inNome(n)||'';salvaSfida()}
+  // progressi lasciati qui da un altro profilo: si chiede, non si copiano di nascosto
+  if(crea&&di&&di!==n&&cpMio()>0){prScelta={di};return prUI()}
+  store.set('profdi',n);prUI();sfx.lever();await prGiro(1)}
+function prDaZero(si){prScelta=null;if(si){store.set('profprima',prMio());ACT.zt();prApri()}store.set('profdi',prIo.n);prUI();prGiro(1)}
+async function prEsci(){if(prSporco())await prGiro();if(prSporco()){prMsg='Non ho ancora salvato online: ci vuole internet.';return prUI()}prIo=null;prTok='';prScelta=null;prStato=prMsg='';prVista='entra';prSalva();prBottone();menu()}
+// ---- schermate ----
+const prQui=()=>state==='info'&&schermo==='prof';
+function prApri(){if(state!=='info')attract();state='info';schermo='prof';$('info').classList.remove('pieno')}
+const prB=(a,t,c='')=>`<button type="button" class="k ${c}" data-pr="${a}">${t}</button>`,prDove=(l,pt)=>`<b>${l>24?'Mondo 2, livello '+(l-24):'Livello '+(l+1)}</b><span>${pt.toLocaleString('it-IT')} punti</span>`;
+const prPunti=o=>{try{return clamp(+JSON.parse(o.drip||'{}').pt||0,0,1e9)}catch{return 0}};
+function prUI(){prApri();
+  if(prScelta?.di)pan(`<h2>Di chi sono?</h2><p>Su questo telefono ci sono i progressi del profilo <b>${prScelta.di}</b>.</p><div class="row">${prB('miei','Sono miei, portali qui','lime')}${prB('zero','Parto da zero')}</div>`);
+  else if(prScelta)pan(`<h2>Quale partita tieni?</h2><p>L’altra resta da parte su questo telefono.</p><div class="prd"><div><small>Nel profilo</small>${prDove(cpLiv(prScelta.o),prPunti(prScelta.o))}${prB('suo','Tieni questa','lime')}</div><div><small>Su questo telefono</small>${prDove(Math.max(best,prog),drip.pt)}${prB('qui','Tieni questa')}</div></div>`);
+  else if(prIo){pan(`<h2>Ciao ${prIo.n}</h2><div class="prd uno"><canvas width="160" height="160"></canvas><div>${prDove(Math.max(best,prog),drip.pt)}</div></div><p role="status">${prMsg||prStato||'Un attimo…'}</p><div class="row">${prB('via','Indietro','hot')}${leggiCodice(store.get('profprima')||'')?prB('prima','Riprendi la partita di prima'):''}${prB('esci','Esci dal profilo')}</div>`);const w=salaIo();face($('info').querySelector('canvas'),CREW.includes(w)?w:'valerio',{happy:1});prMsg=''}
+  else{const c=prVista==='crea';pan(`<form class="prf${c?' due':''}"><h2>${c?'Crea il tuo profilo':'Entra col tuo profilo'}</h2><div class="prc"><input id="prn" maxlength="14" placeholder="Nickname" aria-label="Nickname" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="prp" type="password" maxlength="64" placeholder="Password" aria-label="Password" autocomplete="${c?'new':'current'}-password">${c?'<input id="prq" type="password" maxlength="64" placeholder="Ripeti la password" aria-label="Ripeti la password" autocomplete="new-password">':''}<label><input id="prv" type="checkbox">Mostra la password</label></div><div class="prx">${c?'<p class="pra"><b>Attenzione</b>Segnati la password nelle note. Se la perdi non c’è modo di recuperarla.</p>':''}<p id="prm" role="alert">${prMsg}</p><button class="k hot">${c?'Crea profilo':'Entra'}</button><div class="row">${c?prB('entra','Ho già un profilo'):prB('crea','Crea profilo','lime')}${prB('via','Gioca senza profilo')}</div></div></form>`);prMsg='';
+    const I=$('info');for(const e of I.querySelectorAll('input'))for(const t of['keydown','keyup','contextmenu'])e.addEventListener(t,q=>q.stopPropagation());
+    $('prv').onchange=e=>{for(const i of['prp','prq'])if($(i))$(i).type=e.target.checked?'text':'password'};I.querySelector('form').onsubmit=e=>{e.preventDefault();prEntra(c)}}
+  show()}
+const PR_ACT={via(){menu()},crea(){prVista='crea';prRifai()},entra(){prVista='entra';prRifai()},esci(){prEsci()},suo(){prTieni(1)},qui(){prTieni(0)},miei(){prDaZero(0)},zero(){prDaZero(1)},
+  prima(){const o=leggiCodice(store.get('profprima')||'');if(!o||!prIo)return;const ora=prMio();if(usaSalvataggio(o)){store.set('profprima',ora);prGiro()}prUI()}};
+// cambiando scheda il nickname già scritto resta
+function prRifai(){const n=$('prn')?.value||'';prMsg='';prUI();$('prn').value=n}
+const prBottone=()=>{const b=$('mpr');b.hidden=!prSi();b.textContent=prIo?prIo.n:'Profilo'};
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;e.stopImmediatePropagation();wake();PR_ACT[b.dataset.pr]?.()},true);
+on('mpr',()=>{prVista='entra';prUI();if(prIo)prGiro(1)});
+prBottone();
+if(prSi()){
+  setTimeout(()=>prGiro(1),2500);
+  // un salvataggio online al massimo ogni minuto e mezzo; appena si torna al menu se c'era da guardare
+  setInterval(()=>{if(prIo&&!document.hidden&&performance.now()-prDopo>9e4&&prSporco())prGiro()},5e3);
+  document.addEventListener('visibilitychange',()=>{if(!prIo)return;if(document.hidden)prGiro(0,1);else prGiro(1)});
+  addEventListener('online',()=>prGiro(1))}
 }
 </script>
 </body>
