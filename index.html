@@ -604,7 +604,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='813228796';
+const VERSIONE='2446691752';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -11033,6 +11033,10 @@ const S_CASINO='<path d="M-128 0V-150H128V0z" fill="#8a1c34"/><path d="M-128-150
   +[-172,-124,-76,28,76,124].map((x,i)=>`<rect x="${x}" y="-58" width="42" height="44" fill="#8fd0f5" stroke-width="5"/><path d="M${x+8}-24L${x+28}-50" stroke="#ffffff" stroke-width="5"/>`).join('')+'<rect x="-26" y="-58" width="48" height="58" fill="#3f8fd0" stroke-width="5"/><path d="M-2-58V0" stroke-width="4"/><rect x="-124" y="-104" width="248" height="38" rx="6" fill="#1c2438"/><text y="-76" text-anchor="middle" font-size="27" fill="#ffd23d" stroke="none">AEROPORTO</text>',
  S_HANGAR='<path d="M-104 0V-84Q-104-166 0-166Q104-166 104-84V0z" fill="#8f9ab4"/><path d="M-104-84Q-104-166 0-166Q104-166 104-84" fill="none" stroke-width="18"/><path d="M-104-84Q-104-166 0-166Q104-166 104-84" fill="none" stroke="#dfe4ee" stroke-width="7"/><path d="M-78 0V-92H78V0z" fill="#232a40"/><path d="M-30-6Q-46-46 0-50Q46-46 30-6z" fill="#e8ecf6"/><path d="M-18-34Q0-44 18-34L14-24H-14z" fill="#8fd0f5" stroke-width="4"/><path d="M-78-22L-30-18M78-22L30-18" stroke-width="12"/><circle cx="-56" cy="-14" r="11" fill="#5a6278" stroke-width="4"/><circle cx="56" cy="-14" r="11" fill="#5a6278" stroke-width="4"/><rect x="-70" y="-140" width="140" height="36" rx="6" fill="#1f3f78"/><text y="-114" text-anchor="middle" font-size="24" fill="#ffffff" stroke="none">HANGAR 7</text>',
  S_CARRETTI='<path d="M-70-14H-30V-34H-52L-60-22H-70z" fill="#ffc63d"/><path d="M-30-12H-14M34-12H46" stroke-width="5"/><rect x="-14" y="-18" width="48" height="8" fill="#8f97ad"/><rect x="-10" y="-38" width="20" height="20" fill="#c85a8a" stroke-width="4"/><rect x="12" y="-32" width="18" height="14" fill="#3f8a6a" stroke-width="4"/><rect x="46" y="-18" width="48" height="8" fill="#8f97ad"/><rect x="52" y="-40" width="24" height="22" fill="#e0303a" stroke-width="4"/>'+[-60,-38,-6,26,54,86].map(x=>`<circle cx="${x}" cy="-6" r="6" fill="#dfe4ee" stroke-width="4"/>`).join('');
+// la funivia del livello 16: dove si sale (a), dove si scende (b), quanto è alto il cavo
+const FUNE={a:[1815,1045],b:[1682,1450],h:122};
+const S_STAZIONE='<path d="M-32 8V74M32 8V74" stroke-width="20"/><path d="M-32 8V72M32 8V72" stroke="#a9b2c4" stroke-width="9"/><rect x="-52" y="-16" width="104" height="30" rx="8" fill="#e0a060"/><path d="M-26-16V14M0-16V14M26-16V14" stroke-width="4"/><path d="M0-12V-122" stroke-width="22"/><path d="M0-12V-122" stroke="#a9b2c4" stroke-width="10"/>';
+const S_CAVO=`<path d="M${FUNE.a[0]} ${FUNE.a[1]-FUNE.h}L${FUNE.b[0]} ${FUNE.b[1]-FUNE.h}" stroke-width="19"/><path d="M${FUNE.a[0]} ${FUNE.a[1]-FUNE.h}L${FUNE.b[0]} ${FUNE.b[1]-FUNE.h}" stroke="#fff0c9" stroke-width="8"/>`;
 // il Ponte Vecchio: la strada ci passa dentro, i piloni stanno nel Brenta
 const PONTE_V=[[6,[...[285,365,445].map(x=>`M${x-13} 962L${x-19} 1062M${x+13} 962L${x+19} 1062M${x-24} 1022H${x+24}`)].map(d=>`<path d="${d}" stroke="${INK}" stroke-width="24" stroke-linecap="round"/><path d="${d}" stroke="#7a4028" stroke-width="12" stroke-linecap="round"/>`).join('')
   +`<path d="M236 1072q14-10 28 0t28 0t28 0M340 1078q14-10 28 0t28 0t28 0" fill="none" stroke="#a99af0" stroke-width="6" stroke-linecap="round"/><g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><path d="M206 916H520V968H206z" fill="#a86a42"/><path d="${[...Array(14)].map((_,i)=>`M${228+i*22} 918V966`).join('')}" stroke-width="4"/></g>`],
@@ -11062,7 +11066,8 @@ const SEGNI1=()=>[
  [13,520,mapSegnoG(1600,500,S_TELECAMERA,.9)],
  // 15: la 500 in strada
  [14,900,spento=>mapImg('c500',1790,935,1,spento)],
- // 16: casinò, gettoni e slot
+ // 16: la funivia dall'isola della Cuop, il casinò, gettoni e slot
+ [15,1046,mapSegnoG(...FUNE.a,S_STAZIONE)],[15,1451,mapSegnoG(...FUNE.b,S_STAZIONE)],[15,1452,mapSegnoG(0,0,S_CAVO)],
  [15,1430,mapSegnoG(1862,1448,S_CASINO)],[15,1470,mapSegno('slotfila',1842,1530,{s:.42})],[15,1545,mapSegnoG(1755,1575,[0,1,2].map(i=>`<ellipse cx="${i*9-9}" cy="${-8-i*13}" rx="24" ry="10" fill="${['#ff4d3d','#ffc63d','#c8f04a'][i]}"/>`).join(''),.85)],
  // 17: la Cuop, grande, coi carrelli
  [16,880,mapSegno('cuop',2125,890,{s:.86})],[16,1000,mapSegnoG(1985,1012,S_CARRELLO,.85)],[16,1001,mapSegnoG(2050,1022,S_CARRELLO,.75)],[16,905,mapSegno('ortofrutta',2285,955,{s:.36})],
@@ -11586,7 +11591,7 @@ function casa(x,y,I){for(let r=0;r<260;r+=12)for(let i=0;i<16;i++){const a=i*TAU
 function gente(n){const vecchi=new Map(g.map(q=>[q.id,q]));g=[];(M.gente||GENTE).forEach(([w,x,y,r,da,col],id)=>{if(da>n)return;const v=vecchi.get(id);if(v)return g.push(v);
     let I=null,m=1e9;for(const q of M.isole)for(let i=0;i<q.length;i++){const d=dentro(x,y,q)?0:Math.hypot(q[i][0]-x,q[i][1]-y);if(d<m){m=d;I=q}}
     const h=r?casa(x,y,I):[x,y];if(!h)return;const civ=w.startsWith('civ');g.push({id,w,k:w==='cane'?'cane'+id:w,o:civ?CIV[+w[3]]:null,col,cane:w==='cane',fr:civ?'civ':w,hx:h[0],hy:h[1],x:h[0],y:h[1],r,I,at:1+id*.37%3,ph:0,m:id%2,s:id*1.7,v:w==='cane'?105:34+id%4*6,nasce:vecchi.size?0:1})})}
-function muovi(q,dt){q.nasce=Math.min(1,q.nasce+dt*2.5);if(q.fr2&&(q.ft-=dt)<=0)q.fr2='';if(q.tx===undefined){if(!q.r||(q.at-=dt)>0)return;for(let i=0;i<10;i++){const a=rnd(0,TAU),d=rnd(35,q.r),x=q.hx+Math.cos(a)*d,y=q.hy+Math.sin(a)*d*.7;if(Math.hypot(x-q.x,y-q.y)>30&&retta(q.x,q.y,x,y,q.I)){q.tx=x;q.ty=y;q.m=x<q.x;return}}q.at=1;return}
+function muovi(q,dt,via){q.nasce=clamp(q.nasce+(via?-dt*4:dt*2.5),0,1);if(q.fr2&&(q.ft-=dt)<=0)q.fr2='';if(q.tx===undefined){if(!q.r||(q.at-=dt)>0)return;for(let i=0;i<10;i++){const a=rnd(0,TAU),d=rnd(35,q.r),x=q.hx+Math.cos(a)*d,y=q.hy+Math.sin(a)*d*.7;if(Math.hypot(x-q.x,y-q.y)>30&&retta(q.x,q.y,x,y,q.I)){q.tx=x;q.ty=y;q.m=x<q.x;return}}q.at=1;return}
   if(q.ft>0&&!q.cane)return;const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy),s=q.v*dt;q.ph+=s*(q.cane?.12:.13);if(d<=s){q.x=q.tx;q.y=q.ty;q.tx=undefined;q.at=rnd(.8,4)}else{q.x+=dx/d*s;q.y+=dy/d*s}}
 function parla(q,s){q.fr2=s||pick(FRASI[q.fr]||FRASI.civ);q.ft=2.6}
 function nuvoletta(q){if(!q.fr2)return;c.font='26px "Dela Gothic One",Impact,sans-serif';const w=c.measureText(q.fr2).width+34,y=q.y-(q.cane?84:162*SG),u=Math.min(1,(2.6-q.ft)*7,q.ft*6);c.save();c.translate(q.x,y);c.scale(u,u);c.fillStyle='#fff6e6';c.strokeStyle=INK;c.lineWidth=5;c.lineJoin='round';c.beginPath();c.roundRect(-w/2,-42,w,46,14);c.fill();c.stroke();poly(INK,-13,3,13,3,0,21);poly('#fff6e6',-8,0,8,0,0,13);text(q.fr2,0,-19,26,INK);c.restore()}
@@ -11600,6 +11605,16 @@ function piccione(q,dt,chi){if(!q.v&&chi.some(a=>Math.hypot(a[0]-q.x,(a[1]-q.y)*
 // barche e nuvole: [x, y, quanto vanno in là, ogni quanto, grandezza]
 const BARCHE=[[1410,1735,90,34],[1180,175,120,46],[230,600,110,40],[1010,2310,220,52]],NUVOLE=[[1130,85,110,.8,60],[2290,620,90,.9,50],[1720,130,190,.8,75],[2370,1120,35,.7,44],[1330,2330,220,.8,66],[2385,690,30,.7,52]];
 const nube=(x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(-70,20);c.arc(-66,-5,26,2,4.6);c.arc(-24,-24,42,3.6,5.6);c.arc(38,-18,34,4.2,6.4);c.arc(66,1,20,5,8);c.closePath();c.fillStyle='#fff6e6';c.strokeStyle=INK;c.lineWidth=7;c.lineJoin='round';c.stroke();c.fill();line('#d9c6ec',7,-44,4,34,4);c.restore()};
+// la funivia del 16: la cabina aspetta dalla parte di chi gioca, le lampadine corrono lungo il cavo
+let fu=0;
+function funivia(e,n,dt){if(e.cab)fu=e.fune;else if(calm)fu=e.lato;else{const d=e.lato-fu;fu+=clamp(d*dt*3,-dt*.6,dt*.6);if(Math.abs(d)<.002)fu=e.lato}
+  const[a,b]=[FUNE.a,FUNE.b];if(n>=15||e.cab)for(let i=1;i<14;i++)dot(a[0]+(b[0]-a[0])*i/14,a[1]-FUNE.h+(b[1]-a[1])*i/14,6.5,(i+(t*5|0))%3?'#ffc63d':'#fff6e6')}
+function cabina(piena){const[a,b]=[FUNE.a,FUNE.b],x=a[0]+(b[0]-a[0])*fu,y=a[1]+(b[1]-a[1])*fu-FUNE.h;c.save();c.translate(x,y);c.rotate(piena&&!calm?Math.sin(t*2.6)*.035:0);
+  line(INK,13,0,0,0,30);line('#dfe4f0',5,0,0,0,30);dot(0,0,12,INK);dot(0,0,6,'#dfe4f0');
+  const r=(x,y,w,h,q,f,l)=>{c.beginPath();c.roundRect(x,y,w,h,q);c.fillStyle=f;c.fill();if(l){c.strokeStyle=INK;c.lineWidth=l;c.stroke()}};
+  r(-44,28,88,80,18,'#ff4d3d',7);r(-40,84,80,20,[2,2,14,14],'#c8303a');r(-34,42,30,36,7,piena?'#ffe9a0':'#a8e0f0',5);r(4,42,30,36,7,piena?'#ffe9a0':'#a8e0f0',5);
+  if(piena){dot(-19,62,8,INK);r(-29,69,20,8,[7,7,0,0],INK)}else{line('#ffffff',4,-26,64,-16,50);line('#ffffff',4,12,64,22,50)}
+  r(-50,24,100,13,6,'#ffc63d',6);c.restore()}
 let imm={};const figura=k=>{if(!imm[k]){imm[k]=new Image();imm[k].src=DISEGNI[k][2]}return imm[k]};
 const disegno=(k,x,y,m,r=0)=>{const i=figura(k),[w,h]=DISEGNI[k];if(!i.complete||!i.naturalWidth)return;c.save();c.translate(x,y);c.rotate(r);c.scale(m?-1:1,1);c.drawImage(i,-w/2,-h,w,h);c.restore()};
 function scoppio(x,y){for(let i=0;i<34;i++){const a=rnd(0,TAU),v=rnd(130,430);part.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-170,l:rnd(.7,1.4),f:pick(['#ffc63d','#c8f04a','#ff5a48','#fff6e6']),r:rnd(6,13)})}part.push({anello:1,x,y,l:.8})}
@@ -11629,9 +11644,10 @@ return{
     if(n>=21&&!M.mondo2&&vede(1650,2050,700)){for(let i=0;i<16;i++)for(const y of[2112,2188])dot(1230+i*58,y,5.500,(i+(t*5|0))%8?'#6f7ab0':'#fff2a0');if(t%1.200<.6){c.globalAlpha=.4;dot(1300,1718,26,'#ff4d3d');c.globalAlpha=1;dot(1300,1718,9,'#ffd0c0')}}
     if(n>=0&&!M.mondo2&&vede(700,2050))for(let i=0;i<7;i++){const u=(t*.9+i/7)%1,a=(i-3)*9;dot(700+a*u*1.5,2026-Math.sin(u*Math.PI)*34+u*22,3.6,'#dff4ff')}
     for(const m of M.camini){if(m[2]>n||!vede(m[0],m[1],200))continue;for(let i=0;i<3;i++){const u=(t*.22+i/3+m[0]*.01)%1;c.globalAlpha=(1-u)*.55;dot(m[0]+u*30+Math.sin(u*6+m[0])*6,m[1]-u*95,7+u*17,'#fff6e6')}c.globalAlpha=1}
-    for(const q of g){muovi(q,dt)}const chi=[...g.filter(q=>q.tx!==undefined).map(q=>[q.x,q.y]),...(eroe.v?[[eroe.x,eroe.y]]:[])];for(const q of picc)if(vede(q.x,q.y,560))piccione(q,dt,chi);
+    for(const q of g){muovi(q,dt,q.w===eroe.w)}const chi=[...g.filter(q=>q.tx!==undefined).map(q=>[q.x,q.y]),...(eroe.v?[[eroe.x,eroe.y]]:[])];for(const q of picc)if(vede(q.x,q.y,560))piccione(q,dt,chi);
     if((prossima-=dt)<0){prossima=rnd(2.5,5);const v=g.filter(q=>vede(q.x,q.y,-60)&&!q.fr2);if(v.length&&V.w<1900)parla(pick(v))}
-    const tutti=[...g.filter(q=>q.w!==eroe.w&&vede(q.x,q.y)).map(q=>[q.y,()=>{const f=q.tx===undefined||q.ft>0&&!q.cane;(q.cane?cane:omino)(q,q.x,q.y,q.m,q.ph,f,q.nasce*SG)}]),[eroe.y+4,()=>{if(eroe.z<=0)return;omino({w:eroe.w},eroe.x,eroe.y+(eroe.giu||0),eroe.m,eroe.ph,!eroe.v,eroe.z*1.1*SG);const b=calm?0:Math.sin(t*5)*5;if(eroe.z>=1)c.save(),c.translate(eroe.x,eroe.y-172*SG+b),poly(INK,-23,-26,23,-26,0,12),poly('#c8f04a',-14,-20,14,-20,0,3),c.restore()}]];
+    const tutti=[...g.filter(q=>(q.w!==eroe.w||eroe.cab&&q.nasce>0)&&vede(q.x,q.y)).map(q=>[q.y,()=>{const f=q.tx===undefined||q.ft>0&&!q.cane;(q.cane?cane:omino)(q,q.x,q.y,q.m,q.ph,f,q.nasce*SG)}]),[eroe.y+4,()=>{if(eroe.z<=0)return;omino({w:eroe.w},eroe.x,eroe.y+(eroe.giu||0),eroe.m,eroe.ph,!eroe.v,eroe.z*1.1*SG);const b=calm?0:Math.sin(t*5)*5;if(eroe.z>=1)c.save(),c.translate(eroe.x,eroe.y-172*SG+b),poly(INK,-23,-26,23,-26,0,12),poly('#c8f04a',-14,-20,14,-20,0,3),c.restore()}]];
+    if(n>=14&&!M.mondo2){funivia(eroe,n,dt);const y=FUNE.a[1]+(FUNE.b[1]-FUNE.a[1])*fu;tutti.push([eroe.cab?1e9:y-20,()=>cabina(eroe.cab)])}
     tutti.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());for(const q of g)if(vede(q.x,q.y,200)&&q.w!==eroe.w)nuvoletta(q);
     if(n>=25&&!calm&&!M.mondo2)for(let i=0;i<3;i++){const u=(t*.7+i/3)%1;c.globalAlpha=1-u;c.strokeStyle='#ff5a48';c.lineWidth=6;c.beginPath();c.arc(2205,112,14+u*80,0,TAU);c.stroke()}c.globalAlpha=1;
     for(const[x,y,a,s,p]of NUVOLE)nube(x+Math.sin(t*TAU/p+x)*a,y,s);
@@ -11693,19 +11709,24 @@ const NODI=[[290,1990],[545,2045],[805,1960],[735,1790],[420,1760], [640,1235],[
  [1490,1300],[2010,2060],[1665,2085],[1130,1690],[1290,1255]];
 const CHI={10:'arianna',11:'arianna',12:'arianna',13:'arianna',14:'arianna',15:'pergia',17:'furly',20:'peter',22:'zanin',23:'furly'};
 const BOSS=[4,9,14,19,24,29,34,39,44,49];
-// strade fra un livello e il successivo; t: terra, v: rotta in volo o via mare
+// strade fra un livello e il successivo; t: terra, v: rotta in volo o via mare. Il 16 si raggiunge in funivia: vedi TRATTI
 const VIE=[
  ['t','M290 1990C380 2050 450 2050 545 2045'],['t','M545 2045C660 2050 740 2020 805 1960'],['t','M805 1960C850 1880 820 1810 735 1790'],['t','M735 1790C620 1760 540 1790 420 1760'],
  ['t','M420 1760C520 1740 600 1700 600 1560V1330Q600 1260 640 1235'],
  ['t','M640 1235C480 1300 240 1290 190 1130S150 950 250 940L362 935'],['t','M362 935H490Q530 925 560 905'],['t','M560 905Q650 960 740 935'],['t','M740 935Q820 940 890 965'],
  ['t','M890 965C960 940 960 850 975 790L1055 602L1130 575'],
  ['t','M1130 575C1180 560 1230 520 1290 515'],['t','M1290 515C1360 520 1390 620 1480 625'],['t','M1480 625C1570 630 1610 560 1680 540'],['t','M1680 540C1640 600 1590 640 1600 700S1690 760 1705 835'],
- ['v','M1705 835C1720 900 1780 925 1860 930C1760 1010 1660 1120 1650 1290S1700 1480 1745 1490'],
- ['v','M1745 1490C1700 1480 1650 1420 1650 1290S1760 1010 1860 930Q2000 985 2120 955'],['t','M2120 955C2170 990 2160 1100 2150 1190'],['t','M2150 1190C2140 1290 2120 1400 2150 1480Q2170 1540 2215 1560'],['t','M2215 1560Q2130 1600 2050 1570T1885 1590'],
- ['v','M1885 1590C1740 1600 1640 1420 1490 1300'],['v','M1490 1300C1560 1560 1700 1760 2010 2060'],
+ ['t','M1862 950L1815 1042M1684 1452L1745 1490'],['t','M1870 930Q2000 985 2120 955'],['t','M2120 955C2170 990 2160 1100 2150 1190'],['t','M2150 1190C2140 1290 2120 1400 2150 1480Q2170 1540 2215 1560'],['t','M2215 1560Q2130 1600 2050 1570T1885 1590'],
+ ['v','M1885 1590C1800 1720 1630 1650 1610 1490S1570 1320 1490 1300'],['v','M1490 1300C1560 1560 1700 1760 2010 2060'],
  ['t','M2010 2060C1900 2100 1780 2110 1665 2085'],['v','M1665 2085C1400 2100 1180 1990 1130 1690'],['v','M1130 1690C1010 1500 900 1330 1290 1255']];
 // il secondo mondo ha la sua mappa (secondo/disegni.js): tappe e strade si accodano a quelle del primo
 const M2=25;NODI.push(...s2_NODI);VIE.push(['t','M0 0H1'],...s2_VIE);
+// Il 16 è la parte di Pergia, sull'isola del casinò: ci si va in funivia (FUNE, in mappa_segni.js) dal 15 o dal 17, a piedi dal 20.
+// Chi è solo di passaggio non ci va: dal 15 al 17 c'è la strada. Un tratto è un tracciato a piedi, oppure 1 (funivia in giù) o -1 (in su)
+const TRATTI={'14-15':['M1705 835C1720 900 1780 925 1862 940L1815 1045',1,'M1682 1450L1745 1490'],'15-16':['M1745 1490L1682 1450',-1,'M1815 1045L1862 940Q2000 985 2120 955'],
+ '14-16':['M1705 835C1720 900 1780 925 1870 930Q2000 985 2120 955'],'15-19':['M1745 1490C1755 1550 1800 1595 1885 1590']};
+// le tappe da un livello all'altro, da quella di partenza a quella di arrivo
+function tappe(a,b){if(a===15&&b>16)return[15,...tappe(19,b)];if(b===15&&a>16)return[...tappe(a,19),15];const s=b>a?1:-1,o=[];for(let k=a;k!==b+s;k+=s)if(k!==15||k===a||k===b)o.push(k);return o}
 const mondoDi=i=>i<M2?0:1;let mondo=0;
 const PONTI=[[600,1572,600,1455],[972,800,1060,592]];
 const SCALE=[[600,1345,1462]];
@@ -11719,7 +11740,7 @@ function scala([x,a,b]){let s='';for(let y=a+14;y<b;y+=24)s+=`<path d="M${x-24} 
  for(const d of[-26,26])s+=`<path d="M${x+d} ${a}V${b}" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="M${x+d} ${a}V${b}" stroke="#ffe0a8" stroke-width="7" stroke-linecap="round"/>`;return s}
 
 // strade spezzate dove ci sono ponti e scale
-const VIA2=VIE.map(v=>[...v]);{const V=(i,d,k='t')=>VIA2[i]=[k,d];V(4,'M420 1760C520 1740 600 1700 600 1580M600 1335Q600 1260 640 1235');V(5,'M640 1235C480 1300 240 1290 190 1130Q165 1010 190 960');V(6,'M505 925Q530 920 560 905');V(9,'M890 965C960 940 965 850 972 808M1060 596L1130 575');V(13,'M1680 540Q1655 580 1640 610');V(14,'M1838 975C1740 1040 1660 1140 1650 1290S1700 1480 1745 1490','v');V(15,'M1870 930Q2000 985 2120 955');V(16,'M2120 955Q2140 970 2145 1000');V(17,'M2132 1390Q2140 1540 2215 1560');V(18,'M2215 1560L2130 1575M1985 1588L1885 1590')}
+const VIA2=VIE.map(v=>[...v]);{const V=(i,d,k='t')=>VIA2[i]=[k,d];V(4,'M420 1760C520 1740 600 1700 600 1580M600 1335Q600 1260 640 1235');V(5,'M640 1235C480 1300 240 1290 190 1130Q165 1010 190 960');V(6,'M505 925Q530 920 560 905');V(9,'M890 965C960 940 965 850 972 808M1060 596L1130 575');V(13,'M1680 540Q1655 580 1640 610');V(16,'M2120 955Q2140 970 2145 1000');V(17,'M2132 1390Q2140 1540 2215 1560');V(18,'M2215 1560L2130 1575M1985 1588L1885 1590')}
 // ---------- Cose sulla mappa: [disegno, x del centro, y della base, specchiato] ----------
 const COSE=[
  ['tabacchi',245,1930],['casa3',395,1955],['bar',560,1990],['fontana',700,2085],['gazz',400,2100],
@@ -11785,9 +11806,9 @@ const arrivati=()=>store.get('fin')==='1'?Math.max(FINE,best,prog):Math.max(best
 const mondo2=()=>arrivati()>=M2||leggiCorsa()?.lvl>=M2;
 const aperto=i=>!!LEVELS[i]&&(TUTTI&&(i<M2||mondo2())||i<=arrivati()||leggiCorsa()?.lvl===i);
 let svg,tela,box0,qui=0,anim=0,giro=0,mostra=0,V={x:0,y:0,w:2400,h:2400},visti=clamp(+(store.get('mappa')??-1),-1,2*M2-1);
-const eroe={x:0,y:0,m:0,w:'valerio',ph:0,v:0,z:1,giu:0};
+const eroe={x:0,y:0,m:0,w:'valerio',ph:0,v:0,z:1,giu:0,cab:0,lato:0};
 const viva=()=>state==='info'&&schermo==='map'&&svg?.isConnected;
-const fermo=i=>Object.assign(eroe,{x:NODI[i][0],y:NODI[i][1]-14,w:CHI[i]||'valerio',v:0,z:1,giu:0});
+const fermo=i=>Object.assign(eroe,{x:NODI[i][0],y:NODI[i][1]-14,w:CHI[i]||'valerio',v:0,z:1,giu:0,cab:0,lato:i===15?1:0});
 // la scheda si apre solo toccando un livello e si chiude toccando fuori
 let aperta=0,lontana=0,avT=0;const G={w:2400,x:1200,y:1200}; // G: dove deve arrivare la vista (larghezza e centro)
 function scheda(i){store.set('mapsu','1');const D=LEVELS[i],g=!IN.on&&leggiCorsa()?.lvl===i&&(!capFinito(capDi(i))||!!leggiCorsa().hard===duro(capDi(i))),r=rec[i],e=q('ksc');aperta=1;e.hidden=false;
@@ -11801,12 +11822,22 @@ function tocca(i){ferma();if(!aperto(i))return chiuso(i);tone(520,680,.06,'trian
 const tasto=()=>{const b=q('kmp');b.setAttribute('aria-pressed',!!lontana);b.lastChild.textContent=lontana?'Torna qui':'Mappa'};
 function vai(i,fine){if(passando||i<0||i>=LEVELS.length)return;if(!aperto(i))return chiuso(i);if(mondoDi(i)!==mondo)return cambiaMondo(mondoDi(i));const da=qui;qui=i;cancelAnimationFrame(anim);
   const arriva=()=>{fermo(i);segui(...NODI[i]);fine?.()};if(calm||da===i)return arriva();
-  // la strada fra due livelli anche lontani, tappa per tappa
-  const s=i>da?1:-1,P=[];for(let k=da;k!==i;k+=s){guida.setAttribute('d',VIE[s>0?k:k-1][1]);const L=guida.getTotalLength(),n=Math.ceil(L/16);for(let j=0;j<=n;j++){const p=guida.getPointAtLength(L*(s>0?j/n:1-j/n));P.push([p.x,p.y,k])}}
-  const Q=[0];for(let j=1;j<P.length;j++)Q.push(Q[j-1]+Math.min(60,Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1])));
-  const T=Q.at(-1)||1,D=Math.abs(i-da)===1?Math.min(3400,500+T*3.6):Math.min(3800,1200+T*.9),t0=performance.now();let j=0,dist=0;eroe.v=1;eroe.z=1;eroe.giu=0;
-  const passo=t=>{if(!viva())return;const u=clamp((t-t0)/D,0,1),l=T*(u<.12?u*u/.24:u>.88?1-(1-u)*(1-u)/.24:.06+(u-.12)*(.88/.76))||0;while(j<Q.length-2&&Q[j+1]<l)j++;const a=P[j],b=P[Math.min(j+1,P.length-1)],f=clamp((l-Q[j])/((Q[j+1]-Q[j])||1),0,1),x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f-14;
-    if(Math.abs(x-eroe.x)>.15)eroe.m=x<eroe.x;eroe.ph+=Math.min(1.1,Math.max(0,l-dist)*.11);dist=l;eroe.x=x;eroe.y=y;segui(x,y);if(u<1)anim=requestAnimationFrame(passo);else arriva()};anim=requestAnimationFrame(passo)}
+  // la strada fra due livelli anche lontani, tappa per tappa. I tratti a piedi di fila diventano una camminata sola
+  const F=tappe(da,i),S=[];
+  for(let k=1;k<F.length;k++){const a=F[k-1],b=F[k],su=b>a,z=TRATTI[Math.min(a,b)+'-'+Math.max(a,b)]||[VIE[Math.min(a,b)][1]];
+    for(const d of su?z:[...z].reverse()){if(typeof d==='number'){S.push({giro:su?d:-d});continue}
+      let u=S.at(-1);if(!u||u.giro)S.push(u={P:[]});guida.setAttribute('d',d);const L=guida.getTotalLength(),n=Math.ceil(L/16);for(let j=0;j<=n;j++){const p=guida.getPointAtLength(L*(su?j/n:1-j/n));u.P.push([p.x,p.y])}}}
+  const corto=F.length<3,fune=S.length>1;
+  for(const u of S){if(u.giro){u.D=3000;continue}const P=u.P,Q=u.Q=[0];for(let j=1;j<P.length;j++)Q.push(Q[j-1]+Math.min(60,Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1])));u.T=Q.at(-1)||1;u.D=corto?Math.min(3400,(fune?250:500)+u.T*3.6):Math.min(3800,(fune?300:1200)+u.T*(fune?2:.9))}
+  let n=0,j=0,dist=0,t0=performance.now();Object.assign(eroe,{v:1,z:1,giu:0,cab:0});
+  // a piedi: parte e si ferma piano
+  const piedi=(s,u)=>{const{P,Q,T}=s,l=T*(u<.12?u*u/.24:u>.88?1-(1-u)*(1-u)/.24:.06+(u-.12)*(.88/.76))||0;while(j<Q.length-2&&Q[j+1]<l)j++;const a=P[j],b=P[Math.min(j+1,P.length-1)],f=clamp((l-Q[j])/((Q[j+1]-Q[j])||1),0,1),x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f-14;
+    eroe.v=1;if(Math.abs(x-eroe.x)>.15)eroe.m=x<eroe.x;eroe.ph+=Math.min(1.1,Math.max(0,l-dist)*.11);dist=l;eroe.x=x;eroe.y=y};
+  // in funivia: sale, la cabina scorre lungo il cavo, scende. Chi cambia (Pergia o gli altri) lo fa a porte chiuse
+  const vola=(s,u)=>{const e=clamp((u-.13)/.74,0,1),k=e*e*e*(e*(e*6-15)+10),f=s.giro>0?k:1-k,dentro=u>.12&&u<.88;eroe.v=0;eroe.giu=0;eroe.z=dentro?0:u<.5?1-u/.12:(u-.88)/.12;
+    if(dentro&&!eroe.cab){sfx.lever();eroe.w=CHI[i]||'valerio'}eroe.cab=dentro?1:0;eroe.lato=u<.5===s.giro>0?0:1;eroe.fune=f;eroe.x=FUNE.a[0]+(FUNE.b[0]-FUNE.a[0])*f;eroe.y=FUNE.a[1]+(FUNE.b[1]-FUNE.a[1])*f-14};
+  const passo=t=>{if(!viva())return;while(t-t0>=S[n].D&&n<S.length-1){t0+=S[n].D;n++;j=0;dist=0;eroe.cab=0;eroe.z=1}
+    const s=S[n],u=clamp((t-t0)/s.D,0,1);(s.giro?vola:piedi)(s,u);segui(eroe.x,eroe.y+14);if(u<1)anim=requestAnimationFrame(passo);else arriva()};anim=requestAnimationFrame(passo)}
 function chiuso(i){tone(180,120,.14,'square',.07);chiudi();avviso(!LEVELS[i]?'In arrivo: questo capitolo lo stiamo ancora scrivendo':`Livello ${i%M2+1} chiuso: prima finite il ${arrivati()%M2+1}`)}
 // ---------- Da un mondo all'altro: i due mondi stanno sullo stesso mare ----------
 // La vista si allontana, scorre sull'acqua e arriva di là. Le due mappe e il mare si spostano insieme, attaccati
