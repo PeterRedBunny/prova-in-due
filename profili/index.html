@@ -161,9 +161,12 @@ small{font-size:13px;opacity:.85}
 .basso .sm:not(:only-child) canvas{width:92px}.basso .sp button{min-height:58px}.sm:only-child button{min-height:120px}.sm:only-child canvas{width:170px}.sp button{min-height:62px;padding:3px;justify-content:flex-start}.sp canvas{width:84px;max-width:100%;height:auto;border-radius:6px}.sd .sp b{font-size:13px;margin:auto 0}.sp strong{font:400 32px/1 "Dela Gothic One",Impact,sans-serif;color:var(--lime)}
 .tb{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;text-align:left;background:var(--plum);color:var(--paper);border:3px solid var(--lime);border-radius:12px;padding:5px 12px;min-height:56px;line-height:1.15}.sd .tb{flex-direction:row;justify-content:flex-start;text-align:left}.tb canvas{width:44px;height:44px;flex:none}.tb span{display:grid;flex:1;min-width:0}.tb b{font-size:17px}.tb small{font-size:13px;opacity:.85}.tb em{font-style:normal;font-weight:700;color:var(--lime);font-size:15px}
 /* profilo */
-#mpr{position:absolute;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 168px);min-height:44px;padding:4px 16px;box-shadow:0 0 0 3px var(--ink)}
+#mpa{position:absolute;display:flex;gap:9px;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 168px);}#mpa .k{min-height:44px;padding:4px 16px;box-shadow:0 0 0 3px var(--ink)}
 .prf{display:grid;gap:10px;max-width:430px;margin:0}.prf.due{grid-template-columns:1fr 1fr;gap:10px 22px;max-width:none;align-items:start}.prf h2{grid-column:1/-1;margin:0}.prc,.prx{display:grid;gap:9px;min-width:0}.prx p,.prx .row{margin:0}.prc>input{width:100%;box-sizing:border-box;min-height:50px;padding:6px 14px;border:2px solid #fff6e660;border-radius:10px;background:#1c0f24;color:var(--paper);font:700 20px/1.2 Barlow,system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto}.prc>input:focus{outline:3px solid var(--lime);outline-offset:1px}.prc label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}.prc label input{width:26px;height:26px;accent-color:var(--lime);margin:0}.pra{background:#ffc63d;color:#1c0f24;border-radius:10px;padding:9px 14px;font-size:16px;line-height:1.25;font-weight:600}.pra b{display:block;font:400 19px/1.2 "Dela Gothic One",Impact,sans-serif}#prm{font-weight:700;color:#ffc63d;min-height:1.3em}
 .prd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.prd>div{display:grid;gap:5px;align-content:center;background:var(--plum);border-radius:12px;padding:12px 16px}.prd b{font-size:22px}.prd.uno{grid-template-columns:auto 1fr;background:var(--plum);border-radius:12px}.prd canvas{width:96px;height:96px}
+/* amici */
+.amw{display:grid;gap:9px}.amw h2,.amw p,.amw .row{margin:0}.amt{display:flex;align-items:center;justify-content:space-between;gap:12px}.amm{font-weight:700;color:#ffc63d}.fr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:3px 16px 3px 8px;min-height:64px}.fr canvas{width:50px;height:60px;flex:none}.fr span{flex:1;min-width:0}.fr b{display:block;font-size:19px;line-height:1.15}.fr small{display:flex;align-items:center;gap:6px;font-size:15px}.fr i{width:10px;height:10px;border-radius:50%;background:#9a8fa0}.fr .s0{background:#3fae4a}.fr .s1{background:#ff9a2e}.fr em{font-style:normal;font-weight:700;font-size:17px}.rq{display:flex;align-items:center;gap:9px;border:2px solid #fff6e660;border-radius:12px;padding:6px 8px 6px 14px}.rq span{flex:1;min-width:0}.rq.at{opacity:.8}
+.fila{display:flex;justify-content:space-between;border-bottom:9px solid #6b5168;border-radius:0 0 5px 5px;padding:0 4px}.fila canvas{flex:1 1 0;min-width:0;max-width:75px;height:auto;aspect-ratio:75/124}.fila .no{filter:brightness(0) opacity(.45)}.aml{display:flex;justify-content:space-between;font-weight:700;font-size:17px}.ambr{height:12px;border-radius:6px;background:#4a3350;overflow:hidden}.ambr i{display:block;height:100%;background:var(--lime);border-radius:6px}
 /* joypad o frecce */
 .cmv{display:flex;gap:10px;margin:0 0 12px}.cmv button{display:flex;align-items:center;gap:12px;min-width:170px;min-height:64px;padding:6px 16px 6px 10px;border:3px solid #0000;border-radius:12px;background:var(--plum);color:var(--paper);font-size:17px;font-weight:700}.cmv [aria-pressed=true]{border-color:var(--lime);background:#3f7a22}.cmv svg{width:56px;height:48px;flex:none}
 /* scelta del personaggio */
@@ -220,7 +223,7 @@ small{font-size:13px;opacity:.85}
 <small>Personaggi e fatti inventati, linguaggio da adulti.</small>
 </div>
 <button id="beta" aria-label="Beta: segnala un bug o manda un’idea">BETA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12h-9l-5 5v-5H3z" fill="currentColor"/><path d="M7.500 8.500h9M7.500 12h6" stroke="#b6f03c" stroke-width="2" stroke-linecap="round"/></svg></button>
-<button id="mpr" class="k" hidden>Profilo</button>
+<div id="mpa"><button id="mam" class="k lime" hidden>Amici</button><button id="mpr" class="k" hidden>Profilo</button></div>
 <button id="mapp" class="k" hidden>Installa l’app</button>
 </section>
 <section id="info" class="scr dim" hidden><div class="pan"></div></section>
@@ -604,7 +607,7 @@ const AUDIO={"musica":{"casa-di-sid":"../suoni/7a40bda2a1413668.mp3","mucho-mach
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='813228796';
+const VERSIONE='3904580949';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -3125,6 +3128,39 @@ const EN={
 "Ciao {}":"Hi {}",
 "Riprendi la partita di prima":"Go back to the previous game",
 "Esci dal profilo":"Sign out",
+"Amici":"Friends",
+"Amici ({})":"Friends ({})",
+"Accetta":"Accept",
+"No":"No",
+"Il suo nickname":"Their nickname",
+"Manda la richiesta":"Send request",
+"vuole essere tuo amico":"wants to be your friend",
+"deve ancora accettare":"hasn’t accepted yet",
+"Online":"Online",
+"In partita":"In game",
+"Offline":"Offline",
+"Online, livello {}":"Online, level {}",
+"In partita, livello {}":"In game, level {}",
+"Offline, livello {}":"Offline, level {}",
+"Online, mondo 2, livello {}":"Online, world 2, level {}",
+"In partita, mondo 2, livello {}":"In game, world 2, level {}",
+"Offline, mondo 2, livello {}":"Offline, world 2, level {}",
+"Ancora nessuno. Chiedi ai tuoi amici il loro nickname.":"Nobody yet. Ask your friends for their nickname.",
+"Nessuno ha questo nickname.":"Nobody has this nickname.",
+"Siete già amici.":"You’re already friends.",
+"Richiesta già mandata: deve accettarla.":"Request already sent: they need to accept it.",
+"Richiesta mandata a {}.":"Request sent to {}.",
+"Questo sei tu. Amico di te stesso, che tristezza.":"That’s you. Your own friend, how sad.",
+"La lista è piena: togli qualcuno.":"The list is full: remove someone.",
+"Gli amici non sono ancora accesi.":"Friends aren’t switched on yet.",
+"Non si può fare.":"That can’t be done.",
+"Non vedrete più i vostri progressi. Potrete tornare amici con una nuova richiesta.":"You won’t see each other’s progress any more. You can become friends again with a new request.",
+"Togli dagli amici":"Remove friend",
+"Non ha ancora giocato col profilo.":"Hasn’t played with a profile yet.",
+"Storia":"Story",
+"Mondo 2":"World 2",
+"Punti":"Points",
+"{} su 25":"{} of 25",
 };
 // ---------- Secondo capitolo: traduzioni (stesso formato di inglese.js) ----------
 Object.assign(EN,{
@@ -12804,7 +12840,7 @@ const PR_ACT={via(){menu()},crea(){prVista='crea';prRifai()},entra(){prVista='en
   prima(){const o=leggiCodice(store.get('profprima')||'');if(!o||!prIo)return;const ora=prMio();if(usaSalvataggio(o)){store.set('profprima',ora);prGiro()}prUI()}};
 // cambiando scheda il nickname già scritto resta
 function prRifai(){const n=$('prn')?.value||'';prMsg='';prUI();$('prn').value=n}
-const prBottone=()=>{const b=$('mpr');b.hidden=!prSi();b.textContent=prIo?prIo.n:'Profilo'};
+const prBottone=()=>{const b=$('mpr');b.hidden=!prSi();b.textContent=prIo?prIo.n:'Profilo';try{amBottone()}catch{}}; // all'avvio amici.js non c'è ancora: ci pensa lui
 $('info').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;e.stopImmediatePropagation();wake();PR_ACT[b.dataset.pr]?.()},true);
 on('mpr',()=>{prVista='entra';prUI();if(prIo)prGiro(1)});
 prBottone();
@@ -12814,6 +12850,68 @@ if(prSi()){
   setInterval(()=>{if(prIo&&!document.hidden&&performance.now()-prDopo>9e4&&prSporco())prGiro()},5e3);
   document.addEventListener('visibilitychange',()=>{if(!prIo)return;if(document.hidden)prGiro(0,1);else prGiro(1)});
   addEventListener('online',()=>prGiro(1))}
+// ---------- Amici: si aggiungono col nickname, l'altro accetta, e si vede a che punto è e com'è vestito ----------
+// Tre cassetti su Firebase, con le regole di firebase/regole.txt:
+// nomi/nickname = di che utente è; amici/utente_utente = richiesta o amicizia; schede/utente = quello che vedono gli amici (mai il salvataggio).
+// La scheda la legge solo chi è stato accettato. Una scheda ferma da più di quattro minuti vuol dire offline.
+let amL=null,amS=new Map(),amMsg='',amPag='lista',amChi='',amUlt=-1e9,amDetto='',amVisto=-1e9,amOra=0,amOcc=0,amSpento=0;
+const AM_NICK=/^[A-Za-z0-9_]{3,14}$/,AM_MAX=30,amQui=()=>state==='info'&&schermo==='amici',amId=u=>[prIo.u,u].sort().join('_');
+const amF=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='string'?{stringValue:v}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?{integerValue:String(v)}:{arrayValue:{values:v.map(x=>({stringValue:x}))}}]));
+const amV=f=>Object.fromEntries(Object.entries(f||{}).map(([k,v])=>[k,v.stringValue??v.booleanValue??(v.integerValue!==undefined?+v.integerValue:v.arrayValue?.values?.map(x=>x.stringValue))]));
+async function amChiedi(dove,corpo,altro){const k=await prGettone();return prChiama(PR_FS+'/v1/'+PR_DOC+dove,null,{...corpo?{method:'POST',body:JSON.stringify(corpo)}:{},...altro,headers:{authorization:'Bearer '+k}})}
+const amScrivi=(W,altro)=>amChiedi(':commit',{writes:W},altro),amMetti=(dove,o,se)=>({update:{name:PR_DOC+'/'+dove,fields:amF(o)},...se?{currentDocument:se}:{}});
+// ---- la mia scheda ----
+const amMia=()=>JSON.stringify({l:Math.max(best,prog),p:drip.pt,w:inMieiAbiti(),mi:IN_MIM.map(k=>skin(k)),b:sbloccati(),t:salaIo()}),amDove=()=>document.hidden?2:IN.on&&(PV||IN.mondo===L)||['play','pause','talk','dead','rule','mini'].includes(state)?1:0;
+async function amBatti(via){
+  if(!prIo||amSpento||!via&&document.hidden)return;const s=amMia(),g=amDove(),k=s+g+prIo.u,ora=performance.now();if(!via&&ora-amUlt<(k===amDetto?11e4:2e4))return;
+  amUlt=ora;const u=prIo.u;try{const j=await amScrivi([amMetti('nomi/'+prIo.n.toLowerCase(),{u}),amMetti('schede/'+u,{n:prIo.n,s,g})],{keepalive:!!via});amDetto=k;if(j.commitTime)amOra=Date.parse(j.commitTime)-Date.now()}catch(e){if(e.st===403)amSpento=1}}
+// ---- i miei amici ----
+async function amCarica(){
+  if(!prIo||amOcc)return;amOcc=1;amVisto=performance.now();const u=prIo.u;
+  try{const R=await amChiedi(':runQuery',{structuredQuery:{from:[{collectionId:'amici'}],where:{fieldFilter:{field:{fieldPath:'m'},op:'ARRAY_CONTAINS',value:{stringValue:u}}},limit:60}});if(prIo?.u!==u)return;
+    const L=[];for(const r of Array.isArray(R)?R:[])if(r.document){const d=amV(r.document.fields),io=d.da===u,x=d.m?.find(q=>q!==u),n=io?d.np:d.nd;if(x&&AM_NICK.test(n))L.push({u:x,n,ok:d.ok===true,io})}
+    await Promise.all(L.filter(a=>a.ok).slice(0,AM_MAX).map(async a=>{try{const j=await amChiedi('/schede/'+a.u),f=amV(j.fields),s=JSON.parse(f.s),q=amS.get(a.u)||{};q.t=Date.parse(j.updateTime);q.g=inN(f.g,0,2)|0;q.l=inN(s.l,0,ULTIMO)|0;q.p=inN(s.p,0,1e9)|0;q.b=inL(s.b,20).filter(w=>CREW.includes(w));q.w=CREW.includes(s.t)?s.t:'valerio';if(s.w&&typeof s.w==='object')inPrendiAbiti(q,s.w,inL(s.mi,4));if(AM_NICK.test(f.n))a.n=f.n;amS.set(a.u,q)}catch{}}));
+    if(prIo?.u!==u)return;const st=a=>a.ok?amStato(a.u):9;amL=L.sort((a,b)=>st(a)-st(b)||a.n.localeCompare(b.n));amErr=''}
+  catch(e){amErr=e.st===403?'Gli amici non sono ancora accesi.':prDice(e)}
+  finally{amOcc=0;amBottone();if(amQui()&&amPag!=='metti')amUI()}}
+let amErr='';
+// 0 online, 1 in partita, 2 offline
+const amStato=u=>{const q=amS.get(u);return!q||q.g===2||Date.now()+amOra-q.t>24e4?2:q.g},AM_DI=['Online','In partita','Offline'];
+const amRic=()=>(amL||[]).filter(a=>!a.ok&&!a.io);
+async function amFai(W){amMsg='Un attimo…';amUI();try{await amScrivi(W);amMsg='';await amCarica();return 1}catch(e){amMsg=e.st===403?'Non si può fare.':prDice(e);amUI();return 0}}
+async function amAggiungi(){
+  const n=$('amn').value.trim(),no=t=>{$('prm').textContent=t};if(!AM_NICK.test(n))return no('Il nickname va da 3 a 14 lettere o numeri, senza spazi.');
+  if(n.toLowerCase()===prIo.n.toLowerCase())return no('Questo sei tu. Amico di te stesso, che tristezza.');no('Un attimo…');
+  try{if(!amL)await amCarica();let u='';try{u=amV((await amChiedi('/nomi/'+n.toLowerCase())).fields).u}catch(e){if(e.st===404)return no('Nessuno ha questo nickname.');throw e}
+    const gia=amL?.find(a=>a.u===u);if(gia)return gia.ok?no('Siete già amici.'):gia.io?no('Richiesta già mandata: deve accettarla.'):(amPag='lista',void amSi(u));
+    if((amL?.length||0)>=AM_MAX)return no('La lista è piena: togli qualcuno.');
+    await amScrivi([amMetti('amici/'+amId(u),{m:[prIo.u,u].sort(),da:prIo.u,nd:prIo.n,np:n,ok:false},{exists:false})]);sfx.lever();document.activeElement?.blur();amPag='lista';amMsg='Richiesta mandata a '+n+'.';amUI();amCarica()}
+  catch(e){no(e.st===403?'Gli amici non sono ancora accesi.':prDice(e))}}
+async function amSi(u){if(await amFai([{update:{name:PR_DOC+'/amici/'+amId(u),fields:{ok:{booleanValue:true}}},updateMask:{fieldPaths:['ok']},currentDocument:{exists:true}}]))sfx.lever()}
+const amVia=u=>{amPag='lista';amS.delete(u);amFai([{delete:PR_DOC+'/amici/'+amId(u)}])};
+// ---- schermate ----
+const amB=(a,t,c='')=>`<button type="button" class="k ${c}" data-am="${a}">${t}</button>`,amLiv=l=>l>24?'mondo 2, livello '+(l-24):'livello '+(l+1);
+function amOmo(m,q,w,ombra){const o=c,r=inVesti(q,w);c=m.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,m.width,m.height);c.translate(m.width/2,m.height-6);const s=m.height/108;c.scale(s,s);try{person(LOOK[w],{t:1,happy:1})}finally{c=o;r?.()}}
+function amUI(){
+  if(!prIo)return;if(state!=='info')attract();const su=amQui()?$('info').scrollTop:0;state='info';schermo='amici';$('info').classList.remove('pieno');const msg=amMsg||amErr,riga=`<p class="amm" role="status">${msg}</p>`,a=amL?.find(a=>a.u===amChi&&a.ok),q=a&&amS.get(a.u);
+  if(amPag==='metti'){pan(`<form class="prf"><h2>Aggiungi un amico</h2><div class="prc"><input id="amn" maxlength="14" placeholder="Il suo nickname" aria-label="Il suo nickname" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><div class="prx"><p id="prm" role="alert"></p><button class="k lime">Manda la richiesta</button><div class="row">${amB('lista','Indietro','hot')}</div></div></form>`);for(const t of['keydown','keyup','contextmenu'])$('amn').addEventListener(t,e=>e.stopPropagation());$('info').querySelector('form').onsubmit=e=>{e.preventDefault();amAggiungi()}}
+  else if(amPag==='togli'&&a)pan(`<h2>Togliere ${a.n}?</h2><p>Non vedrete più i vostri progressi. Potrete tornare amici con una nuova richiesta.</p><div class="row">${amB('chi'+a.u,'No, resta','hot')}${amB('via'+a.u,'Sì, toglilo')}</div>`);
+  else if(amPag==='chi'&&a){const l=q?.l||0,m2=l>24,k=m2?l-24:l+1;pan(`<div class="amw"><div class="amt"><h2>${a.n}</h2><b>${AM_DI[amStato(a.u)]}</b></div>${q?`<div class="fila">${CREW.map(w=>`<canvas width="150" height="248" data-w="${w}" class="${q.b.includes(w)?'':'no'}"></canvas>`).join('')}</div><div class="aml"><span>${m2?'Mondo 2':'Storia'}</span><span>${k} su 25</span></div><div class="ambr"><i style="width:${k*4}%"></i></div><div class="aml"><span>Punti</span><span>${q.p.toLocaleString('it-IT')}</span></div>`:'<p>Non ha ancora giocato col profilo.</p>'}<div class="row">${amB('lista','Indietro','hot')}${amB('togli','Togli dagli amici')}</div></div>`);if(q)for(const m of $('info').querySelectorAll('[data-w]'))amOmo(m,q,m.dataset.w)}
+  else{amPag='lista';const R=amRic(),F=(amL||[]).filter(a=>a.ok),A=(amL||[]).filter(a=>!a.ok&&a.io);
+    pan(`<div class="amw"><div class="amt"><h2>Amici</h2><div class="row">${amB('metti','Aggiungi','lime')}${amB('menu','Indietro','hot')}</div></div>${msg?riga:''}${R.map(a=>`<div class="rq"><span><b>${a.n}</b> vuole essere tuo amico</span>${amB('si'+a.u,'Accetta','lime')}${amB('no'+a.u,'No')}</div>`).join('')}${F.map(a=>{const q=amS.get(a.u),s=amStato(a.u);return`<button type="button" class="fr" data-am="chi${a.u}"><canvas width="100" height="120" data-u="${a.u}"></canvas><span><b>${a.n}</b><small><i class="s${s}"></i>${AM_DI[s]}${q?', '+amLiv(q.l):''}</small></span><em>Profilo</em></button>`}).join('')}${A.map(a=>`<div class="rq at"><span><b>${a.n}</b> deve ancora accettare</span>${amB('no'+a.u,'Annulla')}</div>`).join('')}${!amL?msg?'':'<p>Un attimo…</p>':amL.length?'':'<p>Ancora nessuno. Chiedi ai tuoi amici il loro nickname.</p>'}</div>`);
+    for(const m of $('info').querySelectorAll('[data-u]')){const q=amS.get(m.dataset.u);if(q)amOmo(m,q,q.w)}amMsg=''}
+  show();if(su)$('info').scrollTop=su}
+function amClick(a){const u=a.replace(/^(chi|via|si|no)/,'');if(a==='menu')return menu();if(['lista','metti','togli'].includes(a)){amMsg='';amPag=a;return amUI()}
+  if(a.startsWith('chi')){amPag='chi';amChi=u;return amUI()}if(a.startsWith('via')||a.startsWith('no'))return amVia(u);if(a.startsWith('si'))return amSi(u)}
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;e.stopImmediatePropagation();wake();amClick(b.dataset.am)},true);
+const amBottone=()=>{const b=$('mam'),n=amRic().length;b.hidden=!prSi()||!prIo;b.textContent=n?'Amici ('+n+')':'Amici'};
+on('mam',()=>{amPag='lista';amUI();amCarica();amBatti()});
+// chi cambia profilo non si porta dietro gli amici dell'altro
+let amDi=prIo?.u;
+if(prSi()){amBottone();
+  setInterval(()=>{if(prIo?.u!==amDi){amDi=prIo?.u;amL=null;amS.clear();amDetto='';amUlt=amVisto=-1e9;amSpento=0;amErr='';amBottone()}if(!prIo||document.hidden)return;amBatti();
+    const da=performance.now()-amVisto;if(!amOcc&&(amQui()&&da>3e4||state==='menu'&&da>18e4))amCarica()},2e3);
+  document.addEventListener('visibilitychange',()=>{if(prIo){amUlt=-1e9;amBatti(document.hidden)}})}
 }
 </script>
 </body>
