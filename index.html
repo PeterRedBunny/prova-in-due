@@ -599,7 +599,7 @@ const AUDIO={"musica":{"casa-di-sid":"suoni/7a40bda2a1413668.mp3","mucho-macho":
 "ff0e395c":[0.82,"58893129875210000"]
 }
 ;
-const VERSIONE='2417825292';
+const VERSIONE='1388296536';
 // ---------- Salvataggi nel browser. Deve restare il PRIMO file di build.sh: gli altri leggono da qui appena partono ----------
 const store={get(k){try{return localStorage['panetta_'+k]}catch{}},set(k,v){try{localStorage['panetta_'+k]=v}catch{}}};
 // grafica leggera (Opzioni): meno definizione e meno effetti, per i telefoni vecchi
@@ -2964,9 +2964,7 @@ const EN={
 "Aggiungi a schermata Home":"Add to Home screen",
 "L’app prova a riprendersi i progressi da sola. Se parte da zero, copia qui il salvataggio, poi nell’app vai in Opzioni e tocca Incolla salvataggio.":"The app tries to pick up your progress on its own. If it starts from zero, copy your save here, then in the app go to Options and tap Paste save.",
 "Progressi ripresi":"Progress restored",
-"Hai perso i progressi? I tuoi amici ne hanno una copia.":"Lost your progress? Your friends have a copy.",
-"Sono {}, storia finita":"I’m {}, story finished",
-"Sono {}, livello {}":"I’m {}, level {}",
+"Giocatori recenti: {}":"Recent players: {}",
 "Crea la partita":"Create a game",
 "Ho un codice":"I have a code",
 "Cambia nome":"Change name",
@@ -8664,7 +8662,7 @@ function inStanzaUI(forza,sala){
   if(state==='win'&&!sala)return inFine();if(state==='rule'){if(IN.pronto)inAttesa();return}if(!forza&&!(state==='info'&&schermo==='insieme'))return;inApri();
   const rete=!n?performance.now()-IN.nato>15000?'<p><b>Questo telefono non riesce a collegarsi.</b> Prova coi dati al posto del Wi-Fi, o al contrario.</p>':'<p>Mi collego…</p>':`<p><small>Centralini raggiunti: ${n} su ${IN_POSTI.length}</small></p>`;
   if(!IN.capo&&!IN.trovato)inPan(`<h2>Cerco la partita ${IN.cod}</h2><p>${performance.now()-IN.nato>9000?'Ancora nessuno. Controlla il codice, e che chi l’ha creata abbia il gioco aperto davanti.':IN.torno?'Rientro nella stanza…':'Un attimo…'}</p>${rete}<div class="row">${inB('via','Lascia stare')}</div>`);
-  else{inPan(salaHtml()+cpBottoni()+(n?'':rete));salaDisegna()}show()}
+  else{inPan(salaHtml()+cpRecenti()+(n?'':rete));salaDisegna()}show()}
 const inPronti=()=>[...IN.G.values()].every(g=>g.giro<IN.giro&&performance.now()-IN.parT>25000||g.giro===IN.giro&&g.f!=='intro');
 function inPronto(){IN.pronto=1;IN.parT=performance.now();if([...IN.G.values()].some(g=>g.giro===IN.giro&&['play','morto','arrivo'].includes(g.f))||inPronti())return go('play');inAttesa()}
 function inAttesa(){if(inPronti()||[...IN.G.values()].some(g=>g.giro===IN.giro&&g.f==='play'))return go('play');
@@ -8697,7 +8695,7 @@ const inScorda=()=>{inEsci();store.set('stanza','null')},inLascia=()=>{inRicorda
 const IN_ACT={crea(){if(inChiediNome())inEntra(inCaso(5),1)},cod(){if(!inChiediNome())return;const t=prompt('Il codice della partita (5 caratteri)','');if(t===null)return;const k=inCod(t);k?inEntra(k,0):inMenu('Il codice ha 5 caratteri: ricontrollalo.')},
   inv(){const k=IN.inv;if(!inChiediNome())return;IN.inv='';history.replaceState(null,'',location.pathname);inEntra(k,0)},nome(){inChiediNome(1);IN.on?(inBattiSubito(),inStanzaUI(1)):inMenu()},via(){if(IN.on)inScorda();IN.inv='';attract();go('menu')},esci(){inLascia();attract();go('menu')},menu(){menu()},torna(){const q=inStanzaMia();q&&inChiediNome()?inEntra(q.cod,0):inMenu()},rientra(){inParti(IN.giro,IN.liv);inBattiSubito()},
   invito:inInvita,mappa(){if(!L.menu)attract();info('map')},ora(){go('play')},vai(){if(inAmici().some(inAttivo)){const h=P.hp;inRinasci();P.hp=h}else{go('play');inAvviso('Non c’è nessuno da raggiungere')}}};
-$('info').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(!b)return;e.stopImmediatePropagation();wake();const a=b.dataset.in;a.startsWith('cp')?cpRiprendi(a.slice(2)):/^sc[mpw]-?\d+$/.test(a)?salaScegli(a[2],+a.slice(3)):a.startsWith('liv')?inLivello(clamp(+a.slice(3)||0,0,IN_LIV-1)):IN_ACT[a]?.()},true);
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(!b)return;e.stopImmediatePropagation();wake();const a=b.dataset.in;/^sc[mpw]-?\d+$/.test(a)?salaScegli(a[2],+a.slice(3)):a.startsWith('liv')?inLivello(clamp(+a.slice(3)||0,0,IN_LIV-1)):IN_ACT[a]?.()},true);
 $('min').addEventListener('click',()=>{wake();if(IN.on)return inStanzaUI(1);const q=inStanzaMia();q&&!q.fuori&&inNome(sfida.n)?inEntra(q.cod,0):inMenu()});
 // tornando dalla chat i fili si riaprono subito; se l'iPhone aveva congelato la pagina si rifanno da capo
 let inNas=0;document.addEventListener('visibilitychange',()=>{if(!IN.on)return;if(document.hidden){inNas=Date.now();return inBattiSubito()}const tanto=Date.now()-inNas>4000;for(const g of IN.G.values())g.sentito=performance.now();
@@ -12019,8 +12017,8 @@ $('beta').addEventListener('click',()=>{wake();parere()});
 // ---------- Copie automatiche dei progressi: nessuno deve ricordarsi niente ----------
 // 1. Sul telefono: una seconda copia in un altro cassetto del browser. Se i progressi spariscono, all'apertura tornano da soli.
 //    Sull'iPhone quel cassetto di solito lo vede anche l'app installata, che altrimenti parte da zero.
-// 2. Dagli amici: nella stanza ognuno tiene una copia di chi gioca con lui. Chi ha perso tutto o cambia telefono la riprende da lì.
-// Il salvataggio vero resta quello di sempre (store): qui si legge solo se manca, o se uno tocca il bottone.
+// 2. Dagli amici: nella stanza ognuno tiene una copia di chi gioca con lui. Dal gioco non si può caricare: serve solo come scorta.
+// Il salvataggio vero resta quello di sempre (store): qui si legge solo la copia di questo telefono, se manca o se uno tocca il bottone.
 const CP_CASSETTO='panetta-dati',CP_MIO=appAperta()?'app':'web';
 let cpUltima='',cpPronto=false,cpOfferte=new Map(),cpDate=-1e9,cpDetto='';
 const cpLiv=o=>clamp(Math.max(+o.best||0,+o.prog||0,o.fin==='1'?25:0),0,ULTIMO);
@@ -12062,9 +12060,9 @@ function cpPosta(m){
   if(typeof m.mia==='string'&&/^[a-z0-9]{6}$/.test(m.si)&&m.si!==sfida.id){const q=cpTante(),v=q[m.si];if(v?.t===m.mia)return;const o=leggiCodice(m.mia);if(!o)return;const l=cpLiv(o);if(v&&l<v.l)return; // una copia più indietro non cancella quella buona
     q[m.si]={n:g.nome,l,q:Date.now(),t:m.mia};const K=Object.keys(q).sort((a,b)=>q[b].q-q[a].q);for(const k of K.slice(6))delete q[k];store.set('copie',JSON.stringify(q))}
   if(m.ch&&performance.now()-cpRisposto>2500){cpRisposto=performance.now();const qui=[...IN.G.values()].map(g=>g.si);for(const[k,v]of Object.entries(cpTante()))if(k!==sfida.id&&!qui.includes(k))cpManda({si:k,n:v.n,cp:v.t})}
-  if(typeof m.cp==='string'&&/^[a-z0-9]{6}$/.test(m.si)&&Math.max(best,prog)<3&&cpOfferte.size<8){const o=leggiCodice(m.cp);if(!o)return;const l=cpLiv(o);if(l<=Math.max(best,prog)||cpOfferte.get(m.si)?.l>=l)return;cpOfferte.set(m.si,{n:inNome(m.n)||'Amico',l,o});inStanzaUI()}}
-const cpBottoni=()=>{const io=Math.max(best,prog),V=[...cpOfferte].filter(([k,v])=>v.l>io&&k!==sfida.id&&![...IN.G.values()].some(g=>g.si===k));return V.length?'<p>Hai perso i progressi? I tuoi amici ne hanno una copia.</p><div class="row">'+V.map(([k,v])=>inB('cp'+k,'Sono '+v.n+', '+cpDove(v.l),'lime')).join('')+'</div>':''};
-function cpRiprendi(k){const v=cpOfferte.get(k);if(!v)return;if(usaSalvataggio(v.o)){sfx.lever();salvaSfida();inBattiSubito()}inStanzaUI(1);inAvviso('Progressi ripresi')}
+  if(typeof m.cp==='string'&&/^[a-z0-9]{6}$/.test(m.si)&&Math.max(best,prog)<3&&cpOfferte.size<8){const o=leggiCodice(m.cp);if(!o)return;const l=cpLiv(o);if(l<=Math.max(best,prog)||cpOfferte.get(m.si)?.l>=l)return;cpOfferte.set(m.si,{n:inNome(m.n)||'Amico',l});inStanzaUI()}}
+// i giocatori recenti si vedono e basta: ognuno gioca solo col proprio profilo, quello di un altro non si prende
+const cpRecenti=()=>{const io=Math.max(best,prog),V=[...cpOfferte].filter(([k,v])=>v.l>io&&k!==sfida.id&&![...IN.G.values()].some(g=>g.si===k));return V.length?'<p class="rcn">Giocatori recenti: '+V.map(([,v])=>v.n).join(', ')+'</p>':''};
 // ---------- Secondo capitolo: meccaniche, nemici e boss nuovi ----------
 // Caricato per ultimo: le funzioni del gioco si avvolgono da qui, senza toccare i file originali.
 const s2_occhi=(x,y,d,r=5)=>{for(const q of[-d,d]){dot(x+q,y,r,'#fff');dot(x+q+1.5,y+.5,r*.5,INK)}};
